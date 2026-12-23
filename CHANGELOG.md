@@ -1,5 +1,11 @@
 # html-aria
 
+## 0.6.0
+
+### Minor Changes
+
+- [#73](https://github.com/drwpow/html-aria/pull/73) [`426c480`](https://github.com/drwpow/html-aria/commit/426c4807291dc1b8aed4a7c4bae79664cfa42534) Thanks [@drwpow](https://github.com/drwpow)! - ⚠️ Breaking: drop CJS build, ship ESM-only build. Uses tsdown + TypeScript 7.1 for dist builds.
+
 ## 0.5.4
 
 ### Patch Changes

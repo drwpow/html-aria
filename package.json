@@ -1,6 +1,6 @@
 {
   "name": "html-aria",
-  "version": "0.5.4",
+  "version": "0.6.0",
   "description": "Utilities for creating accessible HTML based on the latest ARIA 1.3 specs. Lightweight, performant, tree-shakeable, and 0 dependencies.",
   "keywords": [
     "1.3",
