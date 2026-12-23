@@ -1,5 +1,11 @@
 # html-aria
 
+## 0.5.4
+
+### Patch Changes
+
+- [#71](https://github.com/drwpow/html-aria/pull/71) [`9d59914`](https://github.com/drwpow/html-aria/commit/9d599140f814d2cff5d20e347e67cac1f2f2701d) Thanks [@cmorten](https://github.com/cmorten)! - Support the HTML `switch` attribute on checkbox inputs when inferring their implicit ARIA role.
+
 ## 0.5.3
 
 ### Patch Changes
