@@ -11,11 +11,10 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "outDir": "dist",
+    "rootDir": "src",
     "sourceMap": true,
     "strict": true,
-    "target": "ESNext",
-    "types": ["@vitest/browser/providers/playwright"],
-    "verbatimModuleSyntax": true
+    "target": "ESNext"
   },
   "include": ["src"],
   "exclude": ["dist", "node_modules"]

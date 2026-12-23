@@ -1,7 +1,5 @@
 import { type RoleData, roles } from './lib/aria-roles.js';
 import { attr, getCSSContent, getDisplay, getTagName, getTooltip, isHidden } from './lib/util.js';
-import { getAsideRole } from './tags/aside.js';
-import { getFooterRole } from './tags/footer.js';
 import { getLIRole } from './tags/li.js';
 import type { VirtualElement } from './types.js';
 
@@ -27,6 +25,7 @@ interface Options {
  */
 export function getAccNameAndDescription(
   element: Element | VirtualElement,
+  // oxlint-disable-next-line no-object-as-default-parameter -- intentional behavior, although admittedly confusing
   { nodesReferenced }: Options = { nodesReferenced: new Set<Element>() },
 ): {
   name: string;
@@ -36,26 +35,24 @@ export function getAccNameAndDescription(
 
   // helper to conditionally return description, only if unique from name
   // https://www.w3.org/TR/accname-1.2/#mapping_additional_nd_description
-  const nameFrom = (name: string | undefined) => {
-    let description: string | undefined;
-    // 1. aria-describedby
+  function nameFrom(name: string | undefined) {
     const describedby = attr(element, 'aria-describedby');
-    if (describedby) {
-      description = concatIDRefList(element, 'aria-describedby', { nodesReferenced });
-    } else {
-      description =
-        // 2. aria-description
+    const description = describedby
+      ? // 1. aria-describedby
+        concatIDRefList(element, 'aria-describedby', {
+          nodesReferenced,
+        })
+      : // 2. aria-description
         attr(element, 'aria-description') ||
         // 3. title
         attr(element, 'title') ||
         // 4. no acc description
         undefined;
-    }
     return {
-      name: name?.trim() || '',
       description: (description !== name && description?.trim()) || undefined,
+      name: name?.trim() || '',
     };
-  };
+  }
 
   const ariaLabelledby = attr(element, 'aria-labelledby');
   const ariaLabel = attr(element, 'aria-label');
@@ -71,31 +68,49 @@ export function getAccNameAndDescription(
         const title = attr(element, 'title');
         const placeholder = attr(element, 'placeholder');
         if (
-          ['text', 'password', 'number', 'search', 'tel', 'email', 'url'].includes(inputType!) ||
+          inputType === 'text' ||
+          inputType === 'password' ||
+          inputType === 'number' ||
+          inputType === 'search' ||
+          inputType === 'tel' ||
+          inputType === 'email' ||
+          inputType === 'url' ||
           tagName === 'textarea'
         ) {
           // 1. aria-label (handled below)
           // 2. <label>
           const hll = calculateHostLanguageLabel(element, { nodesReferenced });
-          if (hll) return nameFrom(hll);
+          if (hll) {
+            return nameFrom(hll);
+          }
           // 3. title
-          if (title) return nameFrom(title);
+          if (title) {
+            return nameFrom(title);
+          }
           // 4. placeholder
-          if (placeholder) return nameFrom(placeholder);
+          if (placeholder) {
+            return nameFrom(placeholder);
+          }
           // 5. no accname
           return nameFrom(undefined);
         }
 
         // 4.1.2 input type="button", input type="submit" and input type="reset" Accessible Name Computation
-        if (['button', 'submit', 'reset'].includes(inputType!)) {
+        if (inputType === 'button' || inputType === 'submit' || inputType === 'reset') {
           // 1. aria-label (handled below)
           // 2. <label>
           const hll = calculateHostLanguageLabel(element, { nodesReferenced });
-          if (hll) return nameFrom(hll);
+          if (hll) {
+            return nameFrom(hll);
+          }
           // 3. value
-          if ((element as HTMLInputElement).value) return nameFrom((element as HTMLInputElement).value);
+          if ((element as HTMLInputElement).value) {
+            return nameFrom((element as HTMLInputElement).value);
+          }
           // 4. title
-          if (title) return nameFrom(title);
+          if (title) {
+            return nameFrom(title);
+          }
           // Missing: default value from local translation (input[type=submit] should yield “Submit Query,” however,
           // there’s no simple way to get this string and translate it into the user’s current language. So
           // return `undefined` instead.
@@ -108,11 +123,17 @@ export function getAccNameAndDescription(
           // 1. aria-label (handled below)
           // 2. <label>
           const hll = calculateHostLanguageLabel(element, { nodesReferenced });
-          if (hll) return nameFrom(hll);
+          if (hll) {
+            return nameFrom(hll);
+          }
           // 3. alt
-          if ((element as HTMLInputElement).alt) return nameFrom((element as HTMLInputElement).alt);
+          if ((element as HTMLInputElement).alt) {
+            return nameFrom((element as HTMLInputElement).alt);
+          }
           // 4. title
-          if (title) return nameFrom(title);
+          if (title) {
+            return nameFrom(title);
+          }
           // 5. (user agent provided)
           // 6. no accname
           return nameFrom(undefined);
@@ -122,7 +143,9 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. <label>
         const hll = calculateHostLanguageLabel(element, { nodesReferenced });
-        if (hll) return nameFrom(hll);
+        if (hll) {
+          return nameFrom(hll);
+        }
         return nameFrom(
           // 3. title
           title ||
@@ -136,7 +159,9 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. <label>
         const parentLabel = (element as Element).parentElement?.closest('label');
-        if (parentLabel) return getAccNameAndDescription(parentLabel, { nodesReferenced });
+        if (parentLabel) {
+          return getAccNameAndDescription(parentLabel, { nodesReferenced });
+        }
         return nameFrom(
           // 3. visible text
           computeName(element, { nodesReferenced }) ||
@@ -152,9 +177,13 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. <legend>
         const legend =
-          typeof Element !== 'undefined' && element instanceof Element ? element.querySelector('legend') : null;
+          typeof Element !== 'undefined' && element instanceof Element
+            ? element.querySelector('legend')
+            : null;
         const legendText = legend ? computeName(legend, { nodesReferenced }) : undefined;
-        if (legendText) return nameFrom(legendText);
+        if (legendText) {
+          return nameFrom(legendText);
+        }
         return nameFrom(
           // 3. title
           attr(element, 'title') ||
@@ -168,7 +197,9 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. <label>
         const hll = calculateHostLanguageLabel(element, { nodesReferenced });
-        if (hll) return nameFrom(hll);
+        if (hll) {
+          return nameFrom(hll);
+        }
         return nameFrom(
           // 3. title
           attr(element, 'title') ||
@@ -182,14 +213,17 @@ export function getAccNameAndDescription(
 
       // 4.1.8 summary Element Accessible Name Computation
       case 'summary': {
-        if (getTagName((element as Element).parentElement!) !== 'details') {
+        const { parentElement } = element as Element;
+        if (!parentElement || getTagName(parentElement) !== 'details') {
           break;
         }
 
         // 1. aria-label (handled below)
         // 2. visibleText
         const subtree = computeName(element, { nodesReferenced });
-        if (subtree) return nameFrom(subtree);
+        if (subtree) {
+          return nameFrom(subtree);
+        }
         // 3. title
         return nameFrom(
           attr(element, 'title') ||
@@ -204,8 +238,12 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. <figcaption>
         const figcaptionEl =
-          typeof Element !== 'undefined' && element instanceof Element ? element.querySelector('figcaption') : null;
-        if (figcaptionEl) return getAccNameAndDescription(figcaptionEl);
+          typeof Element !== 'undefined' && element instanceof Element
+            ? element.querySelector('figcaption')
+            : null;
+        if (figcaptionEl) {
+          return getAccNameAndDescription(figcaptionEl);
+        }
         // 3. title
         return nameFrom(
           attr(element, 'title') ||
@@ -218,13 +256,21 @@ export function getAccNameAndDescription(
       case 'img': {
         // 1. aria-label (handled below)
         // 2. alt
-        if (attr(element, 'alt') !== null) return nameFrom(attr(element, 'alt') || undefined);
+        if (attr(element, 'alt') !== null) {
+          return nameFrom(attr(element, 'alt') || undefined);
+        }
         // 3. title
-        if (attr(element, 'title') !== null) return nameFrom(attr(element, 'title') || undefined);
+        if (attr(element, 'title') !== null) {
+          return nameFrom(attr(element, 'title') || undefined);
+        }
         // 4. figcaption
         const figcaptionParent =
-          typeof Element !== 'undefined' && element instanceof Element && element.parentElement?.closest('figcaption');
-        if (figcaptionParent) return getAccNameAndDescription(figcaptionParent);
+          typeof Element !== 'undefined' &&
+          element instanceof Element &&
+          element.parentElement?.closest('figcaption');
+        if (figcaptionParent) {
+          return getAccNameAndDescription(figcaptionParent);
+        }
         // 5. no accname
         return nameFrom(undefined);
       }
@@ -234,8 +280,12 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. <caption>
         const captionEl =
-          typeof Element !== 'undefined' && element instanceof Element ? element.querySelector('caption') : null;
-        if (captionEl) return getAccNameAndDescription(captionEl);
+          typeof Element !== 'undefined' && element instanceof Element
+            ? element.querySelector('caption')
+            : null;
+        if (captionEl) {
+          return getAccNameAndDescription(captionEl);
+        }
         return nameFrom(
           // 3. title
           attr(element, 'title') ||
@@ -262,7 +312,9 @@ export function getAccNameAndDescription(
         // 1. aria-label (handled below)
         // 2. subtree
         const subtree = computeName(element, { nodesReferenced });
-        if (subtree) return nameFrom(subtree);
+        if (subtree) {
+          return nameFrom(subtree);
+        }
         return nameFrom(
           // 3. title
           attr(element, 'title') ||
@@ -359,12 +411,18 @@ function concatIDRefList(
   { nodesReferenced }: Options,
 ): string {
   // In faked DOM environments, we can’t traverse the ID list, so just return the attribute
-  if (typeof document === 'undefined' || typeof Element === 'undefined' || !(element instanceof Element)) {
+  if (
+    typeof document === 'undefined' ||
+    typeof Element === 'undefined' ||
+    !(element instanceof Element)
+  ) {
     return attr(element, attribute)?.trim() || '';
   }
 
   const idRefList = attr(element, attribute)?.trim();
-  if (!idRefList) return '';
+  if (!idRefList) {
+    return '';
+  }
   const idList = idRefList.split(/\s+/);
   const nameList: (string | undefined)[] = [];
   for (const id of idList) {
@@ -378,8 +436,8 @@ function concatIDRefList(
       nameList.push(
         computeName(nextEl, {
           includeHidden: true, // this counts as “referencing,” which ignores hidden (see 2.1 Hidden Not Referenced)
-          nodesReferenced,
           includeNamingProhibitedText: true,
+          nodesReferenced,
         }),
       );
     }
@@ -450,7 +508,9 @@ function computeName(
   // 2.3.1 embedded control: textbox
   if (role?.name === 'textbox') {
     const value = (element as HTMLInputElement).value?.trim() || '';
-    if (value) return value;
+    if (value) {
+      return value;
+    }
   }
   // 2.3.2 embedded control: combobox/listbox
   if (
@@ -459,27 +519,39 @@ function computeName(
     element instanceof Element
   ) {
     const value = (element as HTMLInputElement).value?.trim() || '';
-    if (value) return value;
+    if (value) {
+      return value;
+    }
     const option =
       element.querySelector(
         'option[aria-selected=true],[role=option][aria-selected=true],option[selected],[role=option][selected]',
       ) || element.querySelector('option');
-    if (option)
+    if (option) {
       return computeName(option, {
-        nodesReferenced,
         includeHidden,
         includeNamingProhibitedText,
+        nodesReferenced,
       });
-    const tooltip = getTooltip(element);
-    if (tooltip) return tooltip;
+    }
+    if (tooltip) {
+      return tooltip;
+    }
   }
   // 2.3.3 embedded control: range
-  if (['meter', 'progressbar', 'scrollbar', 'slider', 'spinbutton'].includes(role?.name!)) {
+  if (
+    role?.name === 'meter' ||
+    role?.name === 'progressbar' ||
+    role?.name === 'scrollbar' ||
+    role?.name === 'slider' ||
+    role?.name === 'spinbutton'
+  ) {
     const value =
       attr(element, 'aria-valuetext')?.trim() ||
       attr(element, 'aria-valuenow')?.trim() ||
       (element as HTMLInputElement).value?.trim();
-    if (value) return value;
+    if (value) {
+      return value;
+    }
   }
 
   // 2.4 aria-label
@@ -489,15 +561,21 @@ function computeName(
 
   // 2.5 host language label
   if (
-    ['input', 'img', 'output', 'select', 'textarea', 'svg'].includes(tagName) &&
-    !['presentation', 'none'].includes(role?.name!)
+    (tagName === 'input' ||
+      tagName === 'img' ||
+      tagName === 'output' ||
+      tagName === 'select' ||
+      tagName === 'textarea' ||
+      tagName === 'svg') &&
+    role?.name !== 'presentation' &&
+    role?.name !== 'none'
   ) {
     return calculateHostLanguageLabel(element, { nodesReferenced });
   }
 
   // TODO: fix incomplete "nameFrom" implementation. According to WPT, <aside> doesn’t get named from contents.
   // There could be other bugs here too, look into "nameFrom" handling
-  if (['complementary'].includes(role?.name!)) {
+  if (role?.name === 'complementary') {
     return '';
   }
 
@@ -505,21 +583,32 @@ function computeName(
   let totalAccumulatedText = '';
 
   // 2.6.2 pseudo + 2.6.3, 2.6.4, 2.6.5 child nodes, 2.6.8 tooltips
-  const childNodes = typeof Element !== 'undefined' && element instanceof Element ? Array.from(element.childNodes) : [];
+  const childNodes =
+    typeof Element !== 'undefined' && element instanceof Element ? [...element.childNodes] : [];
   const { before, after, marker } = {
-    before: getCSSContent(element, '::before'),
     after: getCSSContent(element, '::after'),
+    before: getCSSContent(element, '::before'),
     marker: getCSSContent(element, '::marker'),
   };
-  if (before) childNodes.unshift(createTextNode(before));
-  if (tooltip) childNodes.push(createTextNode(` ${tooltip} `));
-  if (marker) childNodes.push(createTextNode(marker));
-  if (after) childNodes.push(createTextNode(after));
+  if (before) {
+    childNodes.unshift(createTextNode(before));
+  }
+  if (tooltip) {
+    childNodes.push(createTextNode(` ${tooltip} `));
+  }
+  if (marker) {
+    childNodes.push(createTextNode(marker));
+  }
+  if (after) {
+    childNodes.push(createTextNode(after));
+  }
   for (const node of childNodes) {
     switch (node.nodeType) {
       // TEXT_NODE. Declared manually to work in Node.js
       case 3: {
-        if (node.nodeValue) totalAccumulatedText += node.nodeValue;
+        if (node.nodeValue) {
+          totalAccumulatedText += node.nodeValue;
+        }
         break;
       }
       // ELEMENT_NODE. Declared manually to work in Node.
@@ -535,9 +624,9 @@ function computeName(
         }
         // edge case: convert <br> to space
         const childName = computeName(node as Element, {
-          nodesReferenced,
-          includeNamingProhibitedText: true, // calculating child nodes means including naming prohibited elements
           includeHidden: false,
+          includeNamingProhibitedText: true, // calculating child nodes means including naming prohibited elements
+          nodesReferenced,
         });
         const isInline = getDisplay(node as Element) === 'inline';
         if (childName) {
@@ -555,17 +644,22 @@ function computeName(
   }
 
   const ownedText = concatIDRefList(element, 'aria-owns', { nodesReferenced });
-  if (ownedText) totalAccumulatedText += ` ${ownedText}`;
+  if (ownedText) {
+    totalAccumulatedText += ` ${ownedText}`;
+  }
   // 2.7 text node (ignored, handled in child nodes)
   // 2.10 join, and remove non-significant whitespace
-  return totalAccumulatedText.trim().replace(/(\r?\n|\s)+/g, ' ');
+  return totalAccumulatedText.trim().replaceAll(/(\r?\n|\s)+/g, ' ');
 }
 
 /**
  * Calculate label for <img>, <svg>, and <input>.
  * @see https://www.w3.org/TR/accname-1.2/#comp_host_language_label
  */
-function calculateHostLanguageLabel(element: Element | VirtualElement, { nodesReferenced }: Options): string {
+function calculateHostLanguageLabel(
+  element: Element | VirtualElement,
+  { nodesReferenced }: Options,
+): string {
   if (nodesReferenced.has(element)) {
     return '';
   }
@@ -578,24 +672,35 @@ function calculateHostLanguageLabel(element: Element | VirtualElement, { nodesRe
     case 'output':
     case 'select':
     case 'textarea': {
-      if (typeof Element === 'undefined' || typeof document === 'undefined' || !(element instanceof Element)) return '';
+      if (
+        typeof Element === 'undefined' ||
+        typeof document === 'undefined' ||
+        !(element instanceof Element)
+      ) {
+        return '';
+      }
       let totalAccumulatedText = '';
       // Note: <label>s all have to be calculated in DOM order, which means neither
       // parent <label>s or <label for>s take precedence. Also, a <label> may not be
       // exclusive to a single element (via `aria-labelledby`), so we have to iterate
       // over all <label>s each time.
       const labels = document.querySelectorAll('label');
-      for (const label of Array.from(labels)) {
-        const isAssociated = label.contains(element) || (element.id && attr(label, 'for') === element.id);
+      for (const label of labels) {
+        const isAssociated =
+          label.contains(element) || (element.id && attr(label, 'for') === element.id);
         if (isAssociated) {
           const labelName = computeName(label, { nodesReferenced });
-          if (labelName) totalAccumulatedText += ` ${labelName}`;
+          if (labelName) {
+            totalAccumulatedText += ` ${labelName}`;
+          }
         }
       }
       return totalAccumulatedText.trim();
     }
     case 'svg': {
-      if (typeof Element === 'undefined' || !(element instanceof Element)) return '';
+      if (typeof Element === 'undefined' || !(element instanceof Element)) {
+        return '';
+      }
       return element.querySelector('title,desc')?.textContent?.trim() || '';
     }
   }
@@ -604,8 +709,10 @@ function calculateHostLanguageLabel(element: Element | VirtualElement, { nodesRe
 
 /** Universal helper for text nodes */
 function createTextNode(content: string): ChildNode {
-  if (typeof document !== 'undefined') return document.createTextNode(content);
-  return { type: 3, nodeValue: content } as unknown as ChildNode;
+  if (typeof document !== 'undefined') {
+    return document.createTextNode(content);
+  }
+  return { nodeValue: content, type: 3 } as unknown as ChildNode;
 }
 
 /**
@@ -615,7 +722,9 @@ function createTextNode(content: string): ChildNode {
  */
 function getRoleIncomplete(element: Element | VirtualElement): RoleData | undefined {
   const roleAttr = attr(element, 'role');
-  if (roleAttr) return roles[roleAttr as keyof typeof roles];
+  if (roleAttr) {
+    return roles[roleAttr as keyof typeof roles];
+  }
 
   const tagName = getTagName(element);
 
@@ -628,7 +737,8 @@ function getRoleIncomplete(element: Element | VirtualElement): RoleData | undefi
       role.elements.some(
         (el) =>
           el.tagName === tagName &&
-          (!el.attributes || Object.entries(el.attributes).every(([k, v]) => attr(element, k) === v)),
+          (!el.attributes ||
+            Object.entries(el.attributes).every(([k, v]) => attr(element, k) === v)),
       )
     ) {
       return role;

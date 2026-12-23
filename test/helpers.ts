@@ -16,9 +16,9 @@ const ALL_TAG_KEYS = Object.keys(tags);
 /** Ensure all tags are tested */
 export function checkAllTagsTested(testedTags: Set<string>) {
   const untestedTags = new Set(ALL_TAG_KEYS.filter((tag) => !testedTags.has(tag)));
-  if (untestedTags.size) {
+  if (untestedTags.size > 0) {
     throw new Error(`The following tags are not tested:
-  - ${Array.from(untestedTags).join('  - ')}`);
+  - ${[...untestedTags].join('  - ')}`);
   }
 }
 
@@ -37,23 +37,32 @@ export function copyAndSortList<T = unknown>(list: T[]): T[] {
 export function setUpDOM(
   html: string,
   querySelector: string,
-  options?: { before?: Parameters<ChildNode['before']>; after?: Parameters<ChildNode['before']>; mount?: boolean },
+  options?: {
+    before?: Parameters<ChildNode['before']>;
+    after?: Parameters<ChildNode['before']>;
+    mount?: boolean;
+  },
 ) {
-  const randomID = `id-${Math.random().toString(36).substring(2, 10)}`;
+  const randomID = `id-${Math.random().toString(36).slice(2, 10)}`;
 
   let root: Element = document.documentElement;
   let element: Element = document.documentElement;
+  // oxlint-disable-next-line func-style,no-empty-function,consistent-function-scoping
   let cleanup = () => {};
   if (querySelector === 'html') {
     root = document.documentElement;
   } else if (querySelector === 'head' || querySelector === 'body') {
-    root = document.querySelector(querySelector)!;
-    element = document.querySelector(querySelector)!;
+    root = document.querySelector(querySelector) as Element;
+    element = document.querySelector(querySelector) as Element;
   } else {
     root = document.createElement('div');
-    root.innerHTML = html.replace(/:id:/g, randomID);
-    element = root.querySelector(querySelector) || root.querySelector(querySelector.toLowerCase())!;
-    if (!element) throw new Error(`querySelector "${querySelector}" not found in document`);
+    root.innerHTML = html.replaceAll(':id:', randomID);
+    element =
+      root.querySelector(querySelector) ||
+      (root.querySelector(querySelector.toLowerCase()) as Element);
+    if (!element) {
+      throw new Error(`querySelector "${querySelector}" not found in document`);
+    }
   }
   if (options?.before) {
     element.before(...options.before);
@@ -61,19 +70,24 @@ export function setUpDOM(
   if (options?.after) {
     element.after(...options.after);
   }
-  if (options?.mount && !['html', 'body', 'head'].includes(querySelector)) {
+  if (
+    options?.mount &&
+    querySelector !== 'html' &&
+    querySelector !== 'body' &&
+    querySelector !== 'head'
+  ) {
     try {
-      document.body.appendChild(root);
+      document.body.append(root);
       cleanup = () => {
-        document.body.removeChild(root);
+        root.remove();
       };
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      console.error(error);
     }
   }
   return {
-    root,
-    element,
     cleanup,
+    element,
+    root,
   };
 }

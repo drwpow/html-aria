@@ -1,9 +1,15 @@
 import { getAccNameAndDescription } from './get-acc-name.js';
-import { type GetRoleOptions, getRole } from './get-role.js';
+import { getRole, type GetRoleOptions } from './get-role.js';
 import { attributes, globalAttributes } from './lib/aria-attributes.js';
 import { roles } from './lib/aria-roles.js';
 import { tags } from './lib/html.js';
-import { attr, concatDedupeAndSort, getTagName, parseTokenList, removeProhibited } from './lib/util.js';
+import {
+  attr,
+  concatDedupeAndSort,
+  getTagName,
+  parseTokenList,
+  removeProhibited,
+} from './lib/util.js';
 import type { ARIAAttribute, VirtualElement } from './types.js';
 
 const GLOBAL_ATTRIBUTES = Object.keys(globalAttributes) as ARIAAttribute[];
@@ -11,9 +17,12 @@ const GLOBAL_ATTRIBUTES = Object.keys(globalAttributes) as ARIAAttribute[];
 /**
  * Given an ARIA role returns a list of supported/inherited aria-* attributes.
  */
-export function getSupportedAttributes(element: Element | VirtualElement, options?: GetRoleOptions): ARIAAttribute[] {
+export function getSupportedAttributes(
+  element: Element | VirtualElement,
+  options?: GetRoleOptions,
+): ARIAAttribute[] {
   const role = getRole(element, options);
-  const roleData = roles[role?.name!];
+  const roleData = role ? roles[role.name] : undefined;
   const tagName = getTagName(element);
   const tagData = tags[tagName];
   if (!tagData) {
@@ -53,7 +62,11 @@ export function getSupportedAttributes(element: Element | VirtualElement, option
           return concatDedupeAndSort(GLOBAL_ATTRIBUTES, ['aria-disabled']);
         }
         case 'file': {
-          return concatDedupeAndSort(GLOBAL_ATTRIBUTES, ['aria-disabled', 'aria-invalid', 'aria-required']);
+          return concatDedupeAndSort(GLOBAL_ATTRIBUTES, [
+            'aria-disabled',
+            'aria-invalid',
+            'aria-required',
+          ]);
         }
         case 'hidden': {
           return [];
@@ -120,17 +133,19 @@ export function isValidAttributeValue(attribute: ARIAAttribute, value: unknown):
     throw new Error(`${attribute} isn’t a valid ARIA attribute`);
   }
 
+  const strVal = String(value);
+
   switch (attributeData.type) {
     case 'true/false': {
       // Note: "" = true
-      return ['true', 'false', ''].includes(String(value));
+      return strVal === 'true' || strVal === '' || strVal === 'false';
     }
     case 'true/false/undefined': {
       // Note: "" = true
-      return ['true', 'false', 'undefined', ''].includes(String(value));
+      return strVal === 'true' || strVal === '' || strVal === 'false' || strVal === 'undefined';
     }
     case 'tristate': {
-      return ['true', 'false', 'mixed'].includes(String(value));
+      return strVal === 'true' || strVal === 'false' || strVal === 'mixed';
     }
     case 'idRef':
     case 'idRefList': {

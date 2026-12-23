@@ -7,5 +7,8 @@ export function getFooterRole(
   element: Element | VirtualElement,
   options?: { ancestors?: VirtualAncestorList },
 ): RoleData | undefined {
-  return hasLandmarkParent(element, options?.ancestors) ? roles.generic : roles[tags.footer.defaultRole!];
+  if (hasLandmarkParent(element, options?.ancestors)) {
+    return roles.generic;
+  }
+  return tags.footer.defaultRole ? roles[tags.footer.defaultRole] : undefined;
 }

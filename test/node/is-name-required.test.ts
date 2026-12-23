@@ -3,7 +3,10 @@ import { isNameRequired, roles } from '../../src/index.js';
 import { checkTestAndTagName } from '../helpers.js';
 
 describe('isNameRequired', () => {
-  const tests: [string, { given: Parameters<typeof isNameRequired>[0]; want: ReturnType<typeof isNameRequired> }][] = [
+  const tests: [
+    string,
+    { given: Parameters<typeof isNameRequired>[0]; want: ReturnType<typeof isNameRequired> },
+  ][] = [
     ['alert', { given: 'alert', want: false }],
     ['alertdialog', { given: 'alertdialog', want: true }],
     ['application', { given: 'application', want: true }],

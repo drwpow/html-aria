@@ -13,10 +13,14 @@ describe('html data', () => {
         // Some tags have a role of "none" and are not allowed to take on any roles, e.g. SVG <filter>.
         // Ignore those from the data check.
         if (tagData.defaultRole !== 'none' && tagData.defaultRole !== 'presentation') {
-          expect(tagData.supportedRoles, 'defaultRole not in supportedRoles').toContain(tagData.defaultRole);
+          expect(tagData.supportedRoles, 'defaultRole not in supportedRoles').toContain(
+            tagData.defaultRole,
+          );
         }
         const deduped = new Set(tagData.supportedRoles);
-        expect(deduped.size, 'duplicate roles in supportedRoles').toBe(tagData.supportedRoles.length);
+        expect(deduped.size, 'duplicate roles in supportedRoles').toBe(
+          tagData.supportedRoles.length,
+        );
       });
     }
   }
@@ -29,7 +33,7 @@ describe('role data', () => {
         expect(roleData.name).toBe(role);
       });
 
-      if (roleData.required.length) {
+      if (roleData.required.length > 0) {
         test('required', () => {
           expect(
             roleData.required.every((a) => roleData.supported.includes(a)),
@@ -57,14 +61,19 @@ describe('role data', () => {
       });
 
       test('superclasses and subclasses', () => {
-        const isARIARole = (role: ARIARole | AbstractRole): role is ARIARole => role in roles;
+        // oxlint-disable-next-line func-style,consistent-function-scoping
+        const isARIARole = (r: ARIARole | AbstractRole): r is ARIARole => r in roles;
 
         for (const superclassRole of roleData.superclasses.filter(isARIARole)) {
-          expect(roles[superclassRole].subclasses, 'role missing from a superclass list').toContain(role);
+          expect(roles[superclassRole].subclasses, 'role missing from a superclass list').toContain(
+            role,
+          );
         }
 
         for (const subclassRole of roleData.subclasses.filter(isARIARole)) {
-          expect(roles[subclassRole].superclasses, 'role missing from a subclass list').toContain(role);
+          expect(roles[subclassRole].superclasses, 'role missing from a subclass list').toContain(
+            role,
+          );
         }
       });
 
@@ -78,16 +87,13 @@ describe('role data', () => {
   }
 
   describe('synonyms', () => {
-    for (const [a, b] of [
-      ['image', 'img'],
-      ['none', 'presentation'],
-    ]) {
+    for (const [a, b] of [['image', 'img'] as const, ['none', 'presentation'] as const] as const) {
       test(`${a} ↔ ${b}`, () => {
         for (const [k, v] of Object.entries(roles[a])) {
           if (k === 'name') {
             continue;
           }
-          expect(roles[b][k], k).toEqual(v);
+          expect(roles[b][k as keyof (typeof roles)[typeof b]], k).toEqual(v);
         }
       });
     }

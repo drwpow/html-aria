@@ -22,147 +22,33 @@ describe('getRole', () => {
     },
   ][] = [
     ['a', { given: [{ tagName: 'a' }], want: 'generic' }],
-    ['a (href)', { given: [{ tagName: 'a', attributes: { href: '/about' } }], want: 'link' }],
+    ['a (href)', { given: [{ attributes: { href: '/about' }, tagName: 'a' }], want: 'link' }],
     ['abbr', { given: [{ tagName: 'abbr' }], want: NO_CORRESPONDING_ROLE }],
     ['address', { given: [{ tagName: 'address' }], want: 'group' }],
     ['area', { given: [{ tagName: 'area' }], want: 'generic' }],
-    ['area (href)', { given: [{ tagName: 'area', attributes: { href: '/about' } }], want: 'link' }],
+    ['area (href)', { given: [{ attributes: { href: '/about' }, tagName: 'area' }], want: 'link' }],
     ['article', { given: [{ tagName: 'article' }], want: 'article' }],
     ['aside', { given: [{ tagName: 'aside' }], want: 'complementary' }],
     ['aside (in main)', { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'main' }] }], want: 'complementary' }],
-    [
-      'aside (in article in main)',
-      { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'article' }, { tagName: 'main' }] }], want: 'generic' },
-    ],
-    [
-      'aside[aria-label] (in article in main)',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-label': 'Aside' } },
-          { ancestors: [{ tagName: 'article' }, { tagName: 'main' }] },
-        ],
-        want: 'complementary',
-      },
-    ],
+    ['aside (in article in main)', { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'article' }, { tagName: 'main' }] }], want: 'generic' }],
+    ['aside[aria-label] (in article in main)', { given: [ { attributes: { 'aria-label': 'Aside' }, tagName: 'aside' }, { ancestors: [{ tagName: 'article' }, { tagName: 'main' }] }], want: 'complementary' }],
     ['aside (in article)', { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'article' }] }], want: 'generic' }],
-    [
-      'aside[aria-label] (in article)',
-      {
-        given: [{ tagName: 'aside', attributes: { 'aria-label': 'Aside' } }, { ancestors: [{ tagName: 'article' }] }],
-        want: 'complementary',
-      },
-    ],
+    ['aside[aria-label] (in article)', { given: [{ attributes: { 'aria-label': 'Aside' }, tagName: 'aside' }, { ancestors: [{ tagName: 'article' }] }], want: 'complementary' }],
     ['aside (in aside)', { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'aside' }] }], want: 'generic' }],
-    [
-      'aside[aria-label] (in aside)',
-      {
-        given: [{ tagName: 'aside', attributes: { 'aria-label': 'Aside' } }, { ancestors: [{ tagName: 'aside' }] }],
-        want: 'complementary',
-      },
-    ],
+    ['aside[aria-label] (in aside)', { given: [{ attributes: { 'aria-label': 'Aside' }, tagName: 'aside' }, { ancestors: [{ tagName: 'aside' }] }], want: 'complementary' }],
     ['aside (in nav)', { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'nav' }] }], want: 'generic' }],
-    [
-      'aside[aria-label] (in nav)',
-      {
-        given: [{ tagName: 'aside', attributes: { 'aria-label': 'Aside' } }, { ancestors: [{ tagName: 'nav' }] }],
-        want: 'complementary',
-      },
-    ],
+    ['aside[aria-label] (in nav)', { given: [{ attributes: { 'aria-label': 'Aside' }, tagName: 'aside' }, { ancestors: [{ tagName: 'nav' }] }], want: 'complementary' }],
     ['aside (in section)', { given: [{ tagName: 'aside' }, { ancestors: [{ tagName: 'section' }] }], want: 'generic' }],
-    [
-      'aside[title] (in section)',
-      {
-        given: [{ tagName: 'aside', attributes: { title: 'x' } }, { ancestors: [{ tagName: 'section' }] }],
-        want: 'complementary',
-      },
-    ],
-    [
-      'aside[aria-label] (in section)',
-      {
-        given: [{ tagName: 'aside', attributes: { 'aria-label': 'Aside' } }, { ancestors: [{ tagName: 'section' }] }],
-        want: 'complementary',
-      },
-    ],
-    [
-      'aside (in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside' },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside[aria-label] (in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-label': 'Aside' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'complementary',
-      },
-    ],
-    [
-      'aside[aria-labelledby] (in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-labelledby': 'Aside' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'complementary',
-      },
-    ],
-    [
-      'aside (empty label in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-label': '' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside (whitespace label in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-label': ' ' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside (empty labelledby in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-labelledby': '' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside (whitespace labelledby in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { 'aria-labelledby': ' ' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside[title] (in section[aria-label])',
-      {
-        given: [
-          { tagName: 'aside', attributes: { title: 'Aside' } },
-          { ancestors: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }] },
-        ],
-        want: 'complementary',
-      },
-    ],
+    ['aside[title] (in section)', { given: [{ attributes: { title: 'x' }, tagName: 'aside' }, { ancestors: [{ tagName: 'section' }] }], want: 'complementary' }],
+    ['aside[aria-label] (in section)', { given: [{ attributes: { 'aria-label': 'Aside' }, tagName: 'aside' }, { ancestors: [{ tagName: 'section' }] }], want: 'complementary' }],
+    ['aside (in section[aria-label])', { given: [ { tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'generic' }],
+    ['aside[aria-label] (in section[aria-label])', { given: [ { attributes: { 'aria-label': 'Aside' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'complementary' }],
+    ['aside[aria-labelledby] (in section[aria-label])', { given: [ { attributes: { 'aria-labelledby': 'Aside' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'complementary' }],
+    ['aside (empty label in section[aria-label])', { given: [ { attributes: { 'aria-label': '' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'generic' }],
+    ['aside (whitespace label in section[aria-label])', { given: [ { attributes: { 'aria-label': ' ' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'generic' }],
+    ['aside (empty labelledby in section[aria-label])', { given: [ { attributes: { 'aria-labelledby': '' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'generic' }],
+    ['aside (whitespace labelledby in section[aria-label])', { given: [ { attributes: { 'aria-labelledby': ' ' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'generic' }],
+    ['aside[title] (in section[aria-label])', { given: [ { attributes: { title: 'Aside' }, tagName: 'aside' }, { ancestors: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }] }], want: 'complementary' }],
     ['audio', { given: [{ tagName: 'audio' }], want: NO_CORRESPONDING_ROLE }],
     ['b', { given: [{ tagName: 'b' }], want: 'generic' }],
     ['base', { given: [{ tagName: 'base' }], want: NO_CORRESPONDING_ROLE }],
@@ -210,212 +96,80 @@ describe('getRole', () => {
     ['html', { given: [{ tagName: 'html' }], want: 'document' }],
     ['i', { given: [{ tagName: 'i' }], want: 'generic' }],
     ['iframe', { given: [{ tagName: 'iframe' }], want: NO_CORRESPONDING_ROLE }],
-    ['img (named by alt)', { given: [{ tagName: 'img', attributes: { alt: 'My image' } }], want: 'image' }],
-    ['img (named by label)', { given: [{ tagName: 'img', attributes: { 'aria-label': 'My image' } }], want: 'image' }],
-    [
-      'img (named by labelledby)',
-      { given: [{ tagName: 'img', attributes: { 'aria-labelledby': 'My image' } }], want: 'image' },
-    ],
-    ['img (named by title)', { given: [{ tagName: 'img', attributes: { title: 'My image' } }], want: 'image' }],
-    [
-      'img (empty alt named by label)',
-      { given: [{ tagName: 'img', attributes: { alt: '', 'aria-label': 'My image' } }], want: 'image' },
-    ],
-    [
-      'img (empty alt named by labelledby)',
-      { given: [{ tagName: 'img', attributes: { alt: '', 'aria-labelledby': 'My image' } }], want: 'image' },
-    ],
+    ['img (named by alt)', { given: [{ attributes: { alt: 'My image' }, tagName: 'img' }], want: 'image' }],
+    ['img (named by label)', { given: [{ attributes: { 'aria-label': 'My image' }, tagName: 'img' }], want: 'image' }],
+    ['img (named by labelledby)', { given: [{ attributes: { 'aria-labelledby': 'My image' }, tagName: 'img' }], want: 'image' }],
+    ['img (named by title)', { given: [{ attributes: { title: 'My image' }, tagName: 'img' }], want: 'image' }],
+    ['img (empty alt named by label)', { given: [{ attributes: { alt: '', 'aria-label': 'My image' }, tagName: 'img' }], want: 'image' }],
+    ['img (empty alt named by labelledby)', { given: [{ attributes: { alt: '', 'aria-labelledby': 'My image' }, tagName: 'img' }], want: 'image' }],
     ['img (no name)', { given: [{ tagName: 'img' }], want: 'image' }],
-    ['img (empty alt)', { given: [{ tagName: 'img', attributes: { alt: '' } }], want: 'none' }],
-    [
-      'img (empty alt, empty label)',
-      { given: [{ tagName: 'img', attributes: { alt: '', 'aria-label': '' } }], want: 'none' },
-    ],
-    [
-      'img (empty alt, whitespace label)',
-      { given: [{ tagName: 'img', attributes: { alt: '', 'aria-label': ' ' } }], want: 'none' },
-    ],
-    [
-      'img (empty alt, empty labelledby)',
-      { given: [{ tagName: 'img', attributes: { alt: '', 'aria-labelledby': '' } }], want: 'none' },
-    ],
-    [
-      'img (empty alt, whitespace labelledby)',
-      { given: [{ tagName: 'img', attributes: { alt: '', 'aria-labelledby': ' ' } }], want: 'none' },
-    ],
-    [
-      'img (empty alt, title)',
-      { given: [{ tagName: 'img', attributes: { alt: '', title: 'My image' } }], want: 'none' },
-    ],
-    ['img (empty alt, empty title)', { given: [{ tagName: 'img', attributes: { alt: '', title: '' } }], want: 'none' }],
-    [
-      'img (empty alt, whitespace title)',
-      { given: [{ tagName: 'img', attributes: { alt: '', title: ' ' } }], want: 'none' },
-    ],
+    ['img (empty alt)', { given: [{ attributes: { alt: '' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, empty label)', { given: [{ attributes: { alt: '', 'aria-label': '' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, whitespace label)', { given: [{ attributes: { alt: '', 'aria-label': ' ' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, empty labelledby)', { given: [{ attributes: { alt: '', 'aria-labelledby': '' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, whitespace labelledby)', { given: [{ attributes: { alt: '', 'aria-labelledby': ' ' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, title)', { given: [{ attributes: { alt: '', title: 'My image' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, empty title)', { given: [{ attributes: { alt: '', title: '' }, tagName: 'img' }], want: 'none' }],
+    ['img (empty alt, whitespace title)', { given: [{ attributes: { alt: '', title: ' ' }, tagName: 'img' }], want: 'none' }],
     ['input', { given: [{ tagName: 'input' }], want: 'textbox' }],
-    ['input[type=checkbox]', { given: [{ tagName: 'input', attributes: { type: 'checkbox' } }], want: 'checkbox' }],
-    [
-      'input[type=checkbox][switch]',
-      { given: [{ tagName: 'input', attributes: { type: 'checkbox', switch: '' } }], want: 'switch' },
-    ],
-    [
-      'input[type=text][switch]',
-      { given: [{ tagName: 'input', attributes: { type: 'text', switch: '' } }], want: 'textbox' },
-    ],
-    ['input[type=button]', { given: [{ tagName: 'input', attributes: { type: 'button' } }], want: 'button' }],
-    [
-      'input[type=color]',
-      { given: [{ tagName: 'input', attributes: { type: 'color' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    ['input[type=date]', { given: [{ tagName: 'input', attributes: { type: 'date' } }], want: NO_CORRESPONDING_ROLE }],
-    [
-      'input[type=datetime-local]',
-      { given: [{ tagName: 'input', attributes: { type: 'datetime-local' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    ['input[type=email]', { given: [{ tagName: 'input', attributes: { type: 'email' } }], want: 'textbox' }],
-    ['input[type=file]', { given: [{ tagName: 'input', attributes: { type: 'file' } }], want: NO_CORRESPONDING_ROLE }],
-    [
-      'input[type=hidden]',
-      { given: [{ tagName: 'input', attributes: { type: 'hidden' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=month]',
-      { given: [{ tagName: 'input', attributes: { type: 'month' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    ['input[type=number]', { given: [{ tagName: 'input', attributes: { type: 'number' } }], want: 'spinbutton' }],
-    [
-      'input[type=password]',
-      { given: [{ tagName: 'input', attributes: { type: 'password' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    ['input[type=radio]', { given: [{ tagName: 'input', attributes: { type: 'radio' } }], want: 'radio' }],
-    ['input[type=range]', { given: [{ tagName: 'input', attributes: { type: 'range' } }], want: 'slider' }],
-    ['input[type=reset]', { given: [{ tagName: 'input', attributes: { type: 'reset' } }], want: 'button' }],
-    ['input[type=search]', { given: [{ tagName: 'input', attributes: { type: 'search' } }], want: 'searchbox' }],
-    ['input[type=submit]', { given: [{ tagName: 'input', attributes: { type: 'submit' } }], want: 'button' }],
-    ['input[type=tel]', { given: [{ tagName: 'input', attributes: { type: 'tel' } }], want: 'textbox' }],
-    ['input[type=text]', { given: [{ tagName: 'input', attributes: { type: 'text' } }], want: 'textbox' }],
-    ['input[type=shrek]', { given: [{ tagName: 'input', attributes: { type: 'shrek' } }], want: 'textbox' }],
-    ['input[type=time]', { given: [{ tagName: 'input', attributes: { type: 'time' } }], want: NO_CORRESPONDING_ROLE }],
-    ['input[type=url]', { given: [{ tagName: 'input', attributes: { type: 'url' } }], want: 'textbox' }],
-    ['input[type=week]', { given: [{ tagName: 'input', attributes: { type: 'week' } }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=checkbox]', { given: [{ attributes: { type: 'checkbox' }, tagName: 'input' }], want: 'checkbox' }],
+    ['input[type=checkbox][switch]', { given: [{ attributes: { switch: '', type: 'checkbox' }, tagName: 'input' }], want: 'switch' }],
+    ['input[type=text][switch]', { given: [{ attributes: { switch: '', type: 'text' }, tagName: 'input' }], want: 'textbox' }],
+    ['input[type=button]', { given: [{ attributes: { type: 'button' }, tagName: 'input' }], want: 'button' }],
+    ['input[type=color]', { given: [{ attributes: { type: 'color' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=date]', { given: [{ attributes: { type: 'date' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=datetime-local]', { given: [{ attributes: { type: 'datetime-local' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=email]', { given: [{ attributes: { type: 'email' }, tagName: 'input' }], want: 'textbox' }],
+    ['input[type=file]', { given: [{ attributes: { type: 'file' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=hidden]', { given: [{ attributes: { type: 'hidden' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=month]', { given: [{ attributes: { type: 'month' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=number]', { given: [{ attributes: { type: 'number' }, tagName: 'input' }], want: 'spinbutton' }],
+    ['input[type=password]', { given: [{ attributes: { type: 'password' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=radio]', { given: [{ attributes: { type: 'radio' }, tagName: 'input' }], want: 'radio' }],
+    ['input[type=range]', { given: [{ attributes: { type: 'range' }, tagName: 'input' }], want: 'slider' }],
+    ['input[type=reset]', { given: [{ attributes: { type: 'reset' }, tagName: 'input' }], want: 'button' }],
+    ['input[type=search]', { given: [{ attributes: { type: 'search' }, tagName: 'input' }], want: 'searchbox' }],
+    ['input[type=submit]', { given: [{ attributes: { type: 'submit' }, tagName: 'input' }], want: 'button' }],
+    ['input[type=tel]', { given: [{ attributes: { type: 'tel' }, tagName: 'input' }], want: 'textbox' }],
+    ['input[type=text]', { given: [{ attributes: { type: 'text' }, tagName: 'input' }], want: 'textbox' }],
+    ['input[type=shrek]', { given: [{ attributes: { type: 'shrek' }, tagName: 'input' }], want: 'textbox' }],
+    ['input[type=time]', { given: [{ attributes: { type: 'time' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=url]', { given: [{ attributes: { type: 'url' }, tagName: 'input' }], want: 'textbox' }],
+    ['input[type=week]', { given: [{ attributes: { type: 'week' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
 
     // Note: for input lists, ONLY text, search, tel, url, email, and invalid
     // should produce a combobox. Other lists are ignored. But we want to test
     // all of them to guarantee this behavior is correct.
     // @see https://www.w3.org/TR/html-aria/#el-input-text-list
-    ['input (list)', { given: [{ tagName: 'input', attributes: { list: 'suggestions' } }], want: 'combobox' }],
-    [
-      'input[type=button] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'button', list: 'suggestions' } }], want: 'button' },
-    ],
-    [
-      'input[type=color] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'color', list: 'suggestions' } }],
-        want: NO_CORRESPONDING_ROLE,
-      },
-    ],
-    [
-      'input[type=date] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'date', list: 'suggestions' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=datetime-local] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'datetime-local', list: 'suggestions' } }],
-        want: NO_CORRESPONDING_ROLE,
-      },
-    ],
-    [
-      'input[type=email] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'email', list: 'suggestions' } }], want: 'combobox' },
-    ],
-    [
-      'input[type=file] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'file', list: 'suggestions' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=hidden] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'hidden', list: 'suggestions' } }],
-        want: NO_CORRESPONDING_ROLE,
-      },
-    ],
-    [
-      'input[type=month] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'month', list: 'suggestions' } }],
-        want: NO_CORRESPONDING_ROLE,
-      },
-    ],
-    [
-      'input[type=number] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'number', list: 'suggestions' } }], want: 'spinbutton' },
-    ],
-    [
-      'input[type=password] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'password', list: 'suggestions' } }],
-        want: NO_CORRESPONDING_ROLE,
-      },
-    ],
-    [
-      'input[type=radio] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'radio', list: 'suggestions' } }], want: 'radio' },
-    ],
-    [
-      'input[type=range] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'range', list: 'suggestions' } }], want: 'slider' },
-    ],
-    [
-      'input[type=reset] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'reset', list: 'suggestions' } }], want: 'button' },
-    ],
-    [
-      'input[type=search] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'search', list: 'suggestions' } }], want: 'combobox' },
-    ],
-    [
-      'input[type=submit] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'submit', list: 'suggestions' } }], want: 'button' },
-    ],
-    [
-      'input[type=tel] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'tel', list: 'suggestions' } }], want: 'combobox' },
-    ],
-    [
-      'input[type=text] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'text', list: 'suggestions' } }], want: 'combobox' },
-    ],
-    [
-      'input[type=shrek] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'shrek', list: 'suggestions' } }], want: 'combobox' },
-    ],
-    [
-      'input[type=time] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'time', list: 'suggestions' } }], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=url] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'url', list: 'ursuggestionsls' } }], want: 'combobox' },
-    ],
-    [
-      'input[type=week] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'week', list: 'suggestions' } }], want: NO_CORRESPONDING_ROLE },
-    ],
+    ['input (list)', { given: [{ attributes: { list: 'suggestions' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=button] (list)', { given: [{ attributes: { list: 'suggestions', type: 'button' }, tagName: 'input' }], want: 'button' }],
+    ['input[type=color] (list)', { given: [{ attributes: { list: 'suggestions', type: 'color' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=date] (list)', { given: [{ attributes: { list: 'suggestions', type: 'date' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=datetime-local] (list)', { given: [{ attributes: { list: 'suggestions', type: 'datetime-local' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=email] (list)', { given: [{ attributes: { list: 'suggestions', type: 'email' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=file] (list)', { given: [{ attributes: { list: 'suggestions', type: 'file' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=hidden] (list)', { given: [{ attributes: { list: 'suggestions', type: 'hidden' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=month] (list)', { given: [{ attributes: { list: 'suggestions', type: 'month' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=number] (list)', { given: [{ attributes: { list: 'suggestions', type: 'number' }, tagName: 'input' }], want: 'spinbutton' }],
+    ['input[type=password] (list)', { given: [{ attributes: { list: 'suggestions', type: 'password' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=radio] (list)', { given: [{ attributes: { list: 'suggestions', type: 'radio' }, tagName: 'input' }], want: 'radio' }],
+    ['input[type=range] (list)', { given: [{ attributes: { list: 'suggestions', type: 'range' }, tagName: 'input' }], want: 'slider' }],
+    ['input[type=reset] (list)', { given: [{ attributes: { list: 'suggestions', type: 'reset' }, tagName: 'input' }], want: 'button' }],
+    ['input[type=search] (list)', { given: [{ attributes: { list: 'suggestions', type: 'search' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=submit] (list)', { given: [{ attributes: { list: 'suggestions', type: 'submit' }, tagName: 'input' }], want: 'button' }],
+    ['input[type=tel] (list)', { given: [{ attributes: { list: 'suggestions', type: 'tel' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=text] (list)', { given: [{ attributes: { list: 'suggestions', type: 'text' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=shrek] (list)', { given: [{ attributes: { list: 'suggestions', type: 'shrek' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=time] (list)', { given: [{ attributes: { list: 'suggestions', type: 'time' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=url] (list)', { given: [{ attributes: { list: 'ursuggestionsls', type: 'url' }, tagName: 'input' }], want: 'combobox' }],
+    ['input[type=week] (list)', { given: [{ attributes: { list: 'suggestions', type: 'week' }, tagName: 'input' }], want: NO_CORRESPONDING_ROLE }],
     ['ins', { given: [{ tagName: 'ins' }], want: 'insertion' }],
     ['kbd', { given: [{ tagName: 'kbd' }], want: NO_CORRESPONDING_ROLE }],
     ['label', { given: [{ tagName: 'label' }], want: NO_CORRESPONDING_ROLE }],
     ['legend', { given: [{ tagName: 'legend' }], want: NO_CORRESPONDING_ROLE }],
     ['li', { given: [{ tagName: 'li' }], want: 'listitem' }],
     ['li (list parent)', { given: [{ tagName: 'li' }, { ancestors: [{ tagName: 'ul' }] }], want: 'listitem' }],
-    [
-      'li (list role parent)',
-      {
-        given: [{ tagName: 'li' }, { ancestors: [{ tagName: 'div', attributes: { role: 'list' } }] }],
-        want: 'listitem',
-      },
-    ],
+    ['li (list role parent)', { given: [{ tagName: 'li' }, { ancestors: [{ attributes: { role: 'list' }, tagName: 'div' }] }], want: 'listitem' }],
     ['li (no ancestors)', { given: [{ tagName: 'li' }, { ancestors: [] }], want: 'generic' }],
     ['link', { given: [{ tagName: 'link' }], want: NO_CORRESPONDING_ROLE }],
     ['main', { given: [{ tagName: 'main' }], want: 'main' }],
@@ -445,31 +199,19 @@ describe('getRole', () => {
     ['script', { given: [{ tagName: 'script' }], want: NO_CORRESPONDING_ROLE }],
     ['search', { given: [{ tagName: 'search' }], want: 'search' }],
     ['section', { given: [{ tagName: 'section' }], want: 'generic' }],
-    [
-      'section[aria-label]',
-      { given: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }], want: 'region' },
-    ],
-    [
-      'section[aria-labelledby]',
-      { given: [{ tagName: 'section', attributes: { 'aria-labelledby': 'My section' } }], want: 'region' },
-    ],
-    [
-      'section[aria-label] (empty)',
-      { given: [{ tagName: 'section', attributes: { 'aria-label': '' } }], want: 'generic' },
-    ],
-    [
-      'section[aria-label] (whitespace)',
-      { given: [{ tagName: 'section', attributes: { 'aria-label': ' ' } }], want: 'generic' },
-    ],
-    ['section[title]', { given: [{ tagName: 'section', attributes: { title: 'x' } }], want: 'region' }],
-    ['section[title] (empty)', { given: [{ tagName: 'section', attributes: { title: '' } }], want: 'generic' }],
-    ['section[title] (whitespace)', { given: [{ tagName: 'section', attributes: { title: ' ' } }], want: 'generic' }],
+    ['section[aria-label]', { given: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }], want: 'region' }],
+    ['section[aria-labelledby]', { given: [{ attributes: { 'aria-labelledby': 'My section' }, tagName: 'section' }], want: 'region' }],
+    ['section[aria-label] (empty)', { given: [{ attributes: { 'aria-label': '' }, tagName: 'section' }], want: 'generic' }],
+    ['section[aria-label] (whitespace)', { given: [{ attributes: { 'aria-label': ' ' }, tagName: 'section' }], want: 'generic' }],
+    ['section[title]', { given: [{ attributes: { title: 'x' }, tagName: 'section' }], want: 'region' }],
+    ['section[title] (empty)', { given: [{ attributes: { title: '' }, tagName: 'section' }], want: 'generic' }],
+    ['section[title] (whitespace)', { given: [{ attributes: { title: ' ' }, tagName: 'section' }], want: 'generic' }],
     ['select', { given: [{ tagName: 'select' }], want: 'combobox' }],
-    ['select[size=0]', { given: [{ tagName: 'select', attributes: { size: 0 } }], want: 'combobox' }],
-    ['select[size=1]', { given: [{ tagName: 'select', attributes: { size: 1 } }], want: 'combobox' }],
-    ['select[size=2]', { given: [{ tagName: 'select', attributes: { size: 2 } }], want: 'listbox' }],
-    ['select[multiple]', { given: [{ tagName: 'select', attributes: { multiple: true } }], want: 'listbox' }],
-    ['select[role=generic]', { given: [{ tagName: 'select', attributes: { role: 'generic' } }], want: 'generic' }],
+    ['select[size=0]', { given: [{ attributes: { size: 0 }, tagName: 'select' }], want: 'combobox' }],
+    ['select[size=1]', { given: [{ attributes: { size: 1 }, tagName: 'select' }], want: 'combobox' }],
+    ['select[size=2]', { given: [{ attributes: { size: 2 }, tagName: 'select' }], want: 'listbox' }],
+    ['select[multiple]', { given: [{ attributes: { multiple: true }, tagName: 'select' }], want: 'listbox' }],
+    ['select[role=generic]', { given: [{ attributes: { role: 'generic' }, tagName: 'select' }], want: 'generic' }],
     ['span', { given: [{ tagName: 'span' }], want: 'generic' }],
     ['small', { given: [{ tagName: 'small' }], want: 'generic' }],
     ['source', { given: [{ tagName: 'source' }], want: NO_CORRESPONDING_ROLE }],
@@ -484,61 +226,25 @@ describe('getRole', () => {
     ['td', { given: [{ tagName: 'td' }], want: 'cell' }],
     ['td (no ancestors)', { given: [{ tagName: 'td' }, { ancestors: [] }], want: NO_CORRESPONDING_ROLE }],
     ['td (table)', { given: [{ tagName: 'td' }, { ancestors: [{ tagName: 'table' }] }], want: 'cell' }],
-    [
-      'td (grid)',
-      {
-        given: [{ tagName: 'td' }, { ancestors: [{ tagName: 'table', attributes: { role: 'grid' } }] }],
-        want: 'gridcell',
-      },
-    ],
-    [
-      'td (treegrid)',
-      {
-        given: [{ tagName: 'td' }, { ancestors: [{ tagName: 'table', attributes: { role: 'treegrid' } }] }],
-        want: 'gridcell',
-      },
-    ],
+    ['td (grid)', { given: [{ tagName: 'td' }, { ancestors: [{ attributes: { role: 'grid' }, tagName: 'table' }] }], want: 'gridcell' }],
+    ['td (treegrid)', { given: [{ tagName: 'td' }, { ancestors: [{ attributes: { role: 'treegrid' }, tagName: 'table' }] }], want: 'gridcell' }],
     ['template', { given: [{ tagName: 'template' }], want: NO_CORRESPONDING_ROLE }],
     ['textarea', { given: [{ tagName: 'textarea' }], want: 'textbox' }],
     ['thead', { given: [{ tagName: 'thead' }], want: 'rowgroup' }],
     ['tfoot', { given: [{ tagName: 'tfoot' }], want: 'rowgroup' }],
     ['th', { given: [{ tagName: 'th' }], want: 'rowheader' }],
     ['th (no ancestors)', { given: [{ tagName: 'th' }, { ancestors: [] }], want: NO_CORRESPONDING_ROLE }],
-    ['th[scope=col]', { given: [{ tagName: 'th', attributes: { scope: 'col' } }], want: 'columnheader' }],
-    ['th[scope=colgroup]', { given: [{ tagName: 'th', attributes: { scope: 'colgroup' } }], want: 'columnheader' }],
-    ['th[scope=row]', { given: [{ tagName: 'th', attributes: { scope: 'row' } }], want: 'rowheader' }],
-    ['th[scope=rowgroup]', { given: [{ tagName: 'th', attributes: { scope: 'rowgroup' } }], want: 'rowheader' }],
+    ['th[scope=col]', { given: [{ attributes: { scope: 'col' }, tagName: 'th' }], want: 'columnheader' }],
+    ['th[scope=colgroup]', { given: [{ attributes: { scope: 'colgroup' }, tagName: 'th' }], want: 'columnheader' }],
+    ['th[scope=row]', { given: [{ attributes: { scope: 'row' }, tagName: 'th' }], want: 'rowheader' }],
+    ['th[scope=rowgroup]', { given: [{ attributes: { scope: 'rowgroup' }, tagName: 'th' }], want: 'rowheader' }],
     ['th (table)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'table' }] }], want: 'rowheader' }], // Note: in most browsers, they’ll “fix” it as if it were inside tbody > tr
-    [
-      'th (thead)',
-      { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'thead' }, { tagName: 'table' }] }], want: 'columnheader' },
-    ],
-    [
-      'th (tbody)',
-      { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tbody' }, { tagName: 'table' }] }], want: 'rowheader' },
-    ],
-    [
-      'th (tfoot)',
-      { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tfoot' }, { tagName: 'table' }] }], want: 'rowheader' },
-    ],
-    [
-      'th (row)',
-      { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tr' }, { tagName: 'table' }] }], want: 'rowheader' },
-    ],
-    [
-      'th (grid)',
-      {
-        given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'table', attributes: { role: 'grid' } }] }],
-        want: 'gridcell',
-      },
-    ],
-    [
-      'th (treegrid)',
-      {
-        given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'table', attributes: { role: 'treegrid' } }] }],
-        want: 'gridcell',
-      },
-    ],
+    ['th (thead)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'thead' }, { tagName: 'table' }] }], want: 'columnheader' }],
+    ['th (tbody)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tbody' }, { tagName: 'table' }] }], want: 'rowheader' }],
+    ['th (tfoot)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tfoot' }, { tagName: 'table' }] }], want: 'rowheader' }],
+    ['th (row)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tr' }, { tagName: 'table' }] }], want: 'rowheader' }],
+    ['th (grid)', { given: [{ tagName: 'th' }, { ancestors: [{ attributes: { role: 'grid' }, tagName: 'table' }] }], want: 'gridcell' }],
+    ['th (treegrid)', { given: [{ tagName: 'th' }, { ancestors: [{ attributes: { role: 'treegrid' }, tagName: 'table' }] }], want: 'gridcell' }],
     ['time', { given: [{ tagName: 'time' }], want: 'time' }],
     ['title', { given: [{ tagName: 'title' }], want: NO_CORRESPONDING_ROLE }],
     ['tr', { given: [{ tagName: 'tr' }], want: 'row' }],
@@ -551,26 +257,17 @@ describe('getRole', () => {
 
     // Custom elements
     ['custom element', { given: [{ tagName: 'x-button' as TagName }], want: 'generic' }],
-    [
-      'custom element (with role)',
-      { given: [{ tagName: 'x-button' as TagName, attributes: { role: 'button' } }], want: 'button' },
-    ],
+    ['custom element (with role)', { given: [{ attributes: { role: 'button' }, tagName: 'x-button' as TagName }], want: 'button' }],
 
     // SVG
     ['svg', { given: [{ tagName: 'svg' }], want: 'graphics-document' }],
-    ['svg[role=image]', { given: [{ tagName: 'svg', attributes: { role: 'image' } }], want: 'image' }],
-    [
-      'svg[role=graphics-symbol image]',
-      { given: [{ tagName: 'svg', attributes: { role: 'graphics-symbol image' } }], want: 'graphics-symbol' },
-    ],
+    ['svg[role=image]', { given: [{ attributes: { role: 'image' }, tagName: 'svg' }], want: 'image' }],
+    ['svg[role=graphics-symbol image]', { given: [{ attributes: { role: 'graphics-symbol image' }, tagName: 'svg' }], want: 'graphics-symbol' }],
     ['animate', { given: [{ tagName: 'animate' }], want: 'none' }],
     ['animateMotion', { given: [{ tagName: 'animateMotion' }], want: 'none' }],
     ['animateTransform', { given: [{ tagName: 'animateTransform' }], want: 'none' }],
     ['circle', { given: [{ tagName: 'circle' }], want: 'none' }],
-    [
-      'circle[aria-label]',
-      { given: [{ tagName: 'circle', attributes: { 'aria-label': 'Circle' } }], want: 'graphics-symbol' },
-    ],
+    ['circle[aria-label]', { given: [{ attributes: { 'aria-label': 'Circle' }, tagName: 'circle' }], want: 'graphics-symbol' }],
     ['clipPath', { given: [{ tagName: 'clipPath' }], want: 'none' }],
     ['defs', { given: [{ tagName: 'defs' }], want: 'none' }],
     ['desc', { given: [{ tagName: 'desc' }], want: 'none' }],
@@ -603,9 +300,9 @@ describe('getRole', () => {
     ['filter', { given: [{ tagName: 'filter' }], want: 'none' }],
     ['foreignObject', { given: [{ tagName: 'foreignObject' }], want: 'none' }],
     ['g', { given: [{ tagName: 'g' }], want: 'none' }],
-    ['g[aria-label]', { given: [{ tagName: 'g', attributes: { 'aria-label': 'Group' } }], want: 'group' }],
+    ['g[aria-label]', { given: [{ attributes: { 'aria-label': 'Group' }, tagName: 'g' }], want: 'group' }],
     ['image', { given: [{ tagName: 'image' }], want: 'none' }],
-    ['image', { given: [{ tagName: 'image', attributes: { src: 'foo.png' } }], want: 'image' }],
+    ['image', { given: [{ attributes: { src: 'foo.png' }, tagName: 'image' }], want: 'image' }],
     ['line', { given: [{ tagName: 'line' }], want: 'none' }],
     ['linearGradient', { given: [{ tagName: 'linearGradient' }], want: 'none' }],
     ['marker', { given: [{ tagName: 'marker' }], want: 'none' }],
@@ -627,7 +324,7 @@ describe('getRole', () => {
     ['tspan', { given: [{ tagName: 'tspan' }], want: 'none' }],
     ['use', { given: [{ tagName: 'use' }], want: 'none' }],
     ['view', { given: [{ tagName: 'view' }], want: 'none' }],
-  ];
+  ]; // prettier-ignore
 
   const testedTags = new Set<string>();
 

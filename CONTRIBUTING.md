@@ -53,10 +53,16 @@ pnpm i
 
 ### Linting
 
-Linting and formatting is handled with [Biome](https://biomejs.dev/), a modern linter/formatter for TypeScript. To run the linter, run:
+Linting and formatting is handled with [Oxc](https://oxc.rs/docs/guide/usage/linter.html). To run the linter, run:
 
 ```sh
 pnpm run lint
+```
+
+To auto-format all files, run:
+
+```sh
+pnpm run fmt
 ```
 
 ### Testing

@@ -216,7 +216,11 @@ export type VirtualAncestorList = VirtualElement[];
  * translated when a page is localized:
  * @see https://www.w3.org/TR/wai-aria-1.3/#translatable-attributes
  */
-export type TranslatableAttributes = 'aria-label' | 'aria-placeholder' | 'aria-roledescription' | 'aria-valuetext';
+export type TranslatableAttributes =
+  | 'aria-label'
+  | 'aria-placeholder'
+  | 'aria-roledescription'
+  | 'aria-valuetext';
 
 /**
  * 6.5 Global States and Properties
@@ -355,30 +359,70 @@ export type NameProhibitedAttributes =
   | 'aria-labelledby'
   | 'aria-roledescription';
 /** Value representing either `true` or `false`. The default value for this value type is `false` unless otherwise specified. */
-export type TrueFalseAttribute = { type: 'true/false'; default: boolean; values?: never };
+export interface TrueFalseAttribute {
+  type: 'true/false';
+  default: boolean;
+  values?: never;
+}
 /** Value representing `true`, `false`, `mixed`, or `undefined` values. The default value for this value type is `undefined` unless otherwise specified. */
-export type TristateAttribute = { type: 'tristate'; default: string | undefined; values?: never };
+export interface TristateAttribute {
+  type: 'tristate';
+  default: string | undefined;
+  values?: never;
+}
 /**
  * Value representing `true`, `false`, or `undefined` (not applicable). The default
  * value for this value type is `undefined` unless otherwise specified. For
  * example, an element with aria-expanded set to `false` is not currently
  * expanded; an element with aria-expanded set to `undefined` is not expandable.
  */
-export type TrueFalseUndefinedAttribute = { type: 'true/false/undefined'; default: undefined; values?: never };
+export interface TrueFalseUndefinedAttribute {
+  type: 'true/false/undefined';
+  default: undefined;
+  values?: never;
+}
 /** Reference to the ID of another element in the same document */
-export type IDRefAttribute = { type: 'idRef'; default?: never; values?: never };
+export interface IDRefAttribute {
+  type: 'idRef';
+  default?: never;
+  values?: never;
+}
 /** A list of one or more ID references. */
-export type IDRefListAttribute = { type: 'idRefList'; default?: never; values?: never };
+export interface IDRefListAttribute {
+  type: 'idRefList';
+  default?: never;
+  values?: never;
+}
 /** A numerical value without a fractional component. */
-export type IntegerAttribute = { type: 'integer'; default?: never; values?: never };
+export interface IntegerAttribute {
+  type: 'integer';
+  default?: never;
+  values?: never;
+}
 /** Any real numerical value. */
-export type NumberAttribute = { type: 'number'; default?: never; values?: never };
+export interface NumberAttribute {
+  type: 'number';
+  default?: never;
+  values?: never;
+}
 /** Unconstrained value type. */
-export type StringAttribute = { type: 'string'; default?: never; values?: never };
+export interface StringAttribute {
+  type: 'string';
+  default?: never;
+  values?: never;
+}
 /** One of a limited set of allowed values. The default value is defined in each attribute's Values table, as specified in the Attribute Values section. */
-export type TokenAttribute = { type: 'token'; default: string | undefined; values: string[] };
+export interface TokenAttribute {
+  type: 'token';
+  default: string | undefined;
+  values: string[];
+}
 /** A list of one or more tokens. */
-export type TokenListAttribute = { type: 'tokenList'; default: string | undefined; values: string[] };
+export interface TokenListAttribute {
+  type: 'tokenList';
+  default: string | undefined;
+  values: string[];
+}
 
 export type AttributeData = { category: AttributeCategory[] } & (
   | TrueFalseAttribute

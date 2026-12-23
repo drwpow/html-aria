@@ -1,5 +1,11 @@
 import { describe, expect, test } from 'vitest';
-import { ALL_ROLES, getSupportedRoles, isSupportedRole, NO_ROLES, type TagName } from '../../src/index.js';
+import {
+  ALL_ROLES,
+  getSupportedRoles,
+  isSupportedRole,
+  NO_ROLES,
+  type TagName,
+} from '../../src/index.js';
 import { checkAllTagsTested, checkTestAndTagName } from '../helpers.js';
 
 describe('getSupportedRoles', () => {
@@ -11,27 +17,15 @@ describe('getSupportedRoles', () => {
     },
   ][] = [
     ['a (no href)', { given: [{ tagName: 'a' }], want: ALL_ROLES }],
-    ['a[href=""]', { given: [{ tagName: 'a', attributes: { href: '' } }], want: ['button', 'checkbox', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'switch', 'tab', 'treeitem'] }], // biome-ignore format: long list
-    ['a[href=#url]', { given: [{ tagName: 'a', attributes: { href: '#url' } }], want: ['button', 'checkbox', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'switch', 'tab', 'treeitem'] }], // biome-ignore format: long list
+    ['a[href=""]', { given: [{ attributes: { href: '' }, tagName: 'a' }], want: ['button', 'checkbox', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'switch', 'tab', 'treeitem'] }],
+    ['a[href=#url]', { given: [{ attributes: { href: '#url' }, tagName: 'a' }], want: ['button', 'checkbox', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'switch', 'tab', 'treeitem'] }],
     ['address', { given: [{ tagName: 'address' }], want: ALL_ROLES }],
     ['abbr', { given: [{ tagName: 'abbr' }], want: ALL_ROLES }],
     ['area (no href)', { given: [{ tagName: 'area' }], want: ['button', 'generic', 'link'] }],
-    ['area[href=""]', { given: [{ tagName: 'area', attributes: { href: '' } }], want: ['link'] }],
-    ['area[href=#url]', { given: [{ tagName: 'area', attributes: { href: '#url' } }], want: ['link'] }],
-    [
-      'article',
-      {
-        given: [{ tagName: 'article' }],
-        want: ['article', 'application', 'document', 'feed', 'main', 'none', 'presentation', 'region'], // biome-ignore format: long list
-      },
-    ],
-    [
-      'aside',
-      {
-        given: [{ tagName: 'aside' }],
-        want: ['complementary', 'feed', 'none', 'note', 'presentation', 'region', 'search'],
-      },
-    ],
+    ['area[href=""]', { given: [{ attributes: { href: '' }, tagName: 'area' }], want: ['link'] }],
+    ['area[href=#url]', { given: [{ attributes: { href: '#url' }, tagName: 'area' }], want: ['link'] }],
+    ['article', { given: [{ tagName: 'article' }], want: ['article', 'application', 'document', 'feed', 'main', 'none', 'presentation', 'region'] }],
+    ['aside', { given: [{ tagName: 'aside' }], want: ['complementary', 'feed', 'none', 'note', 'presentation', 'region', 'search'] }],
     ['audio', { given: [{ tagName: 'audio' }], want: ['application'] }],
     ['b', { given: [{ tagName: 'b' }], want: ALL_ROLES }],
     ['base', { given: [{ tagName: 'base' }], want: NO_ROLES }],
@@ -40,13 +34,7 @@ describe('getSupportedRoles', () => {
     ['br', { given: [{ tagName: 'br' }], want: ['none', 'presentation'] }],
     ['blockquote', { given: [{ tagName: 'blockquote' }], want: ALL_ROLES }],
     ['body', { given: [{ tagName: 'body' }], want: ['generic'] }],
-    [
-      'button',
-      {
-        given: [{ tagName: 'button' }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
-      },
-    ],
+    ['button', { given: [{ tagName: 'button' }], want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'] }],
     ['caption', { given: [{ tagName: 'caption' }], want: ['caption'] }],
     ['canvas', { given: [{ tagName: 'canvas' }], want: ALL_ROLES }],
     ['cite', { given: [{ tagName: 'cite' }], want: ALL_ROLES }],
@@ -65,25 +53,13 @@ describe('getSupportedRoles', () => {
     ['dl', { given: [{ tagName: 'dl' }], want: ['group', 'list', 'none', 'presentation'] }],
     ['dt', { given: [{ tagName: 'dt' }], want: ['listitem', 'term'] }],
     ['em', { given: [{ tagName: 'em' }], want: ALL_ROLES }],
-    [
-      'embed',
-      { given: [{ tagName: 'embed' }], want: ['application', 'document', 'img', 'image', 'none', 'presentation'] },
-    ],
+    ['embed', { given: [{ tagName: 'embed' }], want: ['application', 'document', 'img', 'image', 'none', 'presentation'] }],
     ['form', { given: [{ tagName: 'form' }], want: ['form', 'none', 'presentation', 'search'] }],
     ['fieldset', { given: [{ tagName: 'fieldset' }], want: ['group', 'none', 'presentation', 'radiogroup'] }],
     ['figure', { given: [{ tagName: 'figure' }], want: ALL_ROLES }],
     ['figcaption', { given: [{ tagName: 'figcaption' }], want: ['caption', 'group', 'none', 'presentation'] }],
-    [
-      'footer (landmark)',
-      {
-        given: [{ tagName: 'footer' }, { ancestors: [{ tagName: 'main' }] }],
-        want: ['generic', 'group', 'none', 'presentation'],
-      },
-    ],
-    [
-      'footer (default)',
-      { given: [{ tagName: 'footer' }], want: ['contentinfo', 'generic', 'group', 'none', 'presentation'] },
-    ],
+    ['footer (landmark)', { given: [{ tagName: 'footer' }, { ancestors: [{ tagName: 'main' }] }], want: ['generic', 'group', 'none', 'presentation'] }],
+    ['footer (default)', { given: [{ tagName: 'footer' }], want: ['contentinfo', 'generic', 'group', 'none', 'presentation'] }],
     ['h1', { given: [{ tagName: 'h1' }], want: ['heading', 'none', 'presentation', 'tab'] }],
     ['h2', { given: [{ tagName: 'h2' }], want: ['heading', 'none', 'presentation', 'tab'] }],
     ['h3', { given: [{ tagName: 'h3' }], want: ['heading', 'none', 'presentation', 'tab'] }],
@@ -91,30 +67,18 @@ describe('getSupportedRoles', () => {
     ['h5', { given: [{ tagName: 'h5' }], want: ['heading', 'none', 'presentation', 'tab'] }],
     ['h6', { given: [{ tagName: 'h6' }], want: ['heading', 'none', 'presentation', 'tab'] }],
     ['head', { given: [{ tagName: 'head' }], want: NO_ROLES }],
-    [
-      'header (landmark)',
-      {
-        given: [{ tagName: 'header' }, { ancestors: [{ tagName: 'main' }] }],
-        want: ['generic', 'group', 'none', 'presentation'],
-      },
-    ],
-    [
-      'header (default)',
-      { given: [{ tagName: 'header' }], want: ['banner', 'generic', 'group', 'none', 'presentation'] },
-    ],
+    ['header (landmark)', { given: [{ tagName: 'header' }, { ancestors: [{ tagName: 'main' }] }], want: ['generic', 'group', 'none', 'presentation'] }],
+    ['header (default)', { given: [{ tagName: 'header' }], want: ['banner', 'generic', 'group', 'none', 'presentation'] }],
     ['hgroup', { given: [{ tagName: 'hgroup' }], want: ALL_ROLES }],
     ['html', { given: [{ tagName: 'html' }], want: ['document'] }],
     ['hr', { given: [{ tagName: 'hr' }], want: ['none', 'presentation', 'separator'] }],
     ['i', { given: [{ tagName: 'i' }], want: ALL_ROLES }],
-    [
-      'iframe',
-      { given: [{ tagName: 'iframe' }], want: ['application', 'document', 'img', 'image', 'none', 'presentation'] },
-    ],
+    ['iframe', { given: [{ tagName: 'iframe' }], want: ['application', 'document', 'img', 'image', 'none', 'presentation'] }],
     [
       'img (name)',
       {
-        given: [{ tagName: 'img', attributes: { alt: 'Alternate text' } }],
-        want: ['button', 'checkbox', 'image', 'img', 'link', 'math', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'meter', 'option', 'progressbar', 'radio', 'scrollbar', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
+        given: [{ attributes: { alt: 'Alternate text' }, tagName: 'img' }],
+        want: ['button', 'checkbox', 'image', 'img', 'link', 'math', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'meter', 'option', 'progressbar', 'radio', 'scrollbar', 'separator', 'slider', 'switch', 'tab', 'treeitem'],
       },
     ],
     ['img (no name)', { given: [{ tagName: 'img' }], want: ['img', 'image', 'none', 'presentation'] }],
@@ -122,187 +86,70 @@ describe('getSupportedRoles', () => {
     [
       'input[type=button]',
       {
-        given: [{ tagName: 'input', attributes: { type: 'button' } }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
+        given: [{ attributes: { type: 'button' }, tagName: 'input' }],
+        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'],
       },
     ],
     [
       'input[type=checkbox]',
       {
-        given: [{ tagName: 'input', attributes: { type: 'checkbox' } }],
+        given: [{ attributes: { type: 'checkbox' }, tagName: 'input' }],
         want: ['checkbox', 'menuitemcheckbox', 'option', 'switch'],
       },
     ],
     [
       'input[type=checkbox] (pressed)',
       {
-        given: [{ tagName: 'input', attributes: { type: 'checkbox', 'aria-pressed': true } }],
+        given: [{ attributes: { 'aria-pressed': true, type: 'checkbox' }, tagName: 'input' }],
         want: ['button', 'checkbox', 'menuitemcheckbox', 'option', 'switch'],
       },
     ],
-    ['input[type=color]', { given: [{ tagName: 'input', attributes: { type: 'color' } }], want: [] }],
-    ['input[type=date]', { given: [{ tagName: 'input', attributes: { type: 'date' } }], want: [] }],
-    ['input[type=datetime-local]', { given: [{ tagName: 'input', attributes: { type: 'datetime-local' } }], want: [] }],
-    ['input[type=email]', { given: [{ tagName: 'input', attributes: { type: 'email' } }], want: ['textbox'] }],
-    ['input[type=file]', { given: [{ tagName: 'input', attributes: { type: 'file' } }], want: [] }],
-    ['input[type=hidden]', { given: [{ tagName: 'input', attributes: { type: 'hidden' } }], want: [] }],
-    ['input[type=month]', { given: [{ tagName: 'input', attributes: { type: 'month' } }], want: [] }],
-    ['input[type=number]', { given: [{ tagName: 'input', attributes: { type: 'number' } }], want: ['spinbutton'] }],
-    ['input[type=range]', { given: [{ tagName: 'input', attributes: { type: 'range' } }], want: ['slider'] }],
-    ['input[type=password]', { given: [{ tagName: 'input', attributes: { type: 'password' } }], want: [] }],
-    [
-      'input[type=radio]',
-      { given: [{ tagName: 'input', attributes: { type: 'radio' } }], want: ['menuitemradio', 'radio'] },
-    ],
-    ['input[type=range]', { given: [{ tagName: 'input', attributes: { type: 'range' } }], want: ['slider'] }],
-    [
-      'input[type=reset]',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'reset' } }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
-      },
-    ],
-    ['input[type=search]', { given: [{ tagName: 'input', attributes: { type: 'search' } }], want: ['searchbox'] }],
-    [
-      'input[type=submit]',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'submit' } }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
-      },
-    ],
-    ['input[type=tel]', { given: [{ tagName: 'input', attributes: { type: 'tel' } }], want: ['textbox'] }],
-    [
-      'input[type=text]',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'text' } }],
-        want: ['combobox', 'searchbox', 'spinbutton', 'textbox'],
-      },
-    ],
-    [
-      'input[type=shrek]',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'shrek' } }],
-        want: ['combobox', 'searchbox', 'spinbutton', 'textbox'],
-      },
-    ],
-    ['input[type=time]', { given: [{ tagName: 'input', attributes: { type: 'time' } }], want: [] }],
-    ['input[type=url]', { given: [{ tagName: 'input', attributes: { type: 'url' } }], want: ['textbox'] }],
-    ['input[type=week]', { given: [{ tagName: 'input', attributes: { type: 'week' } }], want: [] }],
-    ['input (list)', { given: [{ tagName: 'input', attributes: { list: 'suggestions' } }], want: ['combobox'] }],
-    [
-      'input[type=button] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'button', list: 'suggestions' } }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
-      },
-    ],
-    [
-      'input[type=checkbox] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'checkbox', list: 'suggestions' } }],
-        want: ['checkbox', 'menuitemcheckbox', 'option', 'switch'],
-      },
-    ],
-    [
-      'input[type=checkbox] (list, pressed)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'checkbox', list: 'suggestions', 'aria-pressed': true } }],
-        want: ['button', 'checkbox', 'menuitemcheckbox', 'option', 'switch'],
-      },
-    ],
-    [
-      'input[type=color] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'color', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=date] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'date', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=datetime-local] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'datetime-local', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=email] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'email', list: 'suggestions' } }], want: ['combobox'] },
-    ],
-    [
-      'input[type=file] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'file', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=hidden] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'hidden', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=month] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'month', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=number] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'number', list: 'suggestions' } }], want: ['spinbutton'] },
-    ],
-    [
-      'input[type=range] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'range', list: 'suggestions' } }], want: ['slider'] },
-    ],
-    [
-      'input[type=password] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'password', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=radio] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'radio', list: 'suggestions' } }],
-        want: ['menuitemradio', 'radio'],
-      },
-    ],
-    [
-      'input[type=range] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'range', list: 'suggestions' } }], want: ['slider'] },
-    ],
-    [
-      'input[type=reset] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'reset', list: 'suggestions' } }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
-      },
-    ],
-    [
-      'input[type=search] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'search', list: 'suggestions' } }], want: ['combobox'] },
-    ],
-    [
-      'input[type=submit] (list)',
-      {
-        given: [{ tagName: 'input', attributes: { type: 'submit', list: 'suggestions' } }],
-        want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
-      },
-    ],
-    [
-      'input[type=tel] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'tel', list: 'suggestions' } }], want: ['combobox'] },
-    ],
-    [
-      'input[type=text] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'text', list: 'suggestions' } }], want: ['combobox'] },
-    ],
-    [
-      'input[type=shrek] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'shrek', list: 'suggestions' } }], want: ['combobox'] },
-    ],
-    [
-      'input[type=time] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'time', list: 'suggestions' } }], want: [] },
-    ],
-    [
-      'input[type=url] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'url', list: 'suggestions' } }], want: ['combobox'] },
-    ],
-    [
-      'input[type=week] (list)',
-      { given: [{ tagName: 'input', attributes: { type: 'week', list: 'suggestions' } }], want: [] },
-    ],
+    ['input[type=color]', { given: [{ attributes: { type: 'color' }, tagName: 'input' }], want: [] }],
+    ['input[type=date]', { given: [{ attributes: { type: 'date' }, tagName: 'input' }], want: [] }],
+    ['input[type=datetime-local]', { given: [{ attributes: { type: 'datetime-local' }, tagName: 'input' }], want: [] }],
+    ['input[type=email]', { given: [{ attributes: { type: 'email' }, tagName: 'input' }], want: ['textbox'] }],
+    ['input[type=file]', { given: [{ attributes: { type: 'file' }, tagName: 'input' }], want: [] }],
+    ['input[type=hidden]', { given: [{ attributes: { type: 'hidden' }, tagName: 'input' }], want: [] }],
+    ['input[type=month]', { given: [{ attributes: { type: 'month' }, tagName: 'input' }], want: [] }],
+    ['input[type=number]', { given: [{ attributes: { type: 'number' }, tagName: 'input' }], want: ['spinbutton'] }],
+    ['input[type=range]', { given: [{ attributes: { type: 'range' }, tagName: 'input' }], want: ['slider'] }],
+    ['input[type=password]', { given: [{ attributes: { type: 'password' }, tagName: 'input' }], want: [] }],
+    ['input[type=radio]', { given: [{ attributes: { type: 'radio' }, tagName: 'input' }], want: ['menuitemradio', 'radio'] }],
+    ['input[type=range]', { given: [{ attributes: { type: 'range' }, tagName: 'input' }], want: ['slider'] }],
+    ['input[type=reset]', { given: [{ attributes: { type: 'reset' }, tagName: 'input' }], want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'] }],
+    ['input[type=search]', { given: [{ attributes: { type: 'search' }, tagName: 'input' }], want: ['searchbox'] }],
+    ['input[type=submit]', { given: [{ attributes: { type: 'submit' }, tagName: 'input' }], want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'] }],
+    ['input[type=tel]', { given: [{ attributes: { type: 'tel' }, tagName: 'input' }], want: ['textbox'] }],
+    ['input[type=text]', { given: [{ attributes: { type: 'text' }, tagName: 'input' }], want: ['combobox', 'searchbox', 'spinbutton', 'textbox'] }],
+    ['input[type=shrek]', { given: [{ attributes: { type: 'shrek' }, tagName: 'input' }], want: ['combobox', 'searchbox', 'spinbutton', 'textbox'] }],
+    ['input[type=time]', { given: [{ attributes: { type: 'time' }, tagName: 'input' }], want: [] }],
+    ['input[type=url]', { given: [{ attributes: { type: 'url' }, tagName: 'input' }], want: ['textbox'] }],
+    ['input[type=week]', { given: [{ attributes: { type: 'week' }, tagName: 'input' }], want: [] }],
+    ['input (list)', { given: [{ attributes: { list: 'suggestions' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=button] (list)', { given: [{ attributes: { list: 'suggestions', type: 'button' }, tagName: 'input' }], want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'] }],
+    ['input[type=checkbox] (list)', { given: [{ attributes: { list: 'suggestions', type: 'checkbox' }, tagName: 'input' }], want: ['checkbox', 'menuitemcheckbox', 'option', 'switch'] }],
+    ['input[type=checkbox] (list, pressed)', { given: [{ attributes: { 'aria-pressed': true, list: 'suggestions', type: 'checkbox' }, tagName: 'input' }], want: ['button', 'checkbox', 'menuitemcheckbox', 'option', 'switch'] }],
+    ['input[type=color] (list)', { given: [{ attributes: { list: 'suggestions', type: 'color' }, tagName: 'input' }], want: [] }],
+    ['input[type=date] (list)', { given: [{ attributes: { list: 'suggestions', type: 'date' }, tagName: 'input' }], want: [] }],
+    ['input[type=datetime-local] (list)', { given: [{ attributes: { list: 'suggestions', type: 'datetime-local' }, tagName: 'input' }], want: [] }],
+    ['input[type=email] (list)', { given: [{ attributes: { list: 'suggestions', type: 'email' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=file] (list)', { given: [{ attributes: { list: 'suggestions', type: 'file' }, tagName: 'input' }], want: [] }],
+    ['input[type=hidden] (list)', { given: [{ attributes: { list: 'suggestions', type: 'hidden' }, tagName: 'input' }], want: [] }],
+    ['input[type=month] (list)', { given: [{ attributes: { list: 'suggestions', type: 'month' }, tagName: 'input' }], want: [] }],
+    ['input[type=number] (list)', { given: [{ attributes: { list: 'suggestions', type: 'number' }, tagName: 'input' }], want: ['spinbutton'] }],
+    ['input[type=range] (list)', { given: [{ attributes: { list: 'suggestions', type: 'range' }, tagName: 'input' }], want: ['slider'] }],
+    ['input[type=password] (list)', { given: [{ attributes: { list: 'suggestions', type: 'password' }, tagName: 'input' }], want: [] }],
+    ['input[type=radio] (list)', { given: [{ attributes: { list: 'suggestions', type: 'radio' }, tagName: 'input' }], want: ['menuitemradio', 'radio'] }],
+    ['input[type=range] (list)', { given: [{ attributes: { list: 'suggestions', type: 'range' }, tagName: 'input' }], want: ['slider'] }],
+    ['input[type=reset] (list)', { given: [{ attributes: { list: 'suggestions', type: 'reset' }, tagName: 'input' }], want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'],}],
+    ['input[type=search] (list)', { given: [{ attributes: { list: 'suggestions', type: 'search' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=submit] (list)', { given: [{ attributes: { list: 'suggestions', type: 'submit' }, tagName: 'input' }], want: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'] }],
+    ['input[type=tel] (list)', { given: [{ attributes: { list: 'suggestions', type: 'tel' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=text] (list)', { given: [{ attributes: { list: 'suggestions', type: 'text' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=shrek] (list)', { given: [{ attributes: { list: 'suggestions', type: 'shrek' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=time] (list)', { given: [{ attributes: { list: 'suggestions', type: 'time' }, tagName: 'input' }], want: [] }],
+    ['input[type=url] (list)', { given: [{ attributes: { list: 'suggestions', type: 'url' }, tagName: 'input' }], want: ['combobox'] }],
+    ['input[type=week] (list)', { given: [{ attributes: { list: 'suggestions', type: 'week' }, tagName: 'input' }], want: [] }],
     ['ins', { given: [{ tagName: 'ins' }], want: ALL_ROLES }],
     ['label', { given: [{ tagName: 'label' }], want: [] }],
     ['legend', { given: [{ tagName: 'legend' }], want: [] }],
@@ -315,28 +162,13 @@ describe('getSupportedRoles', () => {
     ['mark', { given: [{ tagName: 'mark' }], want: ALL_ROLES }],
     ['math', { given: [{ tagName: 'math' }], want: ['math'] }],
     ['map', { given: [{ tagName: 'map' }], want: [] }],
-    [
-      'menu',
-      {
-        given: [{ tagName: 'menu' }],
-        want: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // biome-ignore format: long list
-      },
-    ],
+    ['menu', { given: [{ tagName: 'menu' }], want: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'] }],
     ['meta', { given: [{ tagName: 'meta' }], want: [] }],
     ['meter', { given: [{ tagName: 'meter' }], want: ['meter'] }],
-    [
-      'nav',
-      { given: [{ tagName: 'nav' }], want: ['menu', 'menubar', 'navigation', 'none', 'presentation', 'tablist'] },
-    ],
+    ['nav', { given: [{ tagName: 'nav' }], want: ['menu', 'menubar', 'navigation', 'none', 'presentation', 'tablist'] }],
     ['noscript', { given: [{ tagName: 'noscript' }], want: [] }],
     ['object', { given: [{ tagName: 'object' }], want: ['application', 'document', 'img', 'image'] }],
-    [
-      'ol',
-      {
-        given: [{ tagName: 'ol' }],
-        want: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // biome-ignore format: long list
-      },
-    ],
+    ['ol', { given: [{ tagName: 'ol' }], want: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'] }],
     ['optgroup', { given: [{ tagName: 'optgroup' }], want: ['group'] }],
     ['option', { given: [{ tagName: 'option' }], want: ['option'] }],
     ['output', { given: [{ tagName: 'output' }], want: ALL_ROLES }],
@@ -352,22 +184,13 @@ describe('getSupportedRoles', () => {
     ['samp', { given: [{ tagName: 'samp' }], want: ALL_ROLES }],
     ['script', { given: [{ tagName: 'script' }], want: [] }],
     ['search', { given: [{ tagName: 'search' }], want: ['form', 'group', 'none', 'presentation', 'region', 'search'] }],
-    [
-      'section',
-      {
-        given: [{ tagName: 'section' }],
-        want:  ['alert', 'alertdialog', 'application', 'banner', 'complementary', 'contentinfo', 'dialog', 'document', 'feed', 'generic', 'group', 'log', 'main', 'marquee', 'navigation', 'none', 'note', 'presentation', 'region', 'search', 'status', 'tabpanel'], // biome-ignore format: long list
-      },
-    ],
+    ['section', { given: [{ tagName: 'section' }], want:  ['alert', 'alertdialog', 'application', 'banner', 'complementary', 'contentinfo', 'dialog', 'document', 'feed', 'generic', 'group', 'log', 'main', 'marquee', 'navigation', 'none', 'note', 'presentation', 'region', 'search', 'status', 'tabpanel'] }],
     ['select', { given: [{ tagName: 'select' }], want: ['combobox', 'menu'] }],
-    ['select[multiple]', { given: [{ tagName: 'select', attributes: { multiple: true } }], want: ['listbox'] }],
-    ['select[size=1]', { given: [{ tagName: 'select', attributes: { size: 1 } }], want: ['combobox', 'menu'] }],
-    ['select[size=2]', { given: [{ tagName: 'select', attributes: { size: 2 } }], want: ['listbox'] }],
+    ['select[multiple]', { given: [{ attributes: { multiple: true }, tagName: 'select' }], want: ['listbox'] }],
+    ['select[size=1]', { given: [{ attributes: { size: 1 }, tagName: 'select' }], want: ['combobox', 'menu'] }],
+    ['select[size=2]', { given: [{ attributes: { size: 2 }, tagName: 'select' }], want: ['listbox'] }],
     // Note: roles are ignored for getSupportedRoles()! This is only testing the element itself.
-    [
-      'select[role=generic]',
-      { given: [{ tagName: 'select', attributes: { role: 'listbox' } }], want: ['combobox', 'menu'] },
-    ],
+    ['select[role=generic]', { given: [{ attributes: { role: 'listbox' }, tagName: 'select' }], want: ['combobox', 'menu'] }],
     ['slot', { given: [{ tagName: 'slot' }], want: [] }],
     ['small', { given: [{ tagName: 'small' }], want: ALL_ROLES }],
     ['source', { given: [{ tagName: 'source' }], want: [] }],
@@ -384,20 +207,8 @@ describe('getSupportedRoles', () => {
     ['td', { given: [{ tagName: 'td' }], want: ['cell'] }],
     ['td (no ancestors)', { given: [{ tagName: 'td' }, { ancestors: [] }], want: ALL_ROLES }],
     ['td (table)', { given: [{ tagName: 'td' }, { ancestors: [{ tagName: 'table' }] }], want: ['cell'] }],
-    [
-      'td (grid)',
-      {
-        given: [{ tagName: 'td' }, { ancestors: [{ tagName: 'table', attributes: { role: 'grid' } }] }],
-        want: ['gridcell'],
-      },
-    ],
-    [
-      'td (treegrid)',
-      {
-        given: [{ tagName: 'td' }, { ancestors: [{ tagName: 'table', attributes: { role: 'treegrid' } }] }],
-        want: ['gridcell'],
-      },
-    ],
+    ['td (grid)', { given: [{ tagName: 'td' }, { ancestors: [{ attributes: { role: 'grid' }, tagName: 'table' }] }], want: ['gridcell'] }],
+    ['td (treegrid)', { given: [{ tagName: 'td' }, { ancestors: [{ attributes: { role: 'treegrid' }, tagName: 'table' }] }], want: ['gridcell'] }],
     ['thead', { given: [{ tagName: 'thead' }], want: ALL_ROLES }],
     ['template', { given: [{ tagName: 'template' }], want: [] }],
     ['textarea', { given: [{ tagName: 'textarea' }], want: ['textbox'] }],
@@ -411,23 +222,14 @@ describe('getSupportedRoles', () => {
     ['tr (table)', { given: [{ tagName: 'tr' }, { ancestors: [{ tagName: 'table' }] }], want: ['row'] }],
     ['track', { given: [{ tagName: 'track' }], want: [] }],
     ['u', { given: [{ tagName: 'u' }], want: ALL_ROLES }],
-    [
-      'ul',
-      {
-        given: [{ tagName: 'ul' }],
-        want: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // biome-ignore format: long list
-      },
-    ],
+    ['ul', { given: [{ tagName: 'ul' }], want: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'] }],
     ['var', { given: [{ tagName: 'var' }], want: ALL_ROLES }],
     ['video', { given: [{ tagName: 'video' }], want: ['application'] }],
     ['wbr', { given: [{ tagName: 'wbr' }], want: ['none', 'presentation'] }],
 
     // Custom elements
     ['custom-element', { given: [{ tagName: 'custom-element' as TagName }], want: ALL_ROLES }],
-    [
-      'custom-element (no ancestors)',
-      { given: [{ tagName: 'custom-element' as TagName }, { ancestors: [] }], want: ALL_ROLES },
-    ],
+    ['custom-element (no ancestors)', { given: [{ tagName: 'custom-element' as TagName }, { ancestors: [] }], want: ALL_ROLES }],
 
     // SVG
     ['animate', { given: [{ tagName: 'animate' }], want: NO_ROLES }],
@@ -488,7 +290,7 @@ describe('getSupportedRoles', () => {
     ['tspan', { given: [{ tagName: 'tspan' }], want: ALL_ROLES }],
     ['use', { given: [{ tagName: 'use' }], want: ALL_ROLES }],
     ['view', { given: [{ tagName: 'view' }], want: NO_ROLES }],
-  ];
+  ]; // prettier-ignore
 
   const testedTags = new Set<string>();
 

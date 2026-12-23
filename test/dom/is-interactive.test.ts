@@ -97,10 +97,7 @@ describe('isInteractive', () => {
     ['input[type=tel]', { given: ['<input type="tel" />', 'input'], want: true }],
     ['input[type=text]', { given: ['<input type="text" />', 'input'], want: true }],
     ['input[type=text] (disabled)', { given: ['<input type="text" disabled />', 'input'], want: false }],
-    [
-      'input[type=text] (aria-disabled)',
-      { given: ['<input type="text" aria-disabled="true" />', 'input'], want: false },
-    ],
+    ['input[type=text] (aria-disabled)', { given: ['<input type="text" aria-disabled="true" />', 'input'], want: false }],
     ['input[type=time]', { given: ['<input type="time" />', 'input'], want: true }],
     ['input[type=url]', { given: ['<input type="url" />', 'input'], want: true }],
     ['input[type=week]', { given: ['<input type="week" />', 'input'], want: true }],
@@ -157,18 +154,9 @@ describe('isInteractive', () => {
     ['tbody', { given: ['<table><tbody></tbody></table>', 'tbody'], want: false }],
     ['td', { given: ['<table><td></td></table>', 'td'], want: false }],
     ['td[role=gridcell]', { given: ['<table><td role="gridcell"></td></table>', 'td'], want: false }],
-    [
-      'td[tabindex=0,role=gridcell]',
-      { given: ['<table><td tabindex="0" role="gridcell"></td></table>', 'td'], want: true },
-    ],
-    [
-      'td[tabindex=0] (grid descendant)',
-      { given: ['<table tabindex="0" role="grid"><tr><td></td></tr></table>', 'td'], want: true },
-    ],
-    [
-      'td[tabindex=0] (treegrid descendant)',
-      { given: ['<table role="treegrid"><tr><td tabindex="0"><td></tr></table>', 'td'], want: true },
-    ],
+    ['td[tabindex=0,role=gridcell]', { given: ['<table><td tabindex="0" role="gridcell"></td></table>', 'td'], want: true }],
+    ['td[tabindex=0] (grid descendant)', { given: ['<table tabindex="0" role="grid"><tr><td></td></tr></table>', 'td'], want: true }],
+    ['td[tabindex=0] (treegrid descendant)', { given: ['<table role="treegrid"><tr><td tabindex="0"><td></tr></table>', 'td'], want: true }],
     ['template', { given: ['<template></template>', 'template'], want: false }],
     ['textarea', { given: ['<textarea></textarea>', 'textarea'], want: true }],
     ['tfoot', { given: ['<table><tfoot></tfoot></table>', 'tfoot'], want: false }],
@@ -179,14 +167,8 @@ describe('isInteractive', () => {
     ['title', { given: ['<title></title>', 'title'], want: false }],
     ['tr', { given: ['<table><tr></tr></table>', 'tr'], want: false }],
     ['tr[tabindex=0]', { given: ['<table><tr tabindex="0"></tr></table>', 'tr'], want: false }],
-    [
-      'tr[tabindex=0] (grid descendant)',
-      { given: ['<table role="grid"><tr tabindex="0"></tr></table>', 'tr'], want: false },
-    ],
-    [
-      'tr[tabindex=0] (treegrid descendant)',
-      { given: ['<table role="treegrid"><tr tabindex="0"></tr></table>', 'tr'], want: false },
-    ],
+    ['tr[tabindex=0] (grid descendant)', { given: ['<table role="grid"><tr tabindex="0"></tr></table>', 'tr'], want: false }],
+    ['tr[tabindex=0] (treegrid descendant)', { given: ['<table role="treegrid"><tr tabindex="0"></tr></table>', 'tr'], want: false }],
     ['track', { given: ['<track></track>', 'track'], want: false }],
     ['u', { given: ['<u></u>', 'u'], want: false }],
     ['ul', { given: ['<ul></ul>', 'ul'], want: false }],
@@ -196,18 +178,9 @@ describe('isInteractive', () => {
 
     // Custom elements
     ['custom element', { given: ['<custom-element></custom-element>', 'custom-element'], want: false }],
-    [
-      'custom element[role=button]',
-      { given: ['<custom-element role="button"></custom-element>', 'custom-element'], want: false },
-    ],
-    [
-      'custom element[tabindex=0]',
-      { given: ['<custom-element tabindex="0"></custom-element>', 'custom-element'], want: false },
-    ],
-    [
-      'custom element[role=button,tabindex]=0',
-      { given: ['<custom-element role="button" tabindex="0"></custom-element>', 'custom-element'], want: true },
-    ],
+    ['custom element[role=button]', { given: ['<custom-element role="button"></custom-element>', 'custom-element'], want: false }],
+    ['custom element[tabindex=0]', { given: ['<custom-element tabindex="0"></custom-element>', 'custom-element'], want: false }],
+    ['custom element[role=button,tabindex]=0', { given: ['<custom-element role="button" tabindex="0"></custom-element>', 'custom-element'], want: true }],
 
     // SVG
     ['svg', { given: ['<svg></svg>', 'svg'], want: false }],
@@ -216,39 +189,21 @@ describe('isInteractive', () => {
     ['svg[role=button,tabindex]', { given: ['<svg role="button" tabindex="0"></svg>', 'svg'], want: true }],
     ['animate', { given: ['<svg><animate></animate></svg>', 'animate'], want: false }],
     ['animateMotion', { given: ['<svg><animateMotion></animateMotion></svg>', 'animateMotion'], want: false }],
-    [
-      'animateTransform',
-      { given: ['<svg><animateTransform></animateTransform></svg>', 'animateTransform'], want: false },
-    ],
+    ['animateTransform', { given: ['<svg><animateTransform></animateTransform></svg>', 'animateTransform'], want: false }],
     ['circle', { given: ['<svg><circle /></svg>', 'circle'], want: false }],
     ['circle[tabindex]', { given: ['<svg><circle tabindex="0" /></svg>', 'circle'], want: false }],
-    [
-      'circle[role=button,tabindex]',
-      { given: ['<svg><circle role="button" tabindex="0" /></svg>', 'circle'], want: true },
-    ],
+    ['circle[role=button,tabindex]', { given: ['<svg><circle role="button" tabindex="0" /></svg>', 'circle'], want: true }],
     ['clipPath', { given: ['<svg><clipPath></clipPath></svg>', 'clipPath'], want: false }],
     ['defs', { given: ['<svg><defs></defs></svg>', 'defs'], want: false }],
     ['desc', { given: ['<svg><desc></desc></svg>', 'desc'], want: false }],
     ['ellipse', { given: ['<svg><ellipse /></svg>', 'ellipse'], want: false }],
     ['feBlend', { given: ['<svg><filter><feBlend /></filter></svg>', 'feBlend'], want: false }],
     ['feColorMatrix', { given: ['<svg><filter><feColorMatrix /></filter></svg>', 'feColorMatrix'], want: false }],
-    [
-      'feComponentTransfer',
-      { given: ['<svg><filter><feComponentTransfer /></filter></svg>', 'feComponentTransfer'], want: false },
-    ],
+    ['feComponentTransfer', { given: ['<svg><filter><feComponentTransfer /></filter></svg>', 'feComponentTransfer'], want: false }],
     ['feComposite', { given: ['<svg><filter><feComposite /></filter></svg>', 'feComposite'], want: false }],
-    [
-      'feConvolveMatrix',
-      { given: ['<svg><filter><feConvolveMatrix /></filter></svg>', 'feConvolveMatrix'], want: false },
-    ],
-    [
-      'feDiffuseLighting',
-      { given: ['<svg><filter><feDiffuseLighting /></filter></svg>', 'feDiffuseLighting'], want: false },
-    ],
-    [
-      'feDisplacementMap',
-      { given: ['<svg><filter><feDisplacementMap /></filter></svg>', 'feDisplacementMap'], want: false },
-    ],
+    ['feConvolveMatrix', { given: ['<svg><filter><feConvolveMatrix /></filter></svg>', 'feConvolveMatrix'], want: false }],
+    ['feDiffuseLighting', { given: ['<svg><filter><feDiffuseLighting /></filter></svg>', 'feDiffuseLighting'], want: false }],
+    ['feDisplacementMap', { given: ['<svg><filter><feDisplacementMap /></filter></svg>', 'feDisplacementMap'], want: false }],
     ['feDistantLight', { given: ['<svg><filter><feDistantLight /></filter></svg>', 'feDistantLight'], want: false }],
     ['feDropShadow', { given: ['<svg><filter><feDropShadow /></filter></svg>', 'feDropShadow'], want: false }],
     ['feFlood', { given: ['<svg><filter><feFlood /></filter></svg>', 'feFlood'], want: false }],
@@ -262,20 +217,8 @@ describe('isInteractive', () => {
     ['feMergeNode', { given: ['<svg><filter><feMergeNode /></filter></svg>', 'feMergeNode'], want: false }],
     ['feMorphology', { given: ['<svg><filter><feMorphology /></filter></svg>', 'feMorphology'], want: false }],
     ['feOffset', { given: ['<svg><filter><feOffset /></filter></svg>', 'feOffset'], want: false }],
-    [
-      'fePointLight',
-      {
-        given: [
-          '<svg><filter><feSpecularLighting><fePointLight /></feSpecularLighting></filter></svg>',
-          'fePointLight',
-        ],
-        want: false,
-      },
-    ],
-    [
-      'feSpecularLighting',
-      { given: ['<svg><filter><feSpecularLighting /></filter></svg>', 'feSpecularLighting'], want: false },
-    ],
+    ['fePointLight', { given: ['<svg><filter><feSpecularLighting><fePointLight /></feSpecularLighting></filter></svg>', 'fePointLight'], want: false }],
+    ['feSpecularLighting', { given: ['<svg><filter><feSpecularLighting /></filter></svg>', 'feSpecularLighting'], want: false }],
     ['feSpotLight', { given: ['<svg><filter><feSpotLight /></filter></svg>', 'feSpotLight'], want: false }],
     ['feTile', { given: ['<svg><filter><feTile /></filter></svg>', 'feTile'], want: false }],
     ['feTurbulence', { given: ['<svg><filter><feTurbulence /></filter></svg>', 'feTurbulence'], want: false }],
@@ -304,7 +247,7 @@ describe('isInteractive', () => {
     ['tspan', { given: ['<svg><tspan></tspan></svg>', 'tspan'], want: false }],
     ['use', { given: ['<svg><use /></svg>', 'use'], want: false }],
     ['view', { given: ['<svg><view></view></svg>', 'view'], want: false }],
-  ];
+  ]; // prettier-ignore
 
   test.each(tests)('%s', (name, { given, want }) => {
     const { element } = setUpDOM(...given);

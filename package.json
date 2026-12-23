@@ -1,67 +1,60 @@
 {
   "name": "html-aria",
-  "description": "Utilities for creating accessible HTML based on the latest ARIA 1.3 specs. Lightweight, performant, tree-shakeable, and 0 dependencies.",
   "version": "0.5.4",
-  "type": "module",
-  "license": "MIT",
+  "description": "Utilities for creating accessible HTML based on the latest ARIA 1.3 specs. Lightweight, performant, tree-shakeable, and 0 dependencies.",
   "keywords": [
+    "1.3",
     "a11y",
     "accessibility",
     "aria",
-    "react",
-    "1.3",
     "aria-query",
+    "eslint",
     "jsx-a11y",
-    "wai-aria",
-    "eslint"
+    "react",
+    "wai-aria"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/drwpow/html-aria.git"
-  },
-  "main": "./dist/index.mjs",
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      },
-      "default": "./dist/index.mjs"
-    },
-    "./*": "./dist/*.mjs",
-    "./package.json": "./package.json"
-  },
+  "license": "MIT",
   "author": {
     "name": "Drew Powers",
     "email": "drew@pow.rs"
   },
-  "packageManager": "pnpm@10.11.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drwpow/html-aria.git"
+  },
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./*": "./dist/*",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "benchmark": "vitest bench",
-    "build": "unbuild",
-    "format": "biome format . --write",
-    "lint": "biome check .",
+    "build": "tsdown",
+    "lint": "oxlint && oxfmt --check",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "test": "vitest run",
     "version": "pnpm run build && changeset version"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.1.2",
-    "@changesets/changelog-github": "^0.5.1",
-    "@changesets/cli": "^2.29.5",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@types/aria-query": "^5.0.4",
-    "@vitest/browser": "^3.2.4",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
     "aria-query": "^5.3.2",
-    "dom-accessibility-api": "^0.7.0",
-    "happy-dom": "^18.0.1",
-    "jsdom": "^25.0.1",
-    "playwright": "^1.54.1",
-    "tinyglobby": "^0.2.14",
-    "typescript": "^5.8.3",
-    "unbuild": "^3.6.0",
-    "vitest": "^3.2.4"
-  }
+    "dom-accessibility-api": "^0.7.1",
+    "happy-dom": "^21.0.4",
+    "jsdom": "^31.3.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "tinyglobby": "^0.2.17",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.30.1"
 }

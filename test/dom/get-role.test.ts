@@ -31,94 +31,25 @@ describe('getRole', () => {
     ['aside', { given: ['<aside>Aside</aside>', 'aside'], want: 'complementary' }],
     ['aside', { given: ['<aside>Aside</aside>', 'aside'], want: 'complementary' }],
     ['aside (in main)', { given: ['<main><aside></aside></main>', 'aside'], want: 'complementary' }],
-    [
-      'aside (in article in main)',
-      { given: ['<main><article><aside></aside></article></main>', 'aside'], want: 'generic' },
-    ],
-    [
-      'aside[aria-label] (in article in main)',
-      { given: ['<main><article><aside aria-label="Aside"></aside></article></main>', 'aside'], want: 'complementary' },
-    ],
+    ['aside (in article in main)', { given: ['<main><article><aside></aside></article></main>', 'aside'], want: 'generic' }],
+    ['aside[aria-label] (in article in main)', { given: ['<main><article><aside aria-label="Aside"></aside></article></main>', 'aside'], want: 'complementary' }],
     ['aside (in article)', { given: ['<article><aside>Aside</aside></article>', 'aside'], want: 'generic' }],
-    [
-      'aside[aria-label] (in article)',
-      { given: ['<article><aside aria-label="Aside"></aside></article>', 'aside'], want: 'complementary' },
-    ],
+    ['aside[aria-label] (in article)', { given: ['<article><aside aria-label="Aside"></aside></article>', 'aside'], want: 'complementary' }],
     ['aside (in aside)', { given: ['<aside><aside>Aside</aside></aside>', 'aside aside'], want: 'generic' }],
-    [
-      'aside[aria-label] (in aside)',
-      { given: ['<aside><aside aria-label="Aside"></aside></aside>', 'aside[aria-label]'], want: 'complementary' },
-    ],
+    ['aside[aria-label] (in aside)', { given: ['<aside><aside aria-label="Aside"></aside></aside>', 'aside[aria-label]'], want: 'complementary' }],
     ['aside (in <nav>)', { given: ['<nav><aside></aside></nav>', 'aside'], want: 'generic' }],
-    [
-      'aside[aria-label] (in nav)',
-      { given: ['<nav><aside aria-label="Aside"></aside></nav>', 'aside'], want: 'complementary' },
-    ],
+    ['aside[aria-label] (in nav)', { given: ['<nav><aside aria-label="Aside"></aside></nav>', 'aside'], want: 'complementary' }],
     ['aside (in <section>)', { given: ['<section><aside></aside></section>', 'aside'], want: 'generic' }],
-    [
-      'aside[aria-label] (in section)',
-      { given: ['<section><aside aria-label="Aside"></aside></section>', 'aside'], want: 'complementary' },
-    ],
-    [
-      'aside (in section[aria-label])',
-      { given: ['<section aria-label="My section"><aside></aside></section>', 'aside'], want: 'generic' },
-    ],
-    [
-      'aside[title] (in section)',
-      { given: ['<section><aside title="x">x</aside></section>', 'aside'], want: 'complementary' },
-    ],
-    [
-      'aside[aria-label] (in section[aria-label])',
-      {
-        given: ['<section aria-label="My section"><aside aria-label="Aside"></aside></section>', 'aside'],
-        want: 'complementary',
-      },
-    ],
-    [
-      'aside[aria-labelledby] (in section[aria-label])',
-      {
-        given: [
-          '<section aria-label="My section"><aside aria-labelledby="aside-label"></aside></section><div id="aside-label">aside</div>',
-          'aside',
-        ],
-        want: 'complementary',
-      },
-    ],
-    [
-      'aside (empty label in section[aria-label])',
-      {
-        given: ['<section aria-label="My section"><aside aria-label=""></aside></section>', 'aside'],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside (whitespace label in section[aria-label])',
-      {
-        given: ['<section aria-label="My section"><aside aria-label=" "></aside></section>', 'aside'],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside (empty labelledby in section[aria-label])',
-      {
-        given: ['<section aria-label="My section"><aside aria-labelledby=""></aside></section>', 'aside'],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside (whitespace labelledby in section[aria-label])',
-      {
-        given: ['<section aria-label="My section"><aside aria-labelledby=" "></aside></section>', 'aside'],
-        want: 'generic',
-      },
-    ],
-    [
-      'aside[title] (in section[aria-label])',
-      {
-        given: ['<section aria-label="My section"><aside title="Aside"></aside></section>', 'aside'],
-        want: 'complementary',
-      },
-    ],
+    ['aside[aria-label] (in section)', { given: ['<section><aside aria-label="Aside"></aside></section>', 'aside'], want: 'complementary' }],
+    ['aside (in section[aria-label])', { given: ['<section aria-label="My section"><aside></aside></section>', 'aside'], want: 'generic' }],
+    ['aside[title] (in section)', { given: ['<section><aside title="x">x</aside></section>', 'aside'], want: 'complementary' }],
+    ['aside[aria-label] (in section[aria-label])', { given: ['<section aria-label="My section"><aside aria-label="Aside"></aside></section>', 'aside'], want: 'complementary' }],
+    ['aside[aria-labelledby] (in section[aria-label])', { given: ['<section aria-label="My section"><aside aria-labelledby="aside-label"></aside></section><div id="aside-label">aside</div>', 'aside', ], want: 'complementary' }],
+    ['aside (empty label in section[aria-label])', { given: ['<section aria-label="My section"><aside aria-label=""></aside></section>', 'aside'], want: 'generic' }],
+    ['aside (whitespace label in section[aria-label])', { given: ['<section aria-label="My section"><aside aria-label=" "></aside></section>', 'aside'], want: 'generic' }],
+    ['aside (empty labelledby in section[aria-label])', { given: ['<section aria-label="My section"><aside aria-labelledby=""></aside></section>', 'aside'], want: 'generic' }],
+    ['aside (whitespace labelledby in section[aria-label])', { given: ['<section aria-label="My section"><aside aria-labelledby=" "></aside></section>', 'aside'], want: 'generic' }],
+    ['aside[title] (in section[aria-label])', { given: ['<section aria-label="My section"><aside title="Aside"></aside></section>', 'aside'], want: 'complementary' }],
     ['audio', { given: ['<audio></audio>', 'audio'], want: NO_CORRESPONDING_ROLE }],
     ['b', { given: ['<b></b>', 'b'], want: 'generic' }],
     ['base', { given: ['<base></base>', 'base'], want: NO_CORRESPONDING_ROLE }],
@@ -168,19 +99,10 @@ describe('getRole', () => {
     ['iframe', { given: ['<iframe></iframe>', 'iframe'], want: NO_CORRESPONDING_ROLE }],
     ['img (named by alt)', { given: ['<img alt="My image" />', 'img'], want: 'image' }],
     ['img (named by label)', { given: ['<img aria-label="My image"/>', 'img'], want: 'image' }],
-    [
-      'img (named by labelledby)',
-      { given: ['<img aria-labelledby="my-image-1" /><div id="my-image-1">My image</div>', 'img'], want: 'image' },
-    ],
+    ['img (named by labelledby)', { given: ['<img aria-labelledby="my-image-1" /><div id="my-image-1">My image</div>', 'img'], want: 'image' }],
     ['img (named by title)', { given: ['<img title="My image" />', 'img'], want: 'image' }],
     ['img (empty alt named by label)', { given: ['<img alt="" aria-label="My image"/>', 'img'], want: 'image' }],
-    [
-      'img (empty alt named by labelledby)',
-      {
-        given: ['<img alt="" aria-labelledby="my-image-2"/><div id="my-image-2">My image</div>', 'img'],
-        want: 'image',
-      },
-    ],
+    ['img (empty alt named by labelledby)', { given: ['<img alt="" aria-labelledby="my-image-2"/><div id="my-image-2">My image</div>', 'img'], want: 'image' }],
     ['img (no name)', { given: ['<img />', 'img'], want: 'image' }],
     ['img (empty string alt)', { given: ['<img alt="" />', 'img'], want: 'none' }],
     ['img (empty alt)', { given: ['<img alt />', 'img'], want: 'none' }],
@@ -198,10 +120,7 @@ describe('getRole', () => {
     ['input[type=button]', { given: ['<input type="button" />', 'input'], want: 'button' }],
     ['input[type=color]', { given: ['<input type="color" />', 'input'], want: NO_CORRESPONDING_ROLE }],
     ['input[type=date]', { given: ['<input type="date" />', 'input'], want: NO_CORRESPONDING_ROLE }],
-    [
-      'input[type=datetime-local]',
-      { given: ['<input type="datetime-local" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
+    ['input[type=datetime-local]', { given: ['<input type="datetime-local" />', 'input'], want: NO_CORRESPONDING_ROLE }],
     ['input[type=email]', { given: ['<input type="email" />', 'input'], want: 'textbox' }],
     ['input[type=file]', { given: ['<input type="file" />', 'input'], want: NO_CORRESPONDING_ROLE }],
     ['input[type=hidden]', { given: ['<input type="hidden" />', 'input'], want: NO_CORRESPONDING_ROLE }],
@@ -226,92 +145,26 @@ describe('getRole', () => {
     // @see https://www.w3.org/TR/html-aria/#el-input-text-list
     ['input (list)', { given: ['<input list="suggestions" />', 'input'], want: 'combobox' }],
     ['input[type=button] (list)', { given: ['<input type="button" />', 'input'], want: 'button' }],
-    [
-      'input[type=color] (list)',
-      { given: ['<input type="color" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=date] (list)',
-      { given: ['<input type="date" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=datetime-local] (list)',
-      { given: ['<input type="datetime-local" list="suggetsions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=email] (list)',
-      {
-        given: ['<input type="email" list="suggestions" />', 'input'],
-        want: 'combobox',
-      },
-    ],
-    [
-      'input[type=file] (list)',
-      { given: ['<input type="file" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=hidden] (list)',
-      { given: ['<input type="hidden" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=month] (list)',
-      { given: ['<input type="month" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=number] (list)',
-      { given: ['<input type="number" list="suggestions" />', 'input'], want: 'spinbutton' },
-    ],
-    [
-      'input[type=password] (list)',
-      { given: ['<input type="password" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
+    ['input[type=color] (list)', { given: ['<input type="color" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=date] (list)', { given: ['<input type="date" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=datetime-local] (list)', { given: ['<input type="datetime-local" list="suggetsions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=email] (list)', { given: ['<input type="email" list="suggestions" />', 'input'], want: 'combobox' }],
+    ['input[type=file] (list)', { given: ['<input type="file" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=hidden] (list)', { given: ['<input type="hidden" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=month] (list)', { given: ['<input type="month" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=number] (list)', { given: ['<input type="number" list="suggestions" />', 'input'], want: 'spinbutton' }],
+    ['input[type=password] (list)', { given: ['<input type="password" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
     ['input[type=radio] (list)', { given: ['<input type="radio" list="suggestions" />', 'input'], want: 'radio' }],
     ['input[type=range] (list)', { given: ['<input type="range" list="suggestions" />', 'input'], want: 'slider' }],
     ['input[type=reset] (list)', { given: ['<input type="reset" list="suggestions" />', 'input'], want: 'button' }],
-    [
-      'input[type=search] (list)',
-      {
-        given: ['<input type="search" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'],
-        want: 'combobox',
-      },
-    ],
+    ['input[type=search] (list)', { given: ['<input type="search" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'], want: 'combobox' }],
     ['input[type=submit] (list)', { given: ['<input type="submit" list="suggestions" />', 'input'], want: 'button' }],
-    [
-      'input[type=tel] (list)',
-      {
-        given: ['<input type="tel" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'],
-        want: 'combobox',
-      },
-    ],
-    [
-      'input[type=text] (list)',
-      {
-        given: ['<input type="text" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'],
-        want: 'combobox',
-      },
-    ],
-    [
-      'input[type=shrek] (list)',
-      {
-        given: ['<input type="shrek" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'],
-        want: 'combobox',
-      },
-    ],
-    [
-      'input[type=time] (list)',
-      { given: ['<input type="time" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
-    [
-      'input[type=url] (list)',
-      {
-        given: ['<input type="url" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'],
-        want: 'combobox',
-      },
-    ],
-    [
-      'input[type=week] (list)',
-      { given: ['<input type="week" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE },
-    ],
+    ['input[type=tel] (list)', { given: ['<input type="tel" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'], want: 'combobox' }],
+    ['input[type=text] (list)', { given: ['<input type="text" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'], want: 'combobox' }],
+    ['input[type=shrek] (list)', { given: ['<input type="shrek" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'], want: 'combobox' }],
+    ['input[type=time] (list)', { given: ['<input type="time" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
+    ['input[type=url] (list)', { given: ['<input type="url" list="suggestions" /><datalist id="suggestions"></datalist>', 'input'], want: 'combobox' }],
+    ['input[type=week] (list)', { given: ['<input type="week" list="suggestions" />', 'input'], want: NO_CORRESPONDING_ROLE }],
     ['ins', { given: ['<ins></ins>', 'ins'], want: 'insertion' }],
     ['kbd', { given: ['<kbd></kbd>', 'kbd'], want: NO_CORRESPONDING_ROLE }],
     ['label', { given: ['<label></label>', 'label'], want: NO_CORRESPONDING_ROLE }],
@@ -349,38 +202,11 @@ describe('getRole', () => {
     ['section', { given: ['<section></section>', 'section'], want: 'generic' }],
     ['section[aria-label]', { given: ['<section aria-label="My section"></section>', 'section'], want: 'region' }],
     ['section[aria-label] (empty)', { given: ['<section aria-label="">x</section>', 'section'], want: 'generic' }],
-    [
-      'section[aria-label] (whitespace)',
-      { given: ['<section class="ex-generic" aria-label=" ">x</section>', 'section'], want: 'generic' },
-    ],
-    [
-      'section[aria-labelledby]',
-      {
-        given: [
-          '<section aria-labelledby="my-section-labelledby"></section><div id="my-section-labelledby">x</div>',
-          'section',
-        ],
-        want: 'region',
-      },
-    ],
-    [
-      'section[aria-labelledby] (non-existing)',
-      { given: ['<section class="ex-generic" aria-labelledby="non-existing">x</section>', 'section'], want: 'generic' },
-    ],
-    [
-      'section[aria-labelledby] (empty)',
-      {
-        given: ['<section aria-labelledby="section-empty">x</section><div id="section-empty"></div>', 'section'],
-        want: 'generic',
-      },
-    ],
-    [
-      'section[aria-labelledby] (whitespace)',
-      {
-        given: ['<section aria-labelledby="section-space">x</section><div id="section-space"> </div>', 'section'],
-        want: 'generic',
-      },
-    ],
+    ['section[aria-label] (whitespace)', { given: ['<section class="ex-generic" aria-label=" ">x</section>', 'section'], want: 'generic' }],
+    ['section[aria-labelledby]', { given: ['<section aria-labelledby="my-section-labelledby"></section><div id="my-section-labelledby">x</div>', 'section', ], want: 'region' }],
+    ['section[aria-labelledby] (non-existing)', { given: ['<section class="ex-generic" aria-labelledby="non-existing">x</section>', 'section'], want: 'generic' }],
+    ['section[aria-labelledby] (empty)', { given: ['<section aria-labelledby="section-empty">x</section><div id="section-empty"></div>', 'section'], want: 'generic' }],
+    ['section[aria-labelledby] (whitespace)', { given: ['<section aria-labelledby="section-space">x</section><div id="section-space"> </div>', 'section'], want: 'generic' }],
     ['section[title]', { given: ['<section title="x">x</section>', 'section'], want: 'region' }],
     ['section[title] (empty)', { given: ['<section title="">x</section>', 'section'], want: 'generic' }],
     ['section[title] (whitespace)', { given: ['<section title=" ">x</section>', 'section'], want: 'generic' }],
@@ -413,48 +239,18 @@ describe('getRole', () => {
     ['th (row, multiple)', { given: ['<table><tr><th></th><th></th></tr></table>', 'th'], want: 'columnheader' }],
     ['th (row, td sibling)', { given: ['<table><tr><th></th><td></td></tr></table>', 'th'], want: 'rowheader' }],
     ['th (thead, single)', { given: ['<table><thead><tr><th></th></tr></thead></table>', 'th'], want: 'columnheader' }],
-    [
-      'th (thead, multiple)',
-      { given: ['<table><thead><tr><th></th><th></th></tr></thead></table>', 'th'], want: 'columnheader' },
-    ],
-    [
-      'th (thead, td sibling)',
-      { given: ['<table><thead><tr><th></th><td></td></tr></thead></table>', 'th'], want: 'rowheader' },
-    ],
+    ['th (thead, multiple)', { given: ['<table><thead><tr><th></th><th></th></tr></thead></table>', 'th'], want: 'columnheader' }],
+    ['th (thead, td sibling)', { given: ['<table><thead><tr><th></th><td></td></tr></thead></table>', 'th'], want: 'rowheader' }],
     ['th (tbody, single)', { given: ['<table><tbody><tr><th></th></tr></tbody></table>', 'th'], want: 'columnheader' }],
-    [
-      'th (tbody, multiple)',
-      { given: ['<table><tbody><tr><th></th><th></th></tr></tbody></table>', 'th'], want: 'columnheader' },
-    ],
-    [
-      'th (tbody, td sibling)',
-      { given: ['<table><tbody><tr><th></th><td></td></tr></tbody></table>', 'th'], want: 'rowheader' },
-    ],
+    ['th (tbody, multiple)', { given: ['<table><tbody><tr><th></th><th></th></tr></tbody></table>', 'th'], want: 'columnheader' }],
+    ['th (tbody, td sibling)', { given: ['<table><tbody><tr><th></th><td></td></tr></tbody></table>', 'th'], want: 'rowheader' }],
     ['th (tfoot, single)', { given: ['<table><tfoot><tr><th></th></tr></tfoot></table>', 'th'], want: 'columnheader' }],
-    [
-      'th (tfoot, multiple)',
-      { given: ['<table><tfoot><tr><th></th><th></th></tr></tfoot></table>', 'th'], want: 'columnheader' },
-    ],
-    [
-      'th (tfoot, td sibling)',
-      { given: ['<table><tfoot><tr><th></th><td></td></tr></tfoot></table>', 'th'], want: 'rowheader' },
-    ],
+    ['th (tfoot, multiple)', { given: ['<table><tfoot><tr><th></th><th></th></tr></tfoot></table>', 'th'], want: 'columnheader' }],
+    ['th (tfoot, td sibling)', { given: ['<table><tfoot><tr><th></th><td></td></tr></tfoot></table>', 'th'], want: 'rowheader' }],
     ['th[scope=col]', { given: ['<table><tr><th scope="col"></th></tr></table>', 'th'], want: 'columnheader' }],
-    [
-      'th[scope=colgroup]',
-      {
-        given: ['<table><thead><tr><th scope="colgroup"></th></tr></thead></table>', 'th'],
-        want: 'columnheader',
-      },
-    ],
+    ['th[scope=colgroup]', { given: ['<table><thead><tr><th scope="colgroup"></th></tr></thead></table>', 'th'], want: 'columnheader' }],
     ['th[scope=row]', { given: ['<table><tr><th scope="row"></th></tr></table>', 'th'], want: 'rowheader' }],
-    [
-      'th[scope=rowgroup]',
-      {
-        given: ['<table><thead><tr><th scope="rowgroup"></th></tr></thead></table>', 'th'],
-        want: 'rowheader',
-      },
-    ],
+    ['th[scope=rowgroup]', { given: ['<table><thead><tr><th scope="rowgroup"></th></tr></thead></table>', 'th'], want: 'rowheader' }],
     ['th (grid)', { given: ['<table role="grid"><tr><th></th></tr></table>', 'th'], want: 'gridcell' }],
     ['th (treegrid)', { given: ['<table role="treegrid"><tr><th></th></tr></table>', 'th'], want: 'gridcell' }],
     ['time', { given: ['<time></time>', 'time'], want: 'time' }],
@@ -469,112 +265,40 @@ describe('getRole', () => {
 
     // Custom elements
     ['custom element', { given: ['<x-button>My Button</x-button>', 'x-button'], want: 'generic' }],
-    [
-      'custom element (with role)',
-      { given: ['<x-button role="button">My Button</x-button>', 'x-button'], want: 'button' },
-    ],
+    ['custom element (with role)', { given: ['<x-button role="button">My Button</x-button>', 'x-button'], want: 'button' }],
 
     // SVG
     ['svg', { given: ['<svg></svg>', 'svg'], want: 'graphics-document' }],
     ['svg[role=image]', { given: ['<svg role="image"></svg>', 'svg'], want: 'image' }],
-    [
-      'svg[role=graphics-symbol image]',
-      { given: ['<svg role="graphics-symbol image"></svg>', 'svg'], want: 'graphics-symbol' },
-    ],
+    ['svg[role=graphics-symbol image]', { given: ['<svg role="graphics-symbol image"></svg>', 'svg'], want: 'graphics-symbol' }],
     ['a (in svg)', { given: ['<svg><a href="#"></a></svg>', 'a'], want: 'link' }],
     ['a[xlink:href] (in svg)', { given: ['<svg><a xlink:href="#"></a></svg>', 'a'], want: 'link' }],
     ['animate', { given: ['<svg><animate></animate></svg>', 'animate'], want: 'none' }],
     ['animateMotion', { given: ['<svg><animateMotion></animateMotion></svg>', 'animateMotion'], want: 'none' }],
-    [
-      'animateTransform',
-      { given: ['<svg><animateTransform></animateTransform></svg>', 'animateTransform'], want: 'none' },
-    ],
+    ['animateTransform', { given: ['<svg><animateTransform></animateTransform></svg>', 'animateTransform'], want: 'none' }],
     ['circle', { given: ['<svg><circle /></svg>', 'circle'], want: 'none' }],
     ['circle (empty title)', { given: ['<svg><circle><title></title></circle></svg>', 'circle'], want: 'none' }],
-    [
-      'circle (title)',
-      { given: ['<svg><circle><title>Circle</title></circle></svg>', 'circle'], want: 'graphics-symbol' },
-    ],
+    ['circle (title)', { given: ['<svg><circle><title>Circle</title></circle></svg>', 'circle'], want: 'graphics-symbol' }],
     ['circle (empty desc)', { given: ['<svg><circle /></svg>', 'circle'], want: 'none' }],
-    [
-      'circle (desc)',
-      { given: ['<svg><circle><desc>Circle</desc></circle></svg>', 'circle'], want: 'graphics-symbol' },
-    ],
+    ['circle (desc)', { given: ['<svg><circle><desc>Circle</desc></circle></svg>', 'circle'], want: 'graphics-symbol' }],
     ['circle[aria-label]', { given: ['<svg><circle aria-label="Circle" /></svg>', 'circle'], want: 'graphics-symbol' }],
-    [
-      'circle[aria-label][aria-hidden]',
-      { given: ['<svg><circle aria-label="Circle" aria-hidden /></svg>', 'circle'], want: 'none' },
-    ],
-    [
-      'circle[aria-labelledby]',
-      {
-        given: [
-          '<svg><circle aria-labelledby="svg-circle-label" /></svg><div id="svg-circle-label">circle</div>',
-          'circle',
-        ],
-        want: 'graphics-symbol',
-      },
-    ],
-    [
-      'circle[aria-describedby]',
-      {
-        given: [
-          '<svg><circle aria-describedby="svg-circle-description" /></svg><div id="circle-label-description">circle</div>',
-          'circle',
-        ],
-        want: 'graphics-symbol',
-      },
-    ],
-    [
-      'circle[aria-roledescription]',
-      {
-        given: ['<svg><circle aria-roledescription="Interactive circle element" /></svg>', 'circle'],
-        want: 'graphics-symbol',
-      },
-    ],
+    ['circle[aria-label][aria-hidden]', { given: ['<svg><circle aria-label="Circle" aria-hidden /></svg>', 'circle'], want: 'none' }],
+    ['circle[aria-labelledby]', { given: ['<svg><circle aria-labelledby="svg-circle-label" /></svg><div id="svg-circle-label">circle</div>', 'circle', ], want: 'graphics-symbol' }],
+    ['circle[aria-describedby]', { given: ['<svg><circle aria-describedby="svg-circle-description" /></svg><div id="circle-label-description">circle</div>', 'circle', ], want: 'graphics-symbol' }],
+    ['circle[aria-roledescription]', { given: ['<svg><circle aria-roledescription="Interactive circle element" /></svg>', 'circle'], want: 'graphics-symbol' }],
     ['clipPath', { given: ['<svg><clipPath></clipPath></svg>', 'clipPath'], want: 'none' }],
     ['defs', { given: ['<svg><defs></defs></svg>', 'defs'], want: 'none' }],
     ['desc', { given: ['<svg><desc></desc></svg>', 'desc'], want: 'none' }],
     ['ellipse', { given: ['<svg><ellipse /></svg>', 'ellipse'], want: 'none' }],
     ['feBlend', { given: ['<svg><filter><feBlend /></filter></svg>', 'feBlend'], want: 'none' }],
     ['feColorMatrix', { given: ['<svg><filter><feColorMatrix /></filter></svg>', 'feColorMatrix'], want: 'none' }],
-    [
-      'feComponentTransfer',
-      { given: ['<svg><filter><feComponentTransfer /></filter></svg>', 'feComponentTransfer'], want: 'none' },
-    ],
+    ['feComponentTransfer', { given: ['<svg><filter><feComponentTransfer /></filter></svg>', 'feComponentTransfer'], want: 'none' }],
     ['feComposite', { given: ['<svg><filter><feComposite /></filter></svg>', 'feComposite'], want: 'none' }],
-    [
-      'feConvolveMatrix',
-      { given: ['<svg><filter><feConvolveMatrix /></filter></svg>', 'feConvolveMatrix'], want: 'none' },
-    ],
-    [
-      'feDiffuseLighting',
-      {
-        given: ['<svg><filter><feDiffuseLighting></feDiffuseLighting></filter></svg>', 'feDiffuseLighting'],
-        want: 'none',
-      },
-    ],
-    [
-      'feDisplacementMap',
-      { given: ['<svg><filter><feDisplacementMap /></filter></svg>', 'feDisplacementMap'], want: 'none' },
-    ],
-    [
-      'feDistantLight',
-      {
-        given: [
-          '<svg><filter><feSpecularLighting><feDistantLight /></feSpecularLighting></filter></svg>',
-          'feDistantLight',
-        ],
-        want: 'none',
-      },
-    ],
-    [
-      'feDropShadow',
-      {
-        given: ['<svg><filter><feDropShadow /></filter></svg>', 'feDropShadow'],
-        want: 'none',
-      },
-    ],
+    ['feConvolveMatrix', { given: ['<svg><filter><feConvolveMatrix /></filter></svg>', 'feConvolveMatrix'], want: 'none' }],
+    ['feDiffuseLighting', { given: ['<svg><filter><feDiffuseLighting></feDiffuseLighting></filter></svg>', 'feDiffuseLighting'], want: 'none' }],
+    ['feDisplacementMap', { given: ['<svg><filter><feDisplacementMap /></filter></svg>', 'feDisplacementMap'], want: 'none' }],
+    ['feDistantLight', { given: ['<svg><filter><feSpecularLighting><feDistantLight /></feSpecularLighting></filter></svg>', 'feDistantLight', ], want: 'none' }],
+    ['feDropShadow', { given: ['<svg><filter><feDropShadow /></filter></svg>', 'feDropShadow'], want: 'none' }],
     ['feFlood', { given: ['<svg><filter><feFlood /></filter></svg>', 'feFlood'], want: 'none' }],
     ['feFuncA', { given: ['<svg><filter><feFuncA /></filter></svg>', 'feFuncA'], want: 'none' }],
     ['feFuncB', { given: ['<svg><filter><feFuncB /></filter></svg>', 'feFuncB'], want: 'none' }],
@@ -586,30 +310,9 @@ describe('getRole', () => {
     ['feMergeNode', { given: ['<svg><filter><feMergeNode /></filter></svg>', 'feMergeNode'], want: 'none' }],
     ['feMorphology', { given: ['<svg><filter><feMorphology /></filter></svg>', 'feMorphology'], want: 'none' }],
     ['feOffset', { given: ['<svg><filter><feOffset /></filter></svg>', 'feOffset'], want: 'none' }],
-    [
-      'fePointLight',
-      {
-        given: [
-          '<svg><filter><feSpecularLighting><fePointLight /></feSpecularLighting></filter></svg>',
-          'fePointLight',
-        ],
-        want: 'none',
-      },
-    ],
-    [
-      'feSpecularLighting',
-      {
-        given: ['<svg><filter><feSpecularLighting></feSpecularLighting></filter></svg>', 'feSpecularLighting'],
-        want: 'none',
-      },
-    ],
-    [
-      'feSpotLight',
-      {
-        given: ['<svg><filter><feSpecularLighting><feSpotLight /></feSpecularLighting></filter></svg>', 'feSpotLight'],
-        want: 'none',
-      },
-    ],
+    ['fePointLight', { given: ['<svg><filter><feSpecularLighting><fePointLight /></feSpecularLighting></filter></svg>', 'fePointLight', ], want: 'none' }],
+    ['feSpecularLighting', { given: ['<svg><filter><feSpecularLighting></feSpecularLighting></filter></svg>', 'feSpecularLighting'], want: 'none' }],
+    ['feSpotLight', { given: ['<svg><filter><feSpecularLighting><feSpotLight /></feSpecularLighting></filter></svg>', 'feSpotLight'], want: 'none' }],
     ['feTile', { given: ['<svg><filter><feTile /></fitler></svg>', 'feTile'], want: 'none' }],
     ['feTurbulence', { given: ['<svg><filter><feTurbulence /></filter></svg>', 'feTurbulence'], want: 'none' }],
     ['filter', { given: ['<svg><filter></filter></svg>', 'filter'], want: 'none' }],
@@ -641,7 +344,7 @@ describe('getRole', () => {
     ['tspan (title)', { given: ['<svg><tspan></tspan></svg>', 'tspan'], want: 'none' }],
     ['use', { given: ['<svg><use></use></svg>', 'use'], want: 'none' }],
     ['view', { given: ['<svg><view></view></svg>', 'view'], want: 'none' }],
-  ];
+  ]; // prettier-ignore
 
   const testedTags = new Set<string>();
 

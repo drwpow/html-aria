@@ -7,5 +7,8 @@ export function getHeaderRole(
   element: Element | VirtualElement,
   options?: { ancestors?: VirtualAncestorList },
 ): RoleData | undefined {
-  return hasLandmarkParent(element, options?.ancestors) ? roles.generic : roles[tags.header.defaultRole!];
+  if (hasLandmarkParent(element, options?.ancestors)) {
+    return roles.generic;
+  }
+  return tags.header.defaultRole ? roles[tags.header.defaultRole] : undefined;
 }
