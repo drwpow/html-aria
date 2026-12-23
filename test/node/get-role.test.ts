@@ -254,8 +254,14 @@ describe('getRole', () => {
     ],
     ['input', { given: [{ tagName: 'input' }], want: 'textbox' }],
     ['input[type=checkbox]', { given: [{ tagName: 'input', attributes: { type: 'checkbox' } }], want: 'checkbox' }],
-    ['input[type=checkbox][switch]', { given: [{ tagName: 'input', attributes: { type: 'checkbox', switch: '' } }], want: 'switch' }],
-    ['input[type=text][switch]', { given: [{ tagName: 'input', attributes: { type: 'text', switch: '' } }], want: 'textbox' }],
+    [
+      'input[type=checkbox][switch]',
+      { given: [{ tagName: 'input', attributes: { type: 'checkbox', switch: '' } }], want: 'switch' },
+    ],
+    [
+      'input[type=text][switch]',
+      { given: [{ tagName: 'input', attributes: { type: 'text', switch: '' } }], want: 'textbox' },
+    ],
     ['input[type=button]', { given: [{ tagName: 'input', attributes: { type: 'button' } }], want: 'button' }],
     [
       'input[type=color]',
