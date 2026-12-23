@@ -59,7 +59,13 @@ export function getInputRole(element: Element | VirtualElement): RoleData | unde
     type = 'text';
   }
 
-  const role = type in INPUT_ROLE_MAP ? INPUT_ROLE_MAP[type as InputType] : INPUT_ROLE_MAP.text;
+  // The HTML checkbox switch attribute changes its implicit role to switch.
+  // @see https://html.spec.whatwg.org/multipage/input.html#checkbox-state
+  if (type === 'checkbox' && attr(element, 'switch') !== null) {
+    return roles.switch;
+  }
+
+  const role = INPUT_ROLE_MAP[type];
 
   // handle combobox behavior for textbox-type inputs
   // @see https://www.w3.org/TR/html-aria/#el-input-text-list
