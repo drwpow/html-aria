@@ -9,7 +9,7 @@ export function getSelectRole(element: Element | VirtualElement): RoleData | und
   if ((size && size > 1) || typeof multiple === 'string' || typeof multiple === 'boolean') {
     return roles.listbox;
   }
-  return roles[tags.select.defaultRole!];
+  return tags.select.defaultRole ? roles[tags.select.defaultRole] : undefined;
 }
 
 export function getSelectSupportedRoles(element: Element | VirtualElement): ARIARole[] {

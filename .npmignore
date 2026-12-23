@@ -3,8 +3,9 @@
 .github
 .nvmrc
 .vscode
-biome.json
 tsconfig.*
 scripts
 src
 test
+/*.yaml
+/oxlint.*

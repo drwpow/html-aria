@@ -8,8 +8,6 @@ This is designed to be a better replacement for aria-query when working with HTM
 - html-aria and aria-query both follow the [ARIA 1.3 spec](https://w3c.github.io/aria/), but that’s only one part. There are also the [HTML Accessibility API Mappings](https://www.w3.org/TR/html-aam-1.0/) and [HTML to ARIA](https://www.w3.org/TR/html-aria) specs that are critical to working with HTML. While aria-query follows these other documents when it can, its design makes it difficult to apply the advice from all specs, often producing incomplete or incorrect results.
 - html-aria supports ARIA 1.3 while aria-query is still on ARIA 1.2
 
-html-aria is also ESM-compatible and [more performant](./test/node/html-aria.bench.ts).
-
 ## Usage
 
 ### Setup
@@ -30,15 +28,9 @@ Though this library is NOT a lint plugin, it can do most of the work for you. Yo
 
 ```ts
 import { ESLintUtils, TSESTree } from "@typescript-eslint/utils";
-import {
-  getSupportedAttributes,
-  type AriaAttribute,
-  type TagName,
-} from "html-aria";
+import { getSupportedAttributes, type AriaAttribute, type TagName } from "html-aria";
 
-const createRule = ESLintUtils.RuleCreator(
-  (name) => `https://example.com/rule/${name}`
-);
+const createRule = ESLintUtils.RuleCreator((name) => `https://example.com/rule/${name}`);
 
 export default createRule({
   name: "no-unsupported-aria",
@@ -59,10 +51,7 @@ export default createRule({
         const tagName = node.name.name as TagName;
 
         // 1. assemble attributes into a map
-        const attributes: Record<
-          string,
-          string | number | boolean | undefined | null
-        > = {};
+        const attributes: Record<string, string | number | boolean | undefined | null> = {};
         for (const attr of node.attributes) {
           if (
             attr.type === TSESTree.JSXSpreadAttribute ||
@@ -155,10 +144,7 @@ There is also a helper method `isSupportedRole()` to make individual assertions
 import { isSupportedRole } from "html-aria";
 
 isSupportedRole({ tagName: "select" }, "combobox"); // true
-isSupportedRole(
-  { tagName: "select", attributes: { multiple: true } },
-  "listbox"
-); // true
+isSupportedRole({ tagName: "select", attributes: { multiple: true } }, "listbox"); // true
 isSupportedRole({ tagName: "select" }, "listbox"); // false
 isSupportedRole({ tagName: "select" }, "button"); // false
 ```

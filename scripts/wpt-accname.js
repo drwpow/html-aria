@@ -5,18 +5,18 @@ import { glob } from 'tinyglobby';
 
 const TEST_FILE = new URL('../test/dom/get-accdescription.test.ts', import.meta.url);
 const WANT_MATCH = /"property",\n\s+"accDescription",\n\s+"is",\n\s+"([^"]+)"/;
-const WPT_DIR = new URL('./wpt/', import.meta.url);
+const WPT_DIR = new URL('wpt/', import.meta.url);
 
 async function main() {
-  const tests = await glob('accname/**/*.html', { cwd: fileURLToPath(WPT_DIR), absolute: true });
+  const tests = await glob('accname/**/*.html', { absolute: true, cwd: fileURLToPath(WPT_DIR) });
 
   const testcases = [];
 
   for (const testfile of tests) {
     const contents = fs.readFileSync(testfile, 'utf8');
     const want = contents.match(WANT_MATCH)?.[1];
-    let html = contents.substring(contents.indexOf('</p>') + '</p>'.length).trim();
-    html = html.substring(0, html.indexOf('<div id="manualMode">')).trim();
+    let html = contents.slice(contents.indexOf('</p>') + '</p>'.length).trim();
+    html = html.slice(0, html.indexOf('<div id="manualMode">')).trim();
 
     testcases.push([
       path.basename(testfile).replace(/\.html$/, ''),
@@ -32,4 +32,4 @@ async function main() {
   fs.writeFileSync(TEST_FILE, `${old}${JSON.stringify(testcases)}`);
 }
 
-main();
+await main();

@@ -1,11 +1,14 @@
-import { type GetRoleOptions, getRole } from './get-role.js';
+import { getRole, type GetRoleOptions } from './get-role.js';
 import { tags } from './lib/html.js';
 import { attr, getTagName, isDisabled } from './lib/util.js';
 import { getTDRole } from './tags/td.js';
 import type { VirtualElement } from './types.js';
 
 /** Given HTML, can this element be interacted with? */
-export function isInteractive(element: Element | VirtualElement, options?: GetRoleOptions): boolean {
+export function isInteractive(
+  element: Element | VirtualElement,
+  options?: GetRoleOptions,
+): boolean {
   const tagName = getTagName(element);
 
   // if tag doesn’t support any roles, this can’t be interactive
@@ -28,13 +31,13 @@ export function isInteractive(element: Element | VirtualElement, options?: GetRo
   // row is another special case, where it has "widget" as a superclass,
   // but that only applies for grid and treegrid
   if (role?.name === 'row') {
-    const parentTreeGrid = ['grid', 'treegrid'].includes(getTDRole(element, options)?.name as string);
+    const tdRole = getTDRole(element, options)?.name;
+    const parentTreeGrid = tdRole === 'grid' || tdRole === 'treegrid';
     return parentTreeGrid && !!attr(element, 'tabindex');
   }
 
   if (!role) {
     // exception: all <input> tags are interactive, even for nonstandard types
-    const tagName = getTagName(element);
     if (tagName === 'input' && attr(element, 'type') !== 'hidden') {
       return true;
     }

@@ -35,7 +35,13 @@ describe('removeProhibited', () => {
         ],
         { prohibited: ['aria-checked'] },
       ),
-    ).toEqual(['aria-atomic', 'aria-brailleroledescription', 'aria-label', 'aria-labelledby', 'aria-roledescription']);
+    ).toEqual([
+      'aria-atomic',
+      'aria-brailleroledescription',
+      'aria-label',
+      'aria-labelledby',
+      'aria-roledescription',
+    ]);
   });
 
   test('nameProhibited + prohibited', () => {

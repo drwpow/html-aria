@@ -45,7 +45,9 @@ export function getTHRole(
     }
     // non-DOM behavior: follow Safari behavior (look for <thead>/<tbody> ancestor)
     // TODO: if sibling behavior is implemented, use that
-    return options?.ancestors?.some((el) => el.tagName === 'thead') ? roles.columnheader : roles.rowheader;
+    return options?.ancestors?.some((el) => el.tagName === 'thead')
+      ? roles.columnheader
+      : roles.rowheader;
   }
 
   // See previous comment r.e. special behaviour.

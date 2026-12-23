@@ -1,32 +1,32 @@
 import { elementRoles } from 'aria-query';
 import { getRole as domAccessibilityApiGetRole } from 'dom-accessibility-api';
-import { bench, describe } from 'vitest';
-import { getRole } from '../../src/index.js';
+import { it } from 'vitest';
+import { getRole } from '../../dist/index.mjs';
 
-describe('getRole (virtual)', () => {
-  bench('html-aria', () => {
-    getRole({ tagName: 'input', attributes: { type: 'checkbox' } });
-  });
+it('getRole (virtual)', async ({ bench }) => {
+  await bench('html-aria', () => {
+    getRole({ attributes: { type: 'checkbox' }, tagName: 'input' });
+  }).run();
 
-  bench('aria-query', () => {
+  await bench('aria-query', () => {
     elementRoles.get({
-      name: 'input',
       attributes: [{ name: 'type', value: 'checkbox' }],
+      name: 'input',
     });
-  });
+  }).run();
 });
 
 if (typeof document !== 'undefined') {
-  describe('getRole (HTMLElement)', () => {
+  it('getRole (HTMLElement)', async ({ bench }) => {
     const element = document.createElement('input');
     element.type = 'checkbox';
 
-    bench('html-aria', () => {
+    await bench('html-aria', () => {
       getRole(element);
-    });
+    }).run();
 
-    bench('dom-accessibility-api', () => {
+    await bench('dom-accessibility-api', () => {
       domAccessibilityApiGetRole(element);
-    });
+    }).run();
   });
 }

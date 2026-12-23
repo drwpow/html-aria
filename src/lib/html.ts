@@ -34,8 +34,8 @@ export interface TagInfo {
 const SVG_ALWAYS_INACCESSIBLE_ELEMENT: TagInfo = {
   defaultRole: 'none',
   namingProhibited: true,
-  supportedRoles: [],
   supportedAttributesOverride: [],
+  supportedRoles: [],
 };
 /**
  * SVG elements that by default aren’t added to the a11y tree, but MAY be included if certain criteria are met.
@@ -44,170 +44,171 @@ const SVG_ALWAYS_INACCESSIBLE_ELEMENT: TagInfo = {
 const SVG_MAYBE_ACCESSIBLE_ELEMENT: TagInfo = {
   defaultRole: 'none', // ⚠️ these elements will get different default roles if they have an accessible name, but they all default to 'none'
   namingProhibited: true,
-  supportedRoles: ALL_ROLES,
   supportedAttributesOverride: undefined,
+  supportedRoles: ALL_ROLES,
 };
 
+// oxlint-disable-next-line sort-keys -- intentional order
 export const tags: Record<TagName, TagInfo> = {
   // Main root
   html: {
     defaultRole: 'document',
     namingProhibited: false,
-    supportedRoles: ['document'],
     supportedAttributesOverride: [],
+    supportedRoles: ['document'],
   },
 
   // Document metadata
   base: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: NO_ROLES,
     supportedAttributesOverride: [],
+    supportedRoles: NO_ROLES,
   },
   head: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   link: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   meta: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   style: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   title: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
 
   // Sectioning root
   body: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ['generic'],
     // <body> supports all global + generic aria-* attributes EXCEPT aria-hidden
-    supportedAttributesOverride: ['aria-atomic', 'aria-busy', 'aria-controls', 'aria-current', 'aria-describedby', 'aria-description', 'aria-details', 'aria-dropeffect', 'aria-flowto', 'aria-grabbed', 'aria-keyshortcuts', 'aria-live', 'aria-owns', 'aria-relevant'], // biome-ignore format: long list
+    supportedAttributesOverride: ['aria-atomic', 'aria-busy', 'aria-controls', 'aria-current', 'aria-describedby', 'aria-description', 'aria-details', 'aria-dropeffect', 'aria-flowto', 'aria-grabbed', 'aria-keyshortcuts', 'aria-live', 'aria-owns', 'aria-relevant'], // prettier-ignore
+    supportedRoles: ['generic'],
   },
 
   // Content sectioning
   address: {
     defaultRole: 'group',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   article: {
     defaultRole: 'article',
     namingProhibited: false,
-    supportedRoles: ['article', 'application', 'document', 'feed', 'main', 'none', 'presentation', 'region'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['article', 'application', 'document', 'feed', 'main', 'none', 'presentation', 'region'], // prettier-ignore
   },
   aside: {
     defaultRole: 'complementary',
     namingProhibited: false,
-    supportedRoles: ['complementary', 'feed', 'none', 'note', 'presentation', 'region', 'search'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['complementary', 'feed', 'none', 'note', 'presentation', 'region', 'search'],
   },
   footer: {
     defaultRole: 'contentinfo',
     namingProhibited: false,
-    supportedRoles: ['contentinfo', 'generic', 'group', 'none', 'presentation'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['contentinfo', 'generic', 'group', 'none', 'presentation'],
   },
   header: {
     defaultRole: 'banner',
     namingProhibited: false,
-    supportedRoles: ['banner', 'generic', 'group', 'none', 'presentation'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['banner', 'generic', 'group', 'none', 'presentation'],
   },
   h1: {
     defaultRole: 'heading',
     namingProhibited: false,
-    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
   },
   h2: {
     defaultRole: 'heading',
     namingProhibited: false,
-    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
   },
   h3: {
     defaultRole: 'heading',
     namingProhibited: false,
-    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
   },
   h4: {
     defaultRole: 'heading',
     namingProhibited: false,
-    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
   },
   h5: {
     defaultRole: 'heading',
     namingProhibited: false,
-    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
   },
   h6: {
     defaultRole: 'heading',
     namingProhibited: false,
-    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['heading', 'none', 'presentation', 'tab'],
   },
   hgroup: {
     defaultRole: 'group',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   main: {
     defaultRole: 'main',
     namingProhibited: false,
-    supportedRoles: ['main'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['main'],
   },
   nav: {
     defaultRole: 'navigation',
     namingProhibited: false,
-    supportedRoles: ['menu', 'menubar', 'navigation', 'none', 'presentation', 'tablist'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['menu', 'menubar', 'navigation', 'none', 'presentation', 'tablist'],
   },
   section: {
     defaultRole: 'region', // note: for <section>, we can’t determine the accessible name without scanning the entire document. Assume it’s "region".
     namingProhibited: false,
-    supportedRoles: ['alert', 'alertdialog', 'application', 'banner', 'complementary', 'contentinfo', 'dialog', 'document', 'feed', 'generic', 'group', 'log', 'main', 'marquee', 'navigation', 'none', 'note', 'presentation', 'region', 'search', 'status', 'tabpanel'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['alert', 'alertdialog', 'application', 'banner', 'complementary', 'contentinfo', 'dialog', 'document', 'feed', 'generic', 'group', 'log', 'main', 'marquee', 'navigation', 'none', 'note', 'presentation', 'region', 'search', 'status', 'tabpanel'], // prettier-ignore
   },
   search: {
     defaultRole: 'search',
     namingProhibited: false,
-    supportedRoles: ['form', 'group', 'none', 'presentation', 'region', 'search'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['form', 'group', 'none', 'presentation', 'region', 'search'],
   },
 
   // Text content
   blockquote: {
     defaultRole: 'blockquote',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   dd: {
     // - html-aria: no corresponding role
@@ -215,14 +216,14 @@ export const tags: Record<TagName, TagInfo> = {
     // - Chrome, Firefox, Safari: definition
     defaultRole: 'definition',
     namingProhibited: false,
-    supportedRoles: ['definition'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['definition'],
   },
   div: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   dl: {
     // - html-aria: no corresponding role
@@ -230,8 +231,8 @@ export const tags: Record<TagName, TagInfo> = {
     // - Chrome: Definitionlist, Firefox: definitionlist, Safari: no corresponding role
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['group', 'list', 'none', 'presentation'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group', 'list', 'none', 'presentation'],
   },
   dt: {
     // - html-aria: no corresponding role
@@ -239,8 +240,8 @@ export const tags: Record<TagName, TagInfo> = {
     // - Chrome, Firefox, Safari: term
     defaultRole: 'term',
     namingProhibited: false,
-    supportedRoles: ['listitem', 'term'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['listitem', 'term'],
   },
   figcaption: {
     // - html-aria: no corresponding role
@@ -248,531 +249,531 @@ export const tags: Record<TagName, TagInfo> = {
     // - Chrome, Firefox, Safari: caption
     defaultRole: 'caption',
     namingProhibited: true,
-    supportedRoles: ['caption', 'group', 'none', 'presentation'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['caption', 'group', 'none', 'presentation'],
   },
   figure: {
     defaultRole: 'figure',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES, // Note: there are some minor behavioral quirks here which we gloss over
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES, // Note: there are some minor behavioral quirks here which we gloss over,
   },
   hr: {
     defaultRole: 'separator',
     namingProhibited: false,
-    supportedRoles: ['none', 'presentation', 'separator'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['none', 'presentation', 'separator'],
   },
   li: {
     defaultRole: 'listitem',
     namingProhibited: false,
-    supportedRoles: ['listitem'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['listitem'],
   },
   menu: {
     defaultRole: 'list',
     namingProhibited: false,
-    supportedRoles: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // prettier-ignore
   },
   ol: {
     defaultRole: 'list',
     namingProhibited: false,
-    supportedRoles: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // prettier-ignore
   },
   p: {
     defaultRole: 'paragraph',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   pre: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   ul: {
     defaultRole: 'list',
     namingProhibited: false,
-    supportedRoles: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group', 'list', 'listbox', 'menu', 'menubar', 'none', 'presentation', 'radiogroup', 'tablist', 'toolbar', 'tree'], // prettier-ignore
   },
 
   // Inline text semantics
   a: {
     defaultRole: 'link',
     namingProhibited: false,
-    supportedRoles: ['button', 'checkbox', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['button', 'checkbox', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'switch', 'tab', 'treeitem'], // prettier-ignore
   },
   abbr: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   b: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   bdi: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   bdo: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   br: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['none', 'presentation'],
     supportedAttributesOverride: ['aria-hidden'],
+    supportedRoles: ['none', 'presentation'],
   },
   cite: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   code: {
     defaultRole: 'code',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   data: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   dfn: {
     defaultRole: 'term',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   em: {
     defaultRole: 'emphasis',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   i: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   kbd: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   mark: {
     defaultRole: 'mark',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   q: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   rp: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   rt: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   ruby: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   s: {
     defaultRole: 'deletion',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   samp: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   small: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   span: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   strong: {
     defaultRole: 'strong',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   sub: {
     defaultRole: 'subscript',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   sup: {
     defaultRole: 'superscript',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   time: {
     defaultRole: 'time',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   u: {
     defaultRole: 'generic',
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   var: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   wbr: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['none', 'presentation'],
     supportedAttributesOverride: ['aria-hidden'],
+    supportedRoles: ['none', 'presentation'],
   },
 
   // Image and multimedia
   area: {
     defaultRole: 'link',
     namingProhibited: false,
-    supportedRoles: ['link'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['link'],
   },
   audio: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['application'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['application'],
   },
   img: {
     defaultRole: 'none',
     namingProhibited: false,
-    supportedRoles: ['img', 'image', 'none', 'presentation'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['img', 'image', 'none', 'presentation'],
   },
   map: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   track: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   video: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['application'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['application'],
   },
 
   // Embedded content
   embed: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['application', 'document', 'img', 'image', 'none', 'presentation'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['application', 'document', 'img', 'image', 'none', 'presentation'],
   },
   iframe: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['application', 'document', 'img', 'image', 'none', 'presentation'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['application', 'document', 'img', 'image', 'none', 'presentation'],
   },
   object: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ['application', 'document', 'img', 'image'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['application', 'document', 'img', 'image'],
   },
   picture: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: ['aria-hidden'],
+    supportedRoles: [],
   },
   source: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
 
   // SVG and MathML
   svg: {
     defaultRole: 'graphics-document',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   math: {
     defaultRole: 'math',
     namingProhibited: false,
-    supportedRoles: ['math'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['math'],
   },
 
   // Scripting
   canvas: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   noscript: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   script: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
 
   del: {
     defaultRole: 'deletion',
-    supportedRoles: ALL_ROLES,
     namingProhibited: true,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   ins: {
     defaultRole: 'insertion',
-    supportedRoles: ALL_ROLES,
     namingProhibited: true,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
 
   // Table content
   caption: {
     defaultRole: 'caption',
-    supportedRoles: ['caption'],
     namingProhibited: true,
     supportedAttributesOverride: undefined,
+    supportedRoles: ['caption'],
   },
   col: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: NO_ROLES,
     supportedAttributesOverride: [],
+    supportedRoles: NO_ROLES,
   },
   colgroup: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: NO_ROLES,
     supportedAttributesOverride: [],
+    supportedRoles: NO_ROLES,
   },
   table: {
     defaultRole: 'table',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   tbody: {
     defaultRole: 'rowgroup',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   td: {
     defaultRole: 'cell',
     namingProhibited: false,
-    supportedRoles: ['cell'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['cell'],
   },
   tfoot: {
     defaultRole: 'rowgroup',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   th: {
     defaultRole: 'columnheader',
     namingProhibited: false,
-    supportedRoles: ['cell', 'columnheader', 'gridcell', 'rowheader'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['cell', 'columnheader', 'gridcell', 'rowheader'],
   },
   thead: {
     defaultRole: 'rowgroup',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   tr: {
     defaultRole: 'row',
     namingProhibited: false,
-    supportedRoles: ['row'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['row'],
   },
 
   // Forms
   button: {
     defaultRole: 'button',
     namingProhibited: false,
-    supportedRoles: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
     supportedAttributesOverride: undefined,
+    supportedRoles: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // prettier-ignore
   },
   datalist: {
     defaultRole: 'listbox',
     namingProhibited: false,
-    supportedRoles: ['listbox'],
     supportedAttributesOverride: [],
+    supportedRoles: ['listbox'],
   },
   fieldset: {
     defaultRole: 'group',
     namingProhibited: false,
-    supportedRoles: ['group', 'none', 'presentation', 'radiogroup'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group', 'none', 'presentation', 'radiogroup'],
   },
   form: {
     defaultRole: 'form',
     namingProhibited: false,
-    supportedRoles: ['form', 'none', 'presentation', 'search'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['form', 'none', 'presentation', 'search'],
   },
   input: {
     defaultRole: 'textbox',
     namingProhibited: false,
-    supportedRoles: ['combobox', 'searchbox', 'spinbutton', 'textbox'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['combobox', 'searchbox', 'spinbutton', 'textbox'],
   },
   label: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: [],
     supportedAttributesOverride: undefined,
+    supportedRoles: [],
   },
   legend: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: true,
-    supportedRoles: [],
     supportedAttributesOverride: undefined,
+    supportedRoles: [],
   },
   meter: {
     defaultRole: 'meter',
     namingProhibited: false,
-    supportedRoles: ['meter'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['meter'],
   },
   optgroup: {
     defaultRole: 'group',
     namingProhibited: false,
-    supportedRoles: ['group'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group'],
   },
   option: {
     defaultRole: 'option',
     namingProhibited: false,
-    supportedRoles: ['option'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['option'],
   },
   output: {
     defaultRole: 'status',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   progress: {
     defaultRole: 'progressbar',
     namingProhibited: false,
-    supportedRoles: ['progressbar'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['progressbar'],
   },
   select: {
     defaultRole: 'combobox',
     namingProhibited: false,
-    supportedRoles: ['combobox', 'menu'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['combobox', 'menu'],
   },
   textarea: {
     defaultRole: 'textbox',
     namingProhibited: false,
-    supportedRoles: ['textbox'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['textbox'],
   },
 
   // Interactive elements
   details: {
     defaultRole: 'group',
     namingProhibited: false,
-    supportedRoles: ['group'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['group'],
   },
   dialog: {
     defaultRole: 'dialog',
     namingProhibited: false,
-    supportedRoles: ['alertdialog', 'dialog'],
     supportedAttributesOverride: undefined,
+    supportedRoles: ['alertdialog', 'dialog'],
   },
   summary: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
 
   // Web Components
   slot: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
   template: {
     defaultRole: NO_CORRESPONDING_ROLE,
     namingProhibited: false,
-    supportedRoles: [],
     supportedAttributesOverride: [],
+    supportedRoles: [],
   },
 
   // SVG
@@ -839,8 +840,8 @@ export const tags: Record<TagName, TagInfo> = {
   text: {
     defaultRole: 'group',
     namingProhibited: false,
-    supportedRoles: ALL_ROLES,
     supportedAttributesOverride: undefined,
+    supportedRoles: ALL_ROLES,
   },
   textPath: SVG_MAYBE_ACCESSIBLE_ELEMENT,
   // title: (use HTML <title>)

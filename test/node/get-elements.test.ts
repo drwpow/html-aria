@@ -3,7 +3,10 @@ import { getElements, roles } from '../../src/index.js';
 import { checkTestAndTagName } from '../helpers.js';
 
 describe('getElements', () => {
-  const tests: [string, { given: Parameters<typeof getElements>[0]; want: ReturnType<typeof getElements> }][] = [
+  const tests: [
+    string,
+    { given: Parameters<typeof getElements>[0]; want: ReturnType<typeof getElements> },
+  ][] = [
     ['alert', { given: 'alert', want: undefined }],
     ['alertdialog', { given: 'alertdialog', want: undefined }],
     ['application', { given: 'application', want: undefined }],
@@ -13,9 +16,9 @@ describe('getElements', () => {
     ['button', { given: 'button', want: [{ tagName: 'button' }] }],
     ['caption', { given: 'caption', want: [{ tagName: 'caption' }, { tagName: 'figcaption' }] }],
     ['cell', { given: 'cell', want: [{ tagName: 'td' }] }],
-    ['checkbox', { given: 'checkbox', want: [{ tagName: 'input', attributes: { type: 'checkbox' } }] }],
+    ['checkbox', { given: 'checkbox', want: [{ attributes: { type: 'checkbox' }, tagName: 'input' }] }],
     ['code', { given: 'code', want: [{ tagName: 'code' }] }],
-    ['columnheader', { given: 'columnheader', want: [{ tagName: 'th', attributes: { scope: 'col' } }] }],
+    ['columnheader', { given: 'columnheader', want: [{ attributes: { scope: 'col' }, tagName: 'th' }] }],
     ['combobox', { given: 'combobox', want: [{ tagName: 'select' }] }],
     ['comment', { given: 'comment', want: undefined }],
     ['complementary', { given: 'complementary', want: [{ tagName: 'aside' }] }],
@@ -29,53 +32,20 @@ describe('getElements', () => {
     ['feed', { given: 'feed', want: undefined }],
     ['figure', { given: 'figure', want: [{ tagName: 'figure' }] }],
     ['form', { given: 'form', want: [{ tagName: 'form' }] }],
-    ['grid', { given: 'grid', want: [{ tagName: 'table', attributes: { role: 'grid' } }] }],
-    [
-      'gridcell',
-      {
-        given: 'gridcell',
-        want: [{ tagName: 'td', attributes: { role: 'gridcell' } }, { tagName: 'th', attributes: { role: 'gridcell' } }], // biome-ignore format: long list
-      },
-    ],
-    [
-      'generic',
-      {
-        given: 'generic',
-        want: [{ tagName: 'b' }, { tagName: 'div',}, { tagName: 'i' }, { tagName: 'pre' }, { tagName: 'q' }, { tagName: 'samp' }, { tagName: 'small' }, { tagName: 'span' }, { tagName: 'u' }], // biome-ignore format: long list
-      },
-    ],
-    [
-      'group',
-      {
-        given: 'group',
-        want: [{ tagName: 'fieldset' }, { tagName: 'address' }, { tagName: 'details' }, { tagName: 'hgroup' }, { tagName: 'optgroup' }], // biome-ignore format: long list
-      },
-    ],
-    [
-      'graphics-document',
-      { given: 'graphics-document', want: [{ tagName: 'svg', attributes: { role: 'graphics-document document' } }] },
-    ],
-    [
-      'graphics-object',
-      { given: 'graphics-object', want: [{ tagName: 'g', attributes: { role: 'graphics-object' } }] },
-    ],
-    [
-      'graphics-symbol',
-      { given: 'graphics-symbol', want: [{ tagName: 'svg', attributes: { role: 'graphics-symbol img' } }] },
-    ],
-    [
-      'heading',
-      {
-        given: 'heading',
-        want: [{ tagName: 'h1' }, { tagName: 'h2' }, { tagName: 'h3' }, { tagName: 'h4' }, { tagName: 'h5' }, { tagName: 'h6' }], // biome-ignore format: long list
-      },
-    ],
+    ['grid', { given: 'grid', want: [{ attributes: { role: 'grid' }, tagName: 'table' }] }],
+    ['gridcell', { given: 'gridcell', want: [{ attributes: { role: 'gridcell' }, tagName: 'td' }, { attributes: { role: 'gridcell' }, tagName: 'th' }] }],
+    ['generic', { given: 'generic', want: [ { tagName: 'b' }, { tagName: 'div' }, { tagName: 'i' }, { tagName: 'pre' }, { tagName: 'q' }, { tagName: 'samp' }, { tagName: 'small' }, { tagName: 'span' }, { tagName: 'u' }] }],
+    ['group', { given: 'group', want: [ { tagName: 'fieldset' }, { tagName: 'address' }, { tagName: 'details' }, { tagName: 'hgroup' }, { tagName: 'optgroup' }] }],
+    ['graphics-document', { given: 'graphics-document', want: [{ attributes: { role: 'graphics-document document' }, tagName: 'svg' }] }],
+    ['graphics-object', { given: 'graphics-object', want: [{ attributes: { role: 'graphics-object' }, tagName: 'g' }] }],
+    ['graphics-symbol', { given: 'graphics-symbol', want: [{ attributes: { role: 'graphics-symbol img' }, tagName: 'svg' }] }],
+    ['heading', { given: 'heading', want: [{ tagName: 'h1' }, { tagName: 'h2' }, { tagName: 'h3' }, { tagName: 'h4' }, { tagName: 'h5' }, { tagName: 'h6' }] }],
     ['image', { given: 'image', want: [{ tagName: 'img' }] }],
     ['img', { given: 'img', want: [{ tagName: 'img' }] }],
     ['insertion', { given: 'insertion', want: [{ tagName: 'ins' }] }],
     ['link', { given: 'link', want: [{ tagName: 'a' }, { tagName: 'area' }] }],
     ['list', { given: 'list', want: [{ tagName: 'ul' }, { tagName: 'ol' }, { tagName: 'menu' }] }],
-    ['listbox', { given: 'listbox', want: [{ tagName: 'select', attributes: { multiple: true } }] }],
+    ['listbox', { given: 'listbox', want: [{ attributes: { multiple: true }, tagName: 'select' }] }],
     ['listitem', { given: 'listitem', want: [{ tagName: 'li' }] }],
     ['log', { given: 'log', want: undefined }],
     ['main', { given: 'main', want: [{ tagName: 'main' }] }],
@@ -95,58 +65,40 @@ describe('getElements', () => {
     ['paragraph', { given: 'paragraph', want: [{ tagName: 'p' }] }],
     ['presentation', { given: 'presentation', want: undefined }],
     ['progressbar', { given: 'progressbar', want: [{ tagName: 'progress' }] }],
-    ['radio', { given: 'radio', want: [{ tagName: 'input', attributes: { type: 'radio' } }] }],
+    ['radio', { given: 'radio', want: [{ attributes: { type: 'radio' }, tagName: 'input' }] }],
     ['radiogroup', { given: 'radiogroup', want: undefined }],
     ['region', { given: 'region', want: [{ tagName: 'section' }] }],
     ['row', { given: 'row', want: [{ tagName: 'tr' }] }],
     ['rowgroup', { given: 'rowgroup', want: [{ tagName: 'tbody' }, { tagName: 'tfoot' }, { tagName: 'thead' }] }],
-    ['rowheader', { given: 'rowheader', want: [{ tagName: 'th', attributes: { scope: 'row' } }] }],
+    ['rowheader', { given: 'rowheader', want: [{ attributes: { scope: 'row' }, tagName: 'th' }] }],
     ['sectionfooter', { given: 'sectionfooter', want: undefined }],
     ['sectionheader', { given: 'sectionheader', want: undefined }],
     ['scrollbar', { given: 'scrollbar', want: undefined }],
     ['search', { given: 'search', want: [{ tagName: 'search' }] }],
-    ['searchbox', { given: 'searchbox', want: [{ tagName: 'input', attributes: { type: 'search' } }] }],
+    ['searchbox', { given: 'searchbox', want: [{ attributes: { type: 'search' }, tagName: 'input' }] }],
     ['separator', { given: 'separator', want: [{ tagName: 'hr' }] }],
-    ['slider', { given: 'slider', want: [{ tagName: 'input', attributes: { type: 'range' } }] }],
-    ['spinbutton', { given: 'spinbutton', want: [{ tagName: 'input', attributes: { type: 'number' } }] }],
+    ['slider', { given: 'slider', want: [{ attributes: { type: 'range' }, tagName: 'input' }] }],
+    ['spinbutton', { given: 'spinbutton', want: [{ attributes: { type: 'number' }, tagName: 'input' }] }],
     ['status', { given: 'status', want: [{ tagName: 'output' }] }],
     ['strong', { given: 'strong', want: [{ tagName: 'strong' }] }],
     ['subscript', { given: 'subscript', want: [{ tagName: 'sub' }] }],
     ['suggestion', { given: 'suggestion', want: undefined }],
     ['superscript', { given: 'superscript', want: [{ tagName: 'sup' }] }],
-    ['switch', { given: 'switch', want: [{ tagName: 'input', attributes: { type: 'checkbox', role: 'switch' } }] }],
+    ['switch', { given: 'switch', want: [{ attributes: { role: 'switch', type: 'checkbox' }, tagName: 'input' }] }],
     ['table', { given: 'table', want: [{ tagName: 'table' }] }],
-    ['tab', { given: 'tab', want: [{ tagName: 'button', attributes: { type: 'button', role: 'tab' } }] }],
-    [
-      'tablist',
-      {
-        given: 'tablist',
-        want: [{ tagName: 'menu', attributes: { role: 'tablist' } }, { tagName: 'ol', attributes: { role: 'tablist' } }, { tagName: 'ul', attributes: { role: 'tablist' } }], // biome-ignore format: long list
-      },
-    ],
+    ['tab', { given: 'tab', want: [{ attributes: { role: 'tab', type: 'button' }, tagName: 'button' }] }],
+    ['tablist', { given: 'tablist', want: [{ attributes: { role: 'tablist' }, tagName: 'menu' }, { attributes: { role: 'tablist' }, tagName: 'ol' }, { attributes: { role: 'tablist' }, tagName: 'ul' }] }],
     ['tabpanel', { given: 'tabpanel', want: undefined }],
     ['term', { given: 'term', want: [{ tagName: 'dfn' }, { tagName: 'dt' }] }],
-    ['textbox', { given: 'textbox', want: [{ tagName: 'input', attributes: { type: 'text' } }] }],
+    ['textbox', { given: 'textbox', want: [{ attributes: { type: 'text' }, tagName: 'input' }] }],
     ['time', { given: 'time', want: [{ tagName: 'time' }] }],
     ['timer', { given: 'timer', want: undefined }],
-    [
-      'toolbar',
-      {
-        given: 'toolbar',
-        want: [{ tagName: 'menu', attributes: { role: 'toolbar' } }, { tagName: 'ol', attributes: { role: 'toolbar' } }, { tagName: 'ul', attributes: { role: 'toolbar' } }], // biome-ignore format: long list
-      },
-    ],
+    ['toolbar', { given: 'toolbar', want: [{ attributes: { role: 'toolbar' }, tagName: 'menu' }, { attributes: { role: 'toolbar' }, tagName: 'ol' }, { attributes: { role: 'toolbar' }, tagName: 'ul' }] }],
     ['tooltip', { given: 'tooltip', want: undefined }],
-    [
-      'tree',
-      {
-        given: 'tree',
-        want: [{ tagName: 'menu', attributes: { role: 'tree' } }, { tagName: 'ol', attributes: { role: 'tree' } }, { tagName: 'ul', attributes: { role: 'tree' } }], // biome-ignore format: long list
-      },
-    ],
-    ['treegrid', { given: 'treegrid', want: [{ tagName: 'table', attributes: { role: 'treegrid' } }] }],
+    ['tree', { given: 'tree', want: [{ attributes: { role: 'tree' }, tagName: 'menu' }, { attributes: { role: 'tree' }, tagName: 'ol' }, { attributes: { role: 'tree' }, tagName: 'ul' }] }],
+    ['treegrid', { given: 'treegrid', want: [{ attributes: { role: 'treegrid' }, tagName: 'table' }] }],
     ['treeitem', { given: 'treeitem', want: undefined }],
-  ];
+  ]; // prettier-ignore
 
   const allRoles = new Set<string>();
 

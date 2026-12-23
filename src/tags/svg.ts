@@ -9,8 +9,8 @@ const SVG_ACCESSIBLE_ROLE_MAPPING = {
   ellipse: roles['graphics-symbol'],
   foreignObject: roles.group,
   g: roles.group,
-  line: roles['graphics-symbol'],
   image: roles.image,
+  line: roles['graphics-symbol'],
   path: roles['graphics-symbol'],
   polygon: roles['graphics-symbol'],
   polyline: roles['graphics-symbol'],
@@ -29,12 +29,13 @@ const SVG_ACCESSIBLE_ROLE_MAPPING = {
  */
 export function getSvgElementRole(element: Element | VirtualElement): RoleData | undefined {
   const tagName = getTagName(element);
-  const defaultRole = roles[tags[tagName]?.defaultRole!];
+  const defaultRole = tags[tagName]?.defaultRole ? roles[tags[tagName].defaultRole] : undefined;
   if (!(tagName in SVG_ACCESSIBLE_ROLE_MAPPING)) {
     return defaultRole;
   }
 
-  const accessibleRole = SVG_ACCESSIBLE_ROLE_MAPPING[tagName as keyof typeof SVG_ACCESSIBLE_ROLE_MAPPING];
+  const accessibleRole =
+    SVG_ACCESSIBLE_ROLE_MAPPING[tagName as keyof typeof SVG_ACCESSIBLE_ROLE_MAPPING];
 
   const ariaHidden = attr(element, 'aria-hidden');
   const isHidden = ariaHidden === '' || String(ariaHidden) === 'true';
@@ -56,7 +57,8 @@ export function getSvgElementRole(element: Element | VirtualElement): RoleData |
   }
 
   // Name step 2: look for <title> or <desc> children (that aren’t empty whitespace)
-  const hasTextChild = 'querySelector' in element && element.querySelector('title,desc')?.textContent?.trim().length;
+  const hasTextChild =
+    'querySelector' in element && element.querySelector('title,desc')?.textContent?.trim().length;
   if (hasTextChild) {
     return accessibleRole;
   }

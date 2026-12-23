@@ -1,41 +1,41 @@
-import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vitest/config";
+import { playwright } from '@vitest/browser-playwright';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
     projects: [
       {
         test: {
-          name: "node",
-          include: ["./test/node/**/*.test.ts"],
-          environment: "node",
+          environment: 'node',
+          include: ['./test/node/**/*.test.ts'],
+          name: 'node',
         },
       },
       {
         test: {
-          name: "jsdom",
-          include: ["./test/dom/**/*.test.ts"],
-          exclude: ["./test/dom/get-acc-name.test.ts"], // this doesn’t have full browser APIs
-          environment: "jsdom",
+          environment: 'jsdom',
+          exclude: ['./test/dom/get-acc-name.test.ts'], // this doesn’t have full browser APIs
+          include: ['./test/dom/**/*.test.ts'],
+          name: 'jsdom',
         },
       },
       {
         test: {
-          name: "happy-dom",
-          include: ["./test/dom/**/*.test.ts"],
-          exclude: ["./test/dom/get-acc-name.test.ts"], // this doesn’t have full browser APIs
-          environment: "happy-dom",
+          environment: 'happy-dom',
+          exclude: ['./test/dom/get-acc-name.test.ts'], // this doesn’t have full browser APIs
+          include: ['./test/dom/**/*.test.ts'],
+          name: 'happy-dom',
         },
       },
       {
         test: {
-          name: "browser",
-          include: ["./test/dom/**/*.test.ts"],
           browser: {
-            provider: playwright(),
             enabled: true,
-            instances: [{ browser: "chromium" }],
+            instances: [{ browser: 'chromium' }],
+            provider: playwright(),
           },
+          include: ['./test/dom/**/*.test.ts'],
+          name: 'browser',
         },
       },
     ],

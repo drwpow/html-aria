@@ -24,18 +24,36 @@ describe('getAccNameAndDescription', () => {
       ['a', { given: ['<a href="#" data-testid="a">Name</a>', '[data-testid=a]'], want: 'Name' }],
       [
         'a (span)',
-        { given: ['<a href="#" data-testid="a-span"><span>Name</span></a>', '[data-testid=a-span]'], want: 'Name' },
+        {
+          given: ['<a href="#" data-testid="a-span"><span>Name</span></a>', '[data-testid=a-span]'],
+          want: 'Name',
+        },
       ],
-      ['button', { given: ['<button data-testid="button">Name</button>', '[data-testid=button]'], want: 'Name' }],
+      [
+        'button',
+        {
+          given: ['<button data-testid="button">Name</button>', '[data-testid=button]'],
+          want: 'Name',
+        },
+      ],
       [
         'button (empty)',
-        { given: ['<button data-testid="button-empty"></button>', '[data-testid=button-empty]'], want: '' },
+        {
+          given: ['<button data-testid="button-empty"></button>', '[data-testid=button-empty]'],
+          want: '',
+        },
       ],
-      ['button[aria-label]', { given: ['<button aria-label="Name">Bad</button>', 'button[aria-label]'], want: 'Name' }],
+      [
+        'button[aria-label]',
+        { given: ['<button aria-label="Name">Bad</button>', 'button[aria-label]'], want: 'Name' },
+      ],
       [
         'button[aria-labelledby]',
         {
-          given: ['<span id=":id:">Name</span><button aria-labelledby=":id:">Bad</button>', 'button[aria-labelledby]'],
+          given: [
+            '<span id=":id:">Name</span><button aria-labelledby=":id:">Bad</button>',
+            'button[aria-labelledby]',
+          ],
           want: 'Name',
         },
       ],
@@ -59,21 +77,42 @@ describe('getAccNameAndDescription', () => {
           want: 'Bad',
         },
       ],
-      ['button[title]', { given: ['<button title="Name"></button>', 'button[title=Name]'], want: 'Name' }],
+      [
+        'button[title]',
+        { given: ['<button title="Name"></button>', 'button[title=Name]'], want: 'Name' },
+      ],
       ['dfn', { given: ['<dfn>Name</dfn>', 'dfn'], want: '' }],
-      ['fieldset', { given: ['<fieldset><legend>Name</legend></fieldset>', 'fieldset'], want: 'Name' }],
+      [
+        'fieldset',
+        { given: ['<fieldset><legend>Name</legend></fieldset>', 'fieldset'], want: 'Name' },
+      ],
       ['fieldset (empty)', { given: ['<fieldset></fieldset>', 'fieldset'], want: '' }],
-      ['fieldset[title]', { given: ['<fieldset title="Name"></fieldset>', 'fieldset'], want: 'Name' }],
+      [
+        'fieldset[title]',
+        { given: ['<fieldset title="Name"></fieldset>', 'fieldset'], want: 'Name' },
+      ],
       ['li', { given: ['<li>Name</li>', 'li'], want: '' }],
       ['input[type=button]', { given: ['<input type="button">', 'input'], want: '' }],
-      ['input[type=button][aria-label]', { given: ['<input aria-label="Name" type="button">', 'input'], want: 'Name' }],
+      [
+        'input[type=button][aria-label]',
+        { given: ['<input aria-label="Name" type="button">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=button][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="button">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="button">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=button] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="button">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="button">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=button] (label, nested)',
@@ -89,18 +128,39 @@ describe('getAccNameAndDescription', () => {
           want: 'Name Two',
         },
       ],
-      ['input[type=button][value]', { given: ['<input type="button" value="Name">', 'input'], want: 'Name' }],
-      ['input[type=button][title]', { given: ['<input type="button" title="Name">', 'input'], want: 'Name' }],
-      ['input[type=button][placeholder]', { given: ['<input type="button" placeholder="Name">', 'input'], want: '' }],
+      [
+        'input[type=button][value]',
+        { given: ['<input type="button" value="Name">', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=button][title]',
+        { given: ['<input type="button" title="Name">', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=button][placeholder]',
+        { given: ['<input type="button" placeholder="Name">', 'input'], want: '' },
+      ],
       ['input[type=email]', { given: ['<input type="email">', 'input'], want: '' }],
-      ['input[type=email][aria-label]', { given: ['<input aria-label="Name" type="email">', 'input'], want: 'Name' }],
+      [
+        'input[type=email][aria-label]',
+        { given: ['<input aria-label="Name" type="email">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=email][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="email">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="email">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=email] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="email">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="email">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=email] (label, nested)',
@@ -109,21 +169,42 @@ describe('getAccNameAndDescription', () => {
       [
         'input[type=email] (label, multiple)',
         {
-          given: ['<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="email">', 'input'],
+          given: [
+            '<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="email">',
+            'input',
+          ],
           want: 'Name Two',
         },
       ],
-      ['input[type=email][title]', { given: ['<input type="email" title="Name">', 'input'], want: 'Name' }],
-      ['input[type=email][placeholder]', { given: ['<input type="email" placeholder="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=email][title]',
+        { given: ['<input type="email" title="Name">', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=email][placeholder]',
+        { given: ['<input type="email" placeholder="Name">', 'input'], want: 'Name' },
+      ],
       ['input[type=number]', { given: ['<input type="number">', 'input'], want: '' }],
-      ['input[type=number][aria-label]', { given: ['<input aria-label="Name" type="number">', 'input'], want: 'Name' }],
+      [
+        'input[type=number][aria-label]',
+        { given: ['<input aria-label="Name" type="number">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=number][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="number">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="number">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=number] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="number">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="number">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=number] (label, nested)',
@@ -139,7 +220,10 @@ describe('getAccNameAndDescription', () => {
           want: 'Name Two',
         },
       ],
-      ['input[type=number][title]', { given: ['<input type="number" title="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=number][title]',
+        { given: ['<input type="number" title="Name">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=number][placeholder]',
         { given: ['<input type="number" placeholder="Name">', 'input'], want: 'Name' },
@@ -151,11 +235,20 @@ describe('getAccNameAndDescription', () => {
       ],
       [
         'input[type=password][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="password">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="password">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=password] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="password">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="password">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=password] (label, nested)',
@@ -171,16 +264,31 @@ describe('getAccNameAndDescription', () => {
           want: 'Name Two',
         },
       ],
-      ['input[type=password][title]', { given: ['<input type="password" title="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=password][title]',
+        { given: ['<input type="password" title="Name">', 'input'], want: 'Name' },
+      ],
       ['input[type=reset]', { given: ['<input type="reset">', 'input'], want: '' }],
-      ['input[type=reset][aria-label]', { given: ['<input aria-label="Name" type="reset">', 'input'], want: 'Name' }],
+      [
+        'input[type=reset][aria-label]',
+        { given: ['<input aria-label="Name" type="reset">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=reset][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="reset">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="reset">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=reset] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="reset">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="reset">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=reset] (label, nested)',
@@ -189,26 +297,50 @@ describe('getAccNameAndDescription', () => {
       [
         'input[type=reset] (label, multiple)',
         {
-          given: ['<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="reset">', 'input'],
+          given: [
+            '<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="reset">',
+            'input',
+          ],
           want: 'Name Two',
         },
       ],
-      ['input[type=reset][value]', { given: ['<input type="reset" value="Name" >', 'input'], want: 'Name' }],
-      ['input[type=reset][title]', { given: ['<input type="reset" title="Name" >', 'input'], want: 'Name' }],
-      ['input[type=reset][placeholder]', { given: ['<input type="reset" placeholder="Name" >', 'input'], want: '' }],
+      [
+        'input[type=reset][value]',
+        { given: ['<input type="reset" value="Name" >', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=reset][title]',
+        { given: ['<input type="reset" title="Name" >', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=reset][placeholder]',
+        { given: ['<input type="reset" placeholder="Name" >', 'input'], want: '' },
+      ],
       [
         'input[type=search][placeholder]',
         { given: ['<input type="search" placeholder="Name">', 'input'], want: 'Name' },
       ],
       ['input[type=search]', { given: ['<input type="search">', 'input'], want: '' }],
-      ['input[type=search][aria-label]', { given: ['<input aria-label="Name" type="search">', 'input'], want: 'Name' }],
+      [
+        'input[type=search][aria-label]',
+        { given: ['<input aria-label="Name" type="search">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=search][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="search">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="search">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=search] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="search">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="search">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=search] (label, nested)',
@@ -224,20 +356,35 @@ describe('getAccNameAndDescription', () => {
           want: 'Name Two',
         },
       ],
-      ['input[type=search][title]', { given: ['<input type="search" title="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=search][title]',
+        { given: ['<input type="search" title="Name">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=search][placeholder]',
         { given: ['<input type="search" placeholder="Name">', 'input'], want: 'Name' },
       ],
       ['input[type=submit]', { given: ['<input type="submit">', 'input'], want: '' }],
-      ['input[type=submit][aria-label]', { given: ['<input aria-label="Name" type="submit">', 'input'], want: 'Name' }],
+      [
+        'input[type=submit][aria-label]',
+        { given: ['<input aria-label="Name" type="submit">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=submit][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="submit">', 'input'], want: 'Name' },
+        {
+          given: [
+            '<span id=":id:">Name</span><input aria-labelledby=":id:" type="submit">',
+            'input',
+          ],
+          want: 'Name',
+        },
       ],
       [
         'input[type=submit] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="submit">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="submit">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=submit] (label, nested)',
@@ -253,38 +400,77 @@ describe('getAccNameAndDescription', () => {
           want: 'Name Two',
         },
       ],
-      ['input[type=submit][value]', { given: ['<input type="submit" value="Name" >', 'input'], want: 'Name' }],
-      ['input[type=submit][title]', { given: ['<input type="submit" title="Name" >', 'input'], want: 'Name' }],
-      ['input[type=submit][placeholder]', { given: ['<input type="button" placeholder="Name" >', 'input'], want: '' }],
+      [
+        'input[type=submit][value]',
+        { given: ['<input type="submit" value="Name" >', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=submit][title]',
+        { given: ['<input type="submit" title="Name" >', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=submit][placeholder]',
+        { given: ['<input type="button" placeholder="Name" >', 'input'], want: '' },
+      ],
       ['input[type=tel]', { given: ['<input type="tel">', 'input'], want: '' }],
-      ['input[type=tel][aria-label]', { given: ['<input aria-label="Name" type="tel">', 'input'], want: 'Name' }],
+      [
+        'input[type=tel][aria-label]',
+        { given: ['<input aria-label="Name" type="tel">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=tel][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="tel">', 'input'], want: 'Name' },
+        {
+          given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="tel">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=tel] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="tel">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="tel">', 'input'],
+          want: 'Name',
+        },
       ],
-      ['input[type=tel] (label, nested)', { given: ['<label>Name<input type="tel"></label>', 'input'], want: 'Name' }],
+      [
+        'input[type=tel] (label, nested)',
+        { given: ['<label>Name<input type="tel"></label>', 'input'], want: 'Name' },
+      ],
       [
         'input[type=tel] (label, multiple)',
         {
-          given: ['<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="tel">', 'input'],
+          given: [
+            '<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="tel">',
+            'input',
+          ],
           want: 'Name Two',
         },
       ],
-      ['input[type=tel][title]', { given: ['<input type="tel" title="Name">', 'input'], want: 'Name' }],
-      ['input[type=tel][placeholder]', { given: ['<input type="tel" placeholder="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=tel][title]',
+        { given: ['<input type="tel" title="Name">', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=tel][placeholder]',
+        { given: ['<input type="tel" placeholder="Name">', 'input'], want: 'Name' },
+      ],
       ['input[type=text]', { given: ['<input type="text">', 'input'], want: '' }],
-      ['input[type=text][aria-label]', { given: ['<input aria-label="Name" type="text">', 'input'], want: 'Name' }],
+      [
+        'input[type=text][aria-label]',
+        { given: ['<input aria-label="Name" type="text">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=text][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="text">', 'input'], want: 'Name' },
+        {
+          given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="text">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=text] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="text">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="text">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=text] (label, nested)',
@@ -293,39 +479,75 @@ describe('getAccNameAndDescription', () => {
       [
         'input[type=text] (label, multiple)',
         {
-          given: ['<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="text">', 'input'],
+          given: [
+            '<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="text">',
+            'input',
+          ],
           want: 'Name Two',
         },
       ],
-      ['input[type=text][title]', { given: ['<input type="text" title="Name">', 'input'], want: 'Name' }],
-      ['input[type=text][placeholder]', { given: ['<input type="text" placeholder="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=text][title]',
+        { given: ['<input type="text" title="Name">', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=text][placeholder]',
+        { given: ['<input type="text" placeholder="Name">', 'input'], want: 'Name' },
+      ],
       ['input[type=url]', { given: ['<input type="url">', 'input'], want: '' }],
-      ['input[type=url][aria-label]', { given: ['<input aria-label="Name" type="url">', 'input'], want: 'Name' }],
+      [
+        'input[type=url][aria-label]',
+        { given: ['<input aria-label="Name" type="url">', 'input'], want: 'Name' },
+      ],
       [
         'input[type=url][aria-labelledby]',
-        { given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="url">', 'input'], want: 'Name' },
+        {
+          given: ['<span id=":id:">Name</span><input aria-labelledby=":id:" type="url">', 'input'],
+          want: 'Name',
+        },
       ],
       [
         'input[type=url] (label, remote)',
-        { given: ['<label for=":id:">Name</label><input id=":id:" type="url">', 'input'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><input id=":id:" type="url">', 'input'],
+          want: 'Name',
+        },
       ],
-      ['input[type=url] (label, nested)', { given: ['<label>Name<input type="url"></label>', 'input'], want: 'Name' }],
+      [
+        'input[type=url] (label, nested)',
+        { given: ['<label>Name<input type="url"></label>', 'input'], want: 'Name' },
+      ],
       [
         'input[type=url] (label, multiple)',
         {
-          given: ['<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="url">', 'input'],
+          given: [
+            '<label for=":id:">Name</label><label for=":id:">Two</label><input id=":id:" type="url">',
+            'input',
+          ],
           want: 'Name Two',
         },
       ],
-      ['input[type=url][title]', { given: ['<input type="url" title="Name">', 'input'], want: 'Name' }],
-      ['input[type=url][placeholder]', { given: ['<input type="url" placeholder="Name">', 'input'], want: 'Name' }],
+      [
+        'input[type=url][title]',
+        { given: ['<input type="url" title="Name">', 'input'], want: 'Name' },
+      ],
+      [
+        'input[type=url][placeholder]',
+        { given: ['<input type="url" placeholder="Name">', 'input'], want: 'Name' },
+      ],
       ['option', { given: ['<option>Name</option>', 'option'], want: 'Name' }],
       ['output', { given: ['<output>Bad</output>', 'output'], want: '' }],
-      ['output[aria-label]', { given: ['<output aria-label="Name">Bad</output>', 'output[aria-label]'], want: 'Name' }],
+      [
+        'output[aria-label]',
+        { given: ['<output aria-label="Name">Bad</output>', 'output[aria-label]'], want: 'Name' },
+      ],
       [
         'output[type=submit][aria-labelledby]',
         {
-          given: ['<span id=":id:">Name</span><output aria-labelledby=":id:">Bad</output>', 'output[aria-labelledby]'],
+          given: [
+            '<span id=":id:">Name</span><output aria-labelledby=":id:">Bad</output>',
+            'output[aria-labelledby]',
+          ],
           want: 'Name',
         },
       ],
@@ -339,7 +561,10 @@ describe('getAccNameAndDescription', () => {
           want: 'Name',
         },
       ],
-      ['output (label, nested)', { given: ['<label>Name<output /></label>', 'output'], want: 'Name' }],
+      [
+        'output (label, nested)',
+        { given: ['<label>Name<output /></label>', 'output'], want: 'Name' },
+      ],
       [
         'output (label, multiple)',
         {
@@ -353,19 +578,31 @@ describe('getAccNameAndDescription', () => {
       ['output[title]', { given: ['<output title="Name">Bad</output>', 'output'], want: 'Name' }],
       ['td', { given: ['<table><tr><td>Name</td></tr></table>', 'td'], want: '' }],
       ['textarea', { given: ['<textarea></textarea>', 'textarea'], want: '' }],
-      ['textarea[aria-label]', { given: ['<textarea aria-label="Name"></textarea>', 'textarea'], want: 'Name' }],
+      [
+        'textarea[aria-label]',
+        { given: ['<textarea aria-label="Name"></textarea>', 'textarea'], want: 'Name' },
+      ],
       [
         'textarea[aria-labelledby]',
         {
-          given: ['<span id=":id:">Name</span><textarea aria-labelledby=":id:"></textarea>', 'textarea'],
+          given: [
+            '<span id=":id:">Name</span><textarea aria-labelledby=":id:"></textarea>',
+            'textarea',
+          ],
           want: 'Name',
         },
       ],
       [
         'textarea (label, remote)',
-        { given: ['<label for=":id:">Name</label><textarea id=":id:"></textarea>', 'textarea'], want: 'Name' },
+        {
+          given: ['<label for=":id:">Name</label><textarea id=":id:"></textarea>', 'textarea'],
+          want: 'Name',
+        },
       ],
-      ['textarea (label, nested)', { given: ['<label>Name<textarea></textarea></label>', 'textarea'], want: 'Name' }],
+      [
+        'textarea (label, nested)',
+        { given: ['<label>Name<textarea></textarea></label>', 'textarea'], want: 'Name' },
+      ],
       [
         'textarea (label, multiple)',
         {
@@ -376,8 +613,14 @@ describe('getAccNameAndDescription', () => {
           want: 'Name Two',
         },
       ],
-      ['textarea[title]', { given: ['<textarea title="Name"></textarea>', 'textarea'], want: 'Name' }],
-      ['textarea[placeholder]', { given: ['<textarea placeholder="Name"></textarea>', 'textarea'], want: 'Name' }],
+      [
+        'textarea[title]',
+        { given: ['<textarea title="Name"></textarea>', 'textarea'], want: 'Name' },
+      ],
+      [
+        'textarea[placeholder]',
+        { given: ['<textarea placeholder="Name"></textarea>', 'textarea'], want: 'Name' },
+      ],
       ['th', { given: ['<table><tr><th>Name</th></tr></table>', 'th'], want: '' }],
       ['p', { given: ['<p>Name</p>', 'p'], want: '' }],
       ['div', { given: ['<div>Name</div>', 'div'], want: '' }],
@@ -387,7 +630,10 @@ describe('getAccNameAndDescription', () => {
       [
         'name_1.0_combobox-focusable-alternative-manual',
         {
-          given: ['<input role="combobox" type="text" title="Choose your language" value="English">', 'input'],
+          given: [
+            '<input role="combobox" type="text" title="Choose your language" value="English">',
+            'input',
+          ],
           want: 'Choose your language',
         },
       ],
@@ -675,7 +921,10 @@ describe('getAccNameAndDescription', () => {
       [
         'name_link-with-label-manual',
         {
-          given: ['<a href="#" aria-label="California" title="San Francisco" >United States</a>', 'a'],
+          given: [
+            '<a href="#" aria-label="California" title="San Francisco" >United States</a>',
+            'a',
+          ],
           want: 'California',
         },
       ],
@@ -1016,11 +1265,17 @@ describe('getAccNameAndDescription', () => {
       [
         'name_test_case_596-manual',
         {
-          given: ['<div id=":id:" aria-labelledby=":id:1">foo</div>\n  <span id=":id:1">bar</span>', 'div'],
+          given: [
+            '<div id=":id:" aria-labelledby=":id:1">foo</div>\n  <span id=":id:1">bar</span>',
+            'div',
+          ],
           want: 'bar',
         },
       ],
-      ['name_test_case_597-manual', { given: ['<div id=":id:" aria-label="Tag">foo</div>', 'div'], want: 'Tag' }],
+      [
+        'name_test_case_597-manual',
+        { given: ['<div id=":id:" aria-label="Tag">foo</div>', 'div'], want: 'Tag' },
+      ],
       [
         'name_test_case_598-manual',
         {
@@ -1041,8 +1296,14 @@ describe('getAccNameAndDescription', () => {
           want: 'bar baz',
         },
       ],
-      ['name_test_case_600-manual', { given: ['<div id=":id:">Div with text</div>', 'div'], want: '' }],
-      ['name_test_case_601-manual', { given: ['<div id=":id:" role="button">foo</div>', 'div'], want: 'foo' }],
+      [
+        'name_test_case_600-manual',
+        { given: ['<div id=":id:">Div with text</div>', 'div'], want: '' },
+      ],
+      [
+        'name_test_case_601-manual',
+        { given: ['<div id=":id:" role="button">foo</div>', 'div'], want: 'foo' },
+      ],
       [
         'name_test_case_602-manual',
         {
@@ -1056,7 +1317,10 @@ describe('getAccNameAndDescription', () => {
       [
         'name_test_case_603-manual',
         {
-          given: ['<div id=":id:1">foo</div>\n  <a id=":id:" href="test.html" aria-labelledby=":id:1">bar</a>', 'a'],
+          given: [
+            '<div id=":id:1">foo</div>\n  <a id=":id:" href="test.html" aria-labelledby=":id:1">bar</a>',
+            'a',
+          ],
           want: 'foo',
         },
       ],
@@ -1084,8 +1348,14 @@ describe('getAccNameAndDescription', () => {
           want: 'Tag foo',
         },
       ],
-      ['name_test_case_607-manual', { given: ['<a href="test.html" id=":id:">ABC</a>', 'a'], want: 'ABC' }],
-      ['name_test_case_608-manual', { given: ['<a href="test.html" id=":id:" title="Tag"></a>', 'a'], want: 'Tag' }],
+      [
+        'name_test_case_607-manual',
+        { given: ['<a href="test.html" id=":id:">ABC</a>', 'a'], want: 'ABC' },
+      ],
+      [
+        'name_test_case_608-manual',
+        { given: ['<a href="test.html" id=":id:" title="Tag"></a>', 'a'], want: 'Tag' },
+      ],
       [
         'name_test_case_609-manual',
         {
@@ -1108,27 +1378,48 @@ describe('getAccNameAndDescription', () => {
       ],
       [
         'name_test_case_611-manual',
-        { given: ['<input id=":id:" type="text"/>\n  <label for=":id:">foo</label>', 'input'], want: 'foo' },
+        {
+          given: ['<input id=":id:" type="text"/>\n  <label for=":id:">foo</label>', 'input'],
+          want: 'foo',
+        },
       ],
       [
         'name_test_case_612-manual',
-        { given: ['<input type="password" id=":id:">\n  <label for=":id:">foo</label>', 'input'], want: 'foo' },
+        {
+          given: ['<input type="password" id=":id:">\n  <label for=":id:">foo</label>', 'input'],
+          want: 'foo',
+        },
       ],
       [
         'name_test_case_613-manual',
-        { given: ['<input type="checkbox" id=":id:">\n  <label for=":id:">foo</label></body>', 'input'], want: 'foo' },
+        {
+          given: [
+            '<input type="checkbox" id=":id:">\n  <label for=":id:">foo</label></body>',
+            'input',
+          ],
+          want: 'foo',
+        },
       ],
       [
         'name_test_case_614-manual',
-        { given: ['<input type="radio" id=":id:">\n  <label for=":id:">foo</label>', 'input'], want: 'foo' },
+        {
+          given: ['<input type="radio" id=":id:">\n  <label for=":id:">foo</label>', 'input'],
+          want: 'foo',
+        },
       ],
       [
         'name_test_case_615-manual',
-        { given: ['<input type="file" id=":id:">\n  <label for=":id:">foo</label>', 'input'], want: 'foo' },
+        {
+          given: ['<input type="file" id=":id:">\n  <label for=":id:">foo</label>', 'input'],
+          want: 'foo',
+        },
       ],
       [
         'name_test_case_616-manual',
-        { given: ['<input type="image" id=":id:">\n  <label for=":id:">foo</label>', 'input'], want: 'foo' },
+        {
+          given: ['<input type="image" id=":id:">\n  <label for=":id:">foo</label>', 'input'],
+          want: 'foo',
+        },
       ],
       [
         'name_test_case_617-manual',
@@ -1236,29 +1527,44 @@ describe('getAccNameAndDescription', () => {
       [
         'name_test_case_721-manual',
         {
-          given: ['<label for=":id:">States:</label>\n  <input type="password" id=":id:"/>', 'input'],
+          given: [
+            '<label for=":id:">States:</label>\n  <input type="password" id=":id:"/>',
+            'input',
+          ],
           want: 'States:',
         },
       ],
       [
         'name_test_case_723-manual',
         {
-          given: ['<label for=":id:">States:</label>\n  <input type="checkbox" id=":id:"/>', 'input'],
+          given: [
+            '<label for=":id:">States:</label>\n  <input type="checkbox" id=":id:"/>',
+            'input',
+          ],
           want: 'States:',
         },
       ],
       [
         'name_test_case_724-manual',
-        { given: ['<label for=":id:">States:</label>\n  <input type="radio" id=":id:"/>', 'input'], want: 'States:' },
+        {
+          given: ['<label for=":id:">States:</label>\n  <input type="radio" id=":id:"/>', 'input'],
+          want: 'States:',
+        },
       ],
       [
         'name_test_case_725-manual',
-        { given: ['<label for=":id:">File:</label>\n  <input type="file" id=":id:"/>', 'input'], want: 'File:' },
+        {
+          given: ['<label for=":id:">File:</label>\n  <input type="file" id=":id:"/>', 'input'],
+          want: 'File:',
+        },
       ],
       [
         'name_test_case_726-manual',
         {
-          given: ['<label for=":id:">States:</label>\n  <input type="image" id=":id:" src="foo.jpg"/>', 'input'],
+          given: [
+            '<label for=":id:">States:</label>\n  <input type="image" id=":id:" src="foo.jpg"/>',
+            'input',
+          ],
           want: 'States:',
         },
       ],
@@ -1656,7 +1962,10 @@ describe('getAccNameAndDescription', () => {
       ],
 
       // additional tests
-      ['button[aria-hidden]', { given: ['<button aria-hidden="true">Name</button>', 'button'], want: '' }],
+      [
+        'button[aria-hidden]',
+        { given: ['<button aria-hidden="true">Name</button>', 'button'], want: '' },
+      ],
       [
         'button[aria-hidden] (partial)',
         { given: ['<button><span aria-hidden>Hidden</span>Name</button>', 'button'], want: 'Name' },
@@ -1703,7 +2012,10 @@ describe('getAccNameAndDescription', () => {
       [
         'description_link-with-label-manual',
         {
-          given: ['<a href="#" aria-label="California" title="San Francisco" >United States</a>', 'a'],
+          given: [
+            '<a href="#" aria-label="California" title="San Francisco" >United States</a>',
+            'a',
+          ],
           want: 'San Francisco',
         },
       ],
@@ -1783,7 +2095,10 @@ describe('getAccNameAndDescription', () => {
       ],
       [
         'description_test_case_broken_reference-manual',
-        { given: ['<img src="foo.jpg" id=":id:" alt="test" aria-describedby=":id:1">', 'img'], want: undefined },
+        {
+          given: ['<img src="foo.jpg" id=":id:" alt="test" aria-describedby=":id:1">', 'img'],
+          want: undefined,
+        },
       ],
       [
         'description_test_case_one_valid_reference-manual',

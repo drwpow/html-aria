@@ -11,5 +11,8 @@ export function getAsideRole(
   element: Element | VirtualElement,
   options?: { ancestors?: VirtualAncestorList },
 ): RoleData | undefined {
-  return hasSectioningContentParent(element, options?.ancestors) ? roles.generic : roles[tags.aside.defaultRole!];
+  if (hasSectioningContentParent(element, options?.ancestors)) {
+    return roles.generic;
+  }
+  return tags.aside.defaultRole ? roles[tags.aside.defaultRole] : undefined;
 }

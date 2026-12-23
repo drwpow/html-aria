@@ -78,7 +78,7 @@ export function getInputRole(element: Element | VirtualElement): RoleData | unde
 }
 
 export const INPUT_SUPPORTED_ROLES_MAP: Record<InputType, ARIARole[]> = {
-  button: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
+  button: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // prettier-ignore
   checkbox: ['checkbox', 'menuitemcheckbox', 'option', 'switch'],
   color: [],
   date: [],
@@ -86,15 +86,15 @@ export const INPUT_SUPPORTED_ROLES_MAP: Record<InputType, ARIARole[]> = {
   email: ['textbox'],
   file: [],
   hidden: [],
-  image: ['button', 'checkbox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
+  image: ['button', 'checkbox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // prettier-ignore
   month: [],
   number: ['spinbutton'],
   password: [],
   radio: ['menuitemradio', 'radio'],
   range: ['slider'],
-  reset: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
+  reset: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // prettier-ignore
   search: ['searchbox'],
-  submit: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // biome-ignore format: long list
+  submit: ['button', 'checkbox', 'combobox', 'gridcell', 'link', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'radio', 'separator', 'slider', 'switch', 'tab', 'treeitem'], // prettier-ignore
   tel: ['textbox'],
   text: tags.input.supportedRoles,
   time: [],
@@ -115,7 +115,8 @@ export function getInputSupportedRoles(element: Element | VirtualElement): ARIAR
     return ['button', ...INPUT_SUPPORTED_ROLES_MAP.checkbox];
   }
 
-  const supportedRoles = INPUT_SUPPORTED_ROLES_MAP[type as InputType] ?? INPUT_SUPPORTED_ROLES_MAP.text;
+  const supportedRoles =
+    INPUT_SUPPORTED_ROLES_MAP[type as InputType] ?? INPUT_SUPPORTED_ROLES_MAP.text;
 
   // handle combobox behavior for textbox-type inputs
   const list = attr(element, 'list');

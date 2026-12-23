@@ -25,7 +25,10 @@ export interface SupportedRoleOptions {
  * Given an HTML element, returns a list of supported ARIA roles for that element.
  * An empty array means no roles are supported (which is true for some elements!)
  */
-export function getSupportedRoles(element: Element | VirtualElement, options?: SupportedRoleOptions): ARIARole[] {
+export function getSupportedRoles(
+  element: Element | VirtualElement,
+  options?: SupportedRoleOptions,
+): ARIARole[] {
   const tagName = getTagName(element);
   const tagData = tags[tagName];
   if (!tagData) {
@@ -45,12 +48,16 @@ export function getSupportedRoles(element: Element | VirtualElement, options?: S
     case 'footer':
     case 'header': {
       const role = getFooterRole(element, options);
-      return role?.name === 'generic' ? ['generic', 'group', 'none', 'presentation'] : tagData.supportedRoles;
+      return role?.name === 'generic'
+        ? ['generic', 'group', 'none', 'presentation']
+        : tagData.supportedRoles;
     }
     case 'div': {
       const DL_PARENT_ROLES: ARIARole[] = ['none', 'presentation'];
       if (typeof Element !== 'undefined' && element instanceof Element) {
-        return element.parentElement?.closest('dl:not([role])') ? DL_PARENT_ROLES : tagData.supportedRoles;
+        return element.parentElement?.closest('dl:not([role])')
+          ? DL_PARENT_ROLES
+          : tagData.supportedRoles;
       }
       return options?.ancestors?.[0]?.tagName === 'dl' ? DL_PARENT_ROLES : tagData.supportedRoles;
     }
@@ -58,7 +65,7 @@ export function getSupportedRoles(element: Element | VirtualElement, options?: S
       const { name } = getAccNameAndDescription(element);
       if (name) {
         /** @see https://www.w3.org/TR/html-aria/#el-img */
-        return ['button', 'checkbox', 'image', 'img', 'link', 'math', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'meter', 'option', 'progressbar', 'radio', 'scrollbar', 'separator', 'slider', 'switch', 'tab', 'treeitem']; // biome-ignore format: long list
+        return [ 'button', 'checkbox', 'image', 'img', 'link', 'math', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'meter', 'option', 'progressbar', 'radio', 'scrollbar', 'separator', 'slider', 'switch', 'tab', 'treeitem']; // prettier-ignore
       }
       return tagData.supportedRoles;
     }

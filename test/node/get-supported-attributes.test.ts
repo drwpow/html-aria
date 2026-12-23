@@ -68,72 +68,51 @@ const COMBOBOX_ATTRIBUTES = roles.combobox.supported;
 
 const tests: [
   string,
-  { given: Parameters<typeof getSupportedAttributes>; want: ReturnType<typeof getSupportedAttributes> },
+  {
+    given: Parameters<typeof getSupportedAttributes>;
+    want: ReturnType<typeof getSupportedAttributes>;
+  },
 ][] = [
   ['a', { given: [{ tagName: 'a' }], want: GENERIC_NO_NAMING }],
-  ['a (href)', { given: [{ tagName: 'a', attributes: { href: '#' } }], want: roles.link.supported }],
+  ['a (href)', { given: [{ attributes: { href: '#' }, tagName: 'a' }], want: roles.link.supported }],
   ['area', { given: [{ tagName: 'area' }], want: GENERIC_NO_NAMING }],
-  ['area (href)', { given: [{ tagName: 'area', attributes: { href: '#' } }], want: roles.link.supported }],
+  ['area (href)', { given: [{ attributes: { href: '#' }, tagName: 'area' }], want: roles.link.supported }],
   ['abbr', { given: [{ tagName: 'abbr' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
   ['address', { given: [{ tagName: 'address' }], want: roles.group.supported }],
   ['article', { given: [{ tagName: 'article' }], want: roles.article.supported }],
   ['aside', { given: [{ tagName: 'aside' }], want: roles.complementary.supported }],
   ['audio', { given: [{ tagName: 'audio' }], want: roles.application.supported }],
   ['b', { given: [{ tagName: 'b' }], want: GENERIC_NO_NAMING }],
-  ['b[role=generic]', { given: [{ tagName: 'b', attributes: { role: 'generic' } }], want: GENERIC_NO_NAMING }],
-  ['b[role=button]', { given: [{ tagName: 'b', attributes: { role: 'button' } }], want: BUTTON_ATTRIBUTES }],
+  ['b[role=generic]', { given: [{ attributes: { role: 'generic' }, tagName: 'b' }], want: GENERIC_NO_NAMING }],
+  ['b[role=button]', { given: [{ attributes: { role: 'button' }, tagName: 'b' }], want: BUTTON_ATTRIBUTES }],
   ['base', { given: [{ tagName: 'base' }], want: NO_ATTRIBUTES }],
   ['bdi', { given: [{ tagName: 'bdi' }], want: GENERIC_NO_NAMING }],
   ['bdo', { given: [{ tagName: 'bdo' }], want: GENERIC_NO_NAMING }],
   ['blockquote', { given: [{ tagName: 'blockquote' }], want: roles.blockquote.supported }],
-  [
-    'body',
-    {
-      given: [{ tagName: 'body' }],
-      want: removeProhibited(roles.generic.supported, { nameProhibited: true, prohibited: ['aria-hidden'] }),
-    },
-  ],
+  ['body', { given: [{ tagName: 'body' }], want: removeProhibited(roles.generic.supported, { nameProhibited: true, prohibited: ['aria-hidden'] }) }],
   ['br', { given: [{ tagName: 'br' }], want: ['aria-hidden'] }],
   ['button', { given: [{ tagName: 'button' }], want: BUTTON_ATTRIBUTES }],
   ['canvas', { given: [{ tagName: 'canvas' }], want: GLOBAL_ATTRIBUTES }],
-  [
-    'caption',
-    {
-      given: [{ tagName: 'caption' }],
-      want: removeProhibited([...roles.caption.supported], { nameProhibited: true }),
-    },
-  ],
+  ['caption', { given: [{ tagName: 'caption' }], want: removeProhibited([...roles.caption.supported], { nameProhibited: true }) }],
   ['cite', { given: [{ tagName: 'cite' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
-  [
-    'code',
-    {
-      given: [{ tagName: 'code' }],
-      want: removeProhibited([...roles.code.supported], { nameProhibited: true }),
-    },
-  ],
+  ['code', { given: [{ tagName: 'code' }], want: removeProhibited([...roles.code.supported], { nameProhibited: true }) }],
   ['col', { given: [{ tagName: 'col' }], want: NO_ATTRIBUTES }],
   ['colgroup', { given: [{ tagName: 'colgroup' }], want: NO_ATTRIBUTES }],
   ['data', { given: [{ tagName: 'data' }], want: GENERIC_NO_NAMING }],
   ['datalist', { given: [{ tagName: 'datalist' }], want: NO_ATTRIBUTES }],
   ['dd', { given: [{ tagName: 'dd' }], want: roles.definition.supported }],
-  [
-    'del',
-    { given: [{ tagName: 'del' }], want: removeProhibited([...roles.deletion.supported], { nameProhibited: true }) },
-  ],
+  ['del', { given: [{ tagName: 'del' }], want: removeProhibited([...roles.deletion.supported], { nameProhibited: true }) }],
   ['details', { given: [{ tagName: 'details' }], want: roles.group.supported }],
   ['dfn', { given: [{ tagName: 'dfn' }], want: removeProhibited([...roles.term.supported], { nameProhibited: true }) }],
   ['dialog', { given: [{ tagName: 'dialog' }], want: roles.dialog.supported }],
   ['div', { given: [{ tagName: 'div' }], want: GENERIC_NO_NAMING }],
-  ['div[role=button]', { given: [{ tagName: 'div', attributes: { role: 'button' } }], want: BUTTON_ATTRIBUTES }],
+  ['div[role=button]', { given: [{ attributes: { role: 'button' }, tagName: 'div' }], want: BUTTON_ATTRIBUTES }],
   ['dl', { given: [{ tagName: 'dl' }], want: GLOBAL_ATTRIBUTES }],
   ['dt', { given: [{ tagName: 'dt' }], want: roles.term.supported }],
   ['em', { given: [{ tagName: 'em' }], want: removeProhibited(roles.emphasis.supported, { nameProhibited: true }) }],
   ['embed', { given: [{ tagName: 'embed' }], want: GLOBAL_ATTRIBUTES }],
   ['fieldset', { given: [{ tagName: 'fieldset' }], want: roles.group.supported }],
-  [
-    'figcaption',
-    { given: [{ tagName: 'figcaption' }], want: removeProhibited(roles.caption.supported, { nameProhibited: true }) },
-  ],
+  ['figcaption', { given: [{ tagName: 'figcaption' }], want: removeProhibited(roles.caption.supported, { nameProhibited: true }) }],
   ['figure', { given: [{ tagName: 'figure' }], want: roles.figure.supported }],
   ['form', { given: [{ tagName: 'form' }], want: roles.form.supported }],
   ['footer', { given: [{ tagName: 'footer' }], want: roles.contentinfo.supported }],
@@ -150,185 +129,59 @@ const tests: [
   ['html', { given: [{ tagName: 'html' }], want: NO_ATTRIBUTES }],
   ['i', { given: [{ tagName: 'i' }], want: GENERIC_NO_NAMING }],
   ['iframe', { given: [{ tagName: 'iframe' }], want: GLOBAL_ATTRIBUTES }],
-  ['img (name)', { given: [{ tagName: 'img', attributes: { alt: 'Alt text' } }], want: roles.image.supported }],
+  ['img (name)', { given: [{ attributes: { alt: 'Alt text' }, tagName: 'img' }], want: roles.image.supported }],
   ['img (no name)', { given: [{ tagName: 'img' }], want: ['aria-hidden'] }],
-  ['input[type=button]', { given: [{ tagName: 'input', attributes: { type: 'button' } }], want: BUTTON_ATTRIBUTES }],
-  [
-    'input[type=checkbox]',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'checkbox' } }],
-      want: removeProhibited([...roles.checkbox.supported], { prohibited: ['aria-checked'] }),
-    },
-  ],
-  [
-    'input[type=color]',
-    { given: [{ tagName: 'input', attributes: { type: 'color' } }], want: [...GLOBAL_ATTRIBUTES, 'aria-disabled'] },
-  ],
-  ['input[type=date]', { given: [{ tagName: 'input', attributes: { type: 'date' } }], want: TEXTBOX_ATTRIBUTES }],
-  [
-    'input[type=datetime-local]',
-    { given: [{ tagName: 'input', attributes: { type: 'datetime-local' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  ['input[type=email]', { given: [{ tagName: 'input', attributes: { type: 'email' } }], want: TEXTBOX_ATTRIBUTES }],
-  [
-    'input[type=file]',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'file' } }],
-      want: [...GLOBAL_ATTRIBUTES, 'aria-disabled', 'aria-invalid', 'aria-required'],
-    },
-  ],
-  ['input[type=hidden]', { given: [{ tagName: 'input', attributes: { type: 'hidden' } }], want: NO_ATTRIBUTES }],
-  ['input[type=image]', { given: [{ tagName: 'input', attributes: { type: 'image' } }], want: BUTTON_ATTRIBUTES }],
-  ['input[type=month]', { given: [{ tagName: 'input', attributes: { type: 'month' } }], want: TEXTBOX_ATTRIBUTES }],
-  [
-    'input[type=number]',
-    { given: [{ tagName: 'input', attributes: { type: 'number' } }], want: roles.spinbutton.supported },
-  ],
-  [
-    'input[type=password]',
-    { given: [{ tagName: 'input', attributes: { type: 'password' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=radio]',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'radio' } }],
-      want: removeProhibited([...roles.radio.supported], { prohibited: ['aria-checked'] }),
-    },
-  ],
-  ['input[type=range]', { given: [{ tagName: 'input', attributes: { type: 'range' } }], want: roles.slider.supported }],
-  ['input[type=reset]', { given: [{ tagName: 'input', attributes: { type: 'reset' } }], want: BUTTON_ATTRIBUTES }],
-  [
-    'input[type=search]',
-    { given: [{ tagName: 'input', attributes: { type: 'search' } }], want: roles.searchbox.supported },
-  ],
-  ['input[type=shrek]', { given: [{ tagName: 'input', attributes: { type: 'shrek' } }], want: TEXTBOX_ATTRIBUTES }],
-  ['input[type=submit]', { given: [{ tagName: 'input', attributes: { type: 'submit' } }], want: BUTTON_ATTRIBUTES }],
-  ['input[type=tel]', { given: [{ tagName: 'input', attributes: { type: 'tel' } }], want: TEXTBOX_ATTRIBUTES }],
-  ['input[type=text]', { given: [{ tagName: 'input', attributes: { type: 'text' } }], want: TEXTBOX_ATTRIBUTES }],
-  ['input[type=time]', { given: [{ tagName: 'input', attributes: { type: 'time' } }], want: TEXTBOX_ATTRIBUTES }],
-  ['input[type=url]', { given: [{ tagName: 'input', attributes: { type: 'url' } }], want: TEXTBOX_ATTRIBUTES }],
-  ['input[type=week]', { given: [{ tagName: 'input', attributes: { type: 'week' } }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=button]', { given: [{ attributes: { type: 'button' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=checkbox]', { given: [{ attributes: { type: 'checkbox' }, tagName: 'input' }], want: removeProhibited([...roles.checkbox.supported], { prohibited: ['aria-checked'] }) }],
+  ['input[type=color]', { given: [{ attributes: { type: 'color' }, tagName: 'input' }], want: [...GLOBAL_ATTRIBUTES, 'aria-disabled'] }],
+  ['input[type=date]', { given: [{ attributes: { type: 'date' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=datetime-local]', { given: [{ attributes: { type: 'datetime-local' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=email]', { given: [{ attributes: { type: 'email' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=file]', { given: [{ attributes: { type: 'file' }, tagName: 'input' }], want: [...GLOBAL_ATTRIBUTES, 'aria-disabled', 'aria-invalid', 'aria-required'] }],
+  ['input[type=hidden]', { given: [{ attributes: { type: 'hidden' }, tagName: 'input' }], want: NO_ATTRIBUTES }],
+  ['input[type=image]', { given: [{ attributes: { type: 'image' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=month]', { given: [{ attributes: { type: 'month' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=number]', { given: [{ attributes: { type: 'number' }, tagName: 'input' }], want: roles.spinbutton.supported }],
+  ['input[type=password]', { given: [{ attributes: { type: 'password' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=radio]', { given: [{ attributes: { type: 'radio' }, tagName: 'input' }], want: removeProhibited([...roles.radio.supported], { prohibited: ['aria-checked'] }) }],
+  ['input[type=range]', { given: [{ attributes: { type: 'range' }, tagName: 'input' }], want: roles.slider.supported }],
+  ['input[type=reset]', { given: [{ attributes: { type: 'reset' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=search]', { given: [{ attributes: { type: 'search' }, tagName: 'input' }], want: roles.searchbox.supported }],
+  ['input[type=shrek]', { given: [{ attributes: { type: 'shrek' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=submit]', { given: [{ attributes: { type: 'submit' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=tel]', { given: [{ attributes: { type: 'tel' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=text]', { given: [{ attributes: { type: 'text' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=time]', { given: [{ attributes: { type: 'time' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=url]', { given: [{ attributes: { type: 'url' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=week]', { given: [{ attributes: { type: 'week' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
 
   // Note: for input lists, ONLY text, search, tel, url, email, and invalid
   // should produce a combobox. Other lists are ignored. But we want to test
   // all of them to guarantee this behavior is correct.
   // @see https://www.w3.org/TR/html-aria/#el-input-text-list
-  ['input (list)', { given: [{ tagName: 'input', attributes: { list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES }],
-  [
-    'input[type=button] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'button', list: 'suggestions' } }],
-      want: BUTTON_ATTRIBUTES,
-    },
-  ],
-  [
-    'input[type=color] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'color', list: 'suggestions' } }],
-      want: [...GLOBAL_ATTRIBUTES, 'aria-disabled'],
-    },
-  ],
-  [
-    'input[type=date] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'date', list: 'suggestions' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=datetime-local] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'datetime-local', list: 'suggestions' } }],
-      want: TEXTBOX_ATTRIBUTES,
-    },
-  ],
-  [
-    'input[type=email] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'email', list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=file] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'file', list: 'suggestions' } }],
-      want: [...GLOBAL_ATTRIBUTES, 'aria-disabled', 'aria-invalid', 'aria-required'],
-    },
-  ],
-  [
-    'input[type=hidden] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'hidden', list: 'suggestions' } }], want: NO_ATTRIBUTES },
-  ],
-  [
-    'input[type=month] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'month', list: 'suggestions' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=number] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'number', list: 'suggestions' } }],
-      want: roles.spinbutton.supported,
-    },
-  ],
-  [
-    'input[type=password] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'password', list: 'suggestions' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=radio] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'radio', list: 'suggestions' } }],
-      want: roles.radio.supported.filter((a) => a !== 'aria-checked'),
-    },
-  ],
-  [
-    'input[type=range] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'range', list: 'suggestions' } }], want: roles.slider.supported },
-  ],
-  [
-    'input[type=reset] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'reset', list: 'suggestions' } }],
-      want: BUTTON_ATTRIBUTES,
-    },
-  ],
-  [
-    'input[type=search] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'search', list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=submit] (list)',
-    {
-      given: [{ tagName: 'input', attributes: { type: 'submit', list: 'suggestions' } }],
-      want: BUTTON_ATTRIBUTES,
-    },
-  ],
-  [
-    'input[type=tel] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'tel', list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=text] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'text', list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=shrek] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'shrek', list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=time] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'time', list: 'suggestions' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=url] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'url', list: 'suggestions' } }], want: COMBOBOX_ATTRIBUTES },
-  ],
-  [
-    'input[type=week] (list)',
-    { given: [{ tagName: 'input', attributes: { type: 'week', list: 'suggestions' } }], want: TEXTBOX_ATTRIBUTES },
-  ],
-  [
-    'ins',
-    {
-      given: [{ tagName: 'ins' }],
-      want: removeProhibited([...GLOBAL_ATTRIBUTES, ...roles.insertion.supported], { nameProhibited: true }),
-    },
-  ],
+  ['input (list)', { given: [{ attributes: { list: 'suggestions' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=button] (list)', { given: [{ attributes: { list: 'suggestions', type: 'button' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=color] (list)', { given: [{ attributes: { list: 'suggestions', type: 'color' }, tagName: 'input' }], want: [...GLOBAL_ATTRIBUTES, 'aria-disabled'] }],
+  ['input[type=date] (list)', { given: [{ attributes: { list: 'suggestions', type: 'date' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=datetime-local] (list)', { given: [{ attributes: { list: 'suggestions', type: 'datetime-local' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=email] (list)', { given: [{ attributes: { list: 'suggestions', type: 'email' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=file] (list)', { given: [{ attributes: { list: 'suggestions', type: 'file' }, tagName: 'input' }], want: [...GLOBAL_ATTRIBUTES, 'aria-disabled', 'aria-invalid', 'aria-required'] }],
+  ['input[type=hidden] (list)', { given: [{ attributes: { list: 'suggestions', type: 'hidden' }, tagName: 'input' }], want: NO_ATTRIBUTES }],
+  ['input[type=month] (list)', { given: [{ attributes: { list: 'suggestions', type: 'month' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=number] (list)', { given: [{ attributes: { list: 'suggestions', type: 'number' }, tagName: 'input' }], want: roles.spinbutton.supported }],
+  ['input[type=password] (list)', { given: [{ attributes: { list: 'suggestions', type: 'password' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=radio] (list)', { given: [{ attributes: { list: 'suggestions', type: 'radio' }, tagName: 'input' }], want: roles.radio.supported.filter((a) => a !== 'aria-checked') }],
+  ['input[type=range] (list)', { given: [{ attributes: { list: 'suggestions', type: 'range' }, tagName: 'input' }], want: roles.slider.supported }],
+  ['input[type=reset] (list)', { given: [{ attributes: { list: 'suggestions', type: 'reset' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=search] (list)', { given: [{ attributes: { list: 'suggestions', type: 'search' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=submit] (list)', { given: [{ attributes: { list: 'suggestions', type: 'submit' }, tagName: 'input' }], want: BUTTON_ATTRIBUTES }],
+  ['input[type=tel] (list)', { given: [{ attributes: { list: 'suggestions', type: 'tel' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=text] (list)', { given: [{ attributes: { list: 'suggestions', type: 'text' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=shrek] (list)', { given: [{ attributes: { list: 'suggestions', type: 'shrek' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=time] (list)', { given: [{ attributes: { list: 'suggestions', type: 'time' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['input[type=url] (list)', { given: [{ attributes: { list: 'suggestions', type: 'url' }, tagName: 'input' }], want: COMBOBOX_ATTRIBUTES }],
+  ['input[type=week] (list)', { given: [{ attributes: { list: 'suggestions', type: 'week' }, tagName: 'input' }], want: TEXTBOX_ATTRIBUTES }],
+  ['ins', { given: [{ tagName: 'ins' }], want: removeProhibited([...GLOBAL_ATTRIBUTES, ...roles.insertion.supported], { nameProhibited: true }) }],
   ['kbd', { given: [{ tagName: 'kbd' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
   ['label', { given: [{ tagName: 'label' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
   ['legend', { given: [{ tagName: 'legend' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
@@ -336,13 +189,7 @@ const tests: [
   ['link', { given: [{ tagName: 'link' }], want: NO_ATTRIBUTES }],
   ['main', { given: [{ tagName: 'main' }], want: roles.main.supported }],
   ['map', { given: [{ tagName: 'map' }], want: NO_ATTRIBUTES }],
-  [
-    'mark',
-    {
-      given: [{ tagName: 'mark' }],
-      want: removeProhibited([...roles.mark.supported], { nameProhibited: true }),
-    },
-  ],
+  ['mark', { given: [{ tagName: 'mark' }], want: removeProhibited([...roles.mark.supported], { nameProhibited: true }) }],
   ['math', { given: [{ tagName: 'math' }], want: roles.math.supported }],
   ['menu', { given: [{ tagName: 'menu' }], want: roles.list.supported }],
   ['meta', { given: [{ tagName: 'meta' }], want: NO_ATTRIBUTES }],
@@ -354,10 +201,7 @@ const tests: [
   ['optgroup', { given: [{ tagName: 'optgroup' }], want: roles.group.supported }],
   ['option', { given: [{ tagName: 'option' }], want: roles.option.supported }],
   ['output', { given: [{ tagName: 'output' }], want: roles.status.supported }],
-  [
-    'p',
-    { given: [{ tagName: 'p' }], want: removeProhibited([...roles.paragraph.supported], { nameProhibited: true }) },
-  ],
+  ['p', { given: [{ tagName: 'p' }], want: removeProhibited([...roles.paragraph.supported], { nameProhibited: true }) }],
   ['picture', { given: [{ tagName: 'picture' }], want: ['aria-hidden'] }],
   ['pre', { given: [{ tagName: 'pre' }], want: GENERIC_NO_NAMING }],
   ['progress', { given: [{ tagName: 'progress' }], want: roles.progressbar.supported }],
@@ -365,51 +209,27 @@ const tests: [
   ['rp', { given: [{ tagName: 'rp' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
   ['rt', { given: [{ tagName: 'rt' }], want: removeProhibited(GLOBAL_ATTRIBUTES, { nameProhibited: true }) }],
   ['ruby', { given: [{ tagName: 'ruby' }], want: GLOBAL_ATTRIBUTES }],
-  [
-    's',
-    {
-      given: [{ tagName: 's' }],
-      want: removeProhibited([...roles.deletion.supported], { nameProhibited: true }),
-    },
-  ],
+  ['s', { given: [{ tagName: 's' }], want: removeProhibited([...roles.deletion.supported], { nameProhibited: true }) }],
   ['samp', { given: [{ tagName: 'samp' }], want: GENERIC_NO_NAMING }],
   ['script', { given: [{ tagName: 'script' }], want: NO_ATTRIBUTES }],
   ['search', { given: [{ tagName: 'search' }], want: [...GLOBAL_ATTRIBUTES, ...roles.search.supported] }],
-  [
-    'section (name)',
-    {
-      given: [{ tagName: 'section', attributes: { 'aria-label': 'My section' } }],
-      want: [...GLOBAL_ATTRIBUTES, ...roles.region.supported],
-    },
-  ],
+  ['section (name)', { given: [{ attributes: { 'aria-label': 'My section' }, tagName: 'section' }], want: [...GLOBAL_ATTRIBUTES, ...roles.region.supported] }],
   ['section (no name)', { given: [{ tagName: 'section' }], want: GENERIC_NO_NAMING }],
   ['select', { given: [{ tagName: 'select' }], want: COMBOBOX_ATTRIBUTES }],
-  ['select[size=0]', { given: [{ tagName: 'select', attributes: { size: 0 } }], want: COMBOBOX_ATTRIBUTES }],
-  ['select[size=1]', { given: [{ tagName: 'select', attributes: { size: 1 } }], want: COMBOBOX_ATTRIBUTES }],
-  ['select[size=2]', { given: [{ tagName: 'select', attributes: { size: 2 } }], want: roles.listbox.supported }],
-  [
-    'select[multiple]',
-    { given: [{ tagName: 'select', attributes: { multiple: true } }], want: roles.listbox.supported },
-  ],
-  [
-    'select[role=generic]',
-    { given: [{ tagName: 'select', attributes: { role: 'generic' } }], want: roles.generic.supported },
-  ],
+  ['select[size=0]', { given: [{ attributes: { size: 0 }, tagName: 'select' }], want: COMBOBOX_ATTRIBUTES }],
+  ['select[size=1]', { given: [{ attributes: { size: 1 }, tagName: 'select' }], want: COMBOBOX_ATTRIBUTES }],
+  ['select[size=2]', { given: [{ attributes: { size: 2 }, tagName: 'select' }], want: roles.listbox.supported }],
+  ['select[multiple]', { given: [{ attributes: { multiple: true }, tagName: 'select' }], want: roles.listbox.supported }],
+  ['select[role=generic]', { given: [{ attributes: { role: 'generic' }, tagName: 'select' }], want: roles.generic.supported }],
   ['slot', { given: [{ tagName: 'slot' }], want: NO_ATTRIBUTES }],
   ['small', { given: [{ tagName: 'small' }], want: GENERIC_NO_NAMING }],
   ['source', { given: [{ tagName: 'source' }], want: NO_ATTRIBUTES }],
   ['span', { given: [{ tagName: 'span' }], want: GENERIC_NO_NAMING }],
-  [
-    'strong',
-    { given: [{ tagName: 'strong' }], want: removeProhibited(roles.strong.supported, { nameProhibited: true }) },
-  ],
+  ['strong', { given: [{ tagName: 'strong' }], want: removeProhibited(roles.strong.supported, { nameProhibited: true }) }],
   ['style', { given: [{ tagName: 'style' }], want: NO_ATTRIBUTES }],
   ['sub', { given: [{ tagName: 'sub' }], want: removeProhibited(roles.subscript.supported, { nameProhibited: true }) }],
-  ['summary', { given: [{ tagName: 'summary' }], want: GLOBAL_ATTRIBUTES.concat(['aria-disabled', 'aria-haspopup']) }],
-  [
-    'sup',
-    { given: [{ tagName: 'sup' }], want: removeProhibited(roles.superscript.supported, { nameProhibited: true }) },
-  ],
+  ['summary', { given: [{ tagName: 'summary' }], want: [...GLOBAL_ATTRIBUTES, 'aria-disabled', 'aria-haspopup'] }],
+  ['sup', { given: [{ tagName: 'sup' }], want: removeProhibited(roles.superscript.supported, { nameProhibited: true }) }],
   ['svg', { given: [{ tagName: 'svg' }], want: roles['graphics-document'].supported }],
   ['table', { given: [{ tagName: 'table' }], want: roles.table.supported }],
   ['tbody', { given: [{ tagName: 'tbody' }], want: roles.rowgroup.supported }],
@@ -419,35 +239,14 @@ const tests: [
   ['tfoot', { given: [{ tagName: 'tfoot' }], want: roles.rowgroup.supported }],
   ['th', { given: [{ tagName: 'th' }], want: roles.columnheader.supported }],
   ['th (no ancestors)', { given: [{ tagName: 'th' }, { ancestors: [] }], want: GLOBAL_ATTRIBUTES }],
-  [
-    'th (table)',
-    { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'table' }] }], want: roles.columnheader.supported },
-  ],
-  [
-    'th (thead)',
-    { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'thead' }] }], want: roles.columnheader.supported },
-  ],
-  [
-    'th (tbody)',
-    { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tbody' }] }], want: roles.rowheader.supported },
-  ],
-  [
-    'th (tfoot)',
-    { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tfoot' }] }], want: roles.rowheader.supported },
-  ],
-  ['th[scope=row]', { given: [{ tagName: 'th', attributes: { scope: 'row' } }], want: roles.rowheader.supported }],
-  [
-    'th[scope=column]',
-    { given: [{ tagName: 'th', attributes: { scope: 'column' } }], want: roles.columnheader.supported },
-  ],
+  ['th (table)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'table' }] }], want: roles.columnheader.supported }],
+  ['th (thead)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'thead' }] }], want: roles.columnheader.supported }],
+  ['th (tbody)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tbody' }] }], want: roles.rowheader.supported }],
+  ['th (tfoot)', { given: [{ tagName: 'th' }, { ancestors: [{ tagName: 'tfoot' }] }], want: roles.rowheader.supported }],
+  ['th[scope=row]', { given: [{ attributes: { scope: 'row' }, tagName: 'th' }], want: roles.rowheader.supported }],
+  ['th[scope=column]', { given: [{ attributes: { scope: 'column' }, tagName: 'th' }], want: roles.columnheader.supported }],
   ['thead', { given: [{ tagName: 'thead' }], want: roles.rowgroup.supported }],
-  [
-    'time',
-    {
-      given: [{ tagName: 'time' }],
-      want: removeProhibited([...roles.time.supported], { nameProhibited: true }),
-    },
-  ],
+  ['time', { given: [{ tagName: 'time' }], want: removeProhibited([...roles.time.supported], { nameProhibited: true }) }],
   ['title', { given: [{ tagName: 'title' }], want: NO_ATTRIBUTES }],
   ['tr', { given: [{ tagName: 'tr' }], want: roles.row.supported }],
   ['track', { given: [{ tagName: 'track' }], want: NO_ATTRIBUTES }],
@@ -459,10 +258,7 @@ const tests: [
 
   // Custom elements
   ['custom-element', { given: [{ tagName: 'custom-element' as TagName }], want: GENERIC_NO_NAMING }],
-  [
-    'custom-element[role=button]',
-    { given: [{ tagName: 'custom-element' as TagName, attributes: { role: 'button' } }], want: roles.button.supported },
-  ],
+  ['custom-element[role=button]', { given: [{ attributes: { role: 'button' }, tagName: 'custom-element' as TagName }], want: roles.button.supported }],
 
   // SVG
   ['animate', { given: [{ tagName: 'animate' }], want: NO_ATTRIBUTES }],
@@ -523,7 +319,7 @@ const tests: [
   ['tspan', { given: [{ tagName: 'tspan' }], want: roles.none.supported }],
   ['use', { given: [{ tagName: 'use' }], want: roles.none.supported }],
   ['view', { given: [{ tagName: 'view' }], want: NO_ATTRIBUTES }],
-];
+]; // prettier-ignore
 
 describe('getSupportedAttributes', () => {
   const testedTags = new Set<string>();
@@ -558,7 +354,6 @@ const valueTests: [
   },
 ][] = [
   // token
-
   ['aria-checked="foobar"', { given: ['aria-checked', 'foobar'], want: false }],
 
   // true/false
@@ -628,7 +423,7 @@ const valueTests: [
   ['aria-relevant="all"', { given: ['aria-relevant', 'all'], want: true }],
   ['aria-relevant=""', { given: ['aria-relevant', ''], want: false }],
   ['aria-relevant="false"', { given: ['aria-relevant', 'false'], want: false }],
-];
+]; // prettier-ignore
 
 describe('isValidAttributeValue', () => {
   test.each(valueTests)('%s', (_, { given, want }) => {

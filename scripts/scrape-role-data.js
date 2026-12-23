@@ -36,8 +36,8 @@ for (const roleContainer of roleContainers) {
     if (rowTitle.includes('superclass role') || rowTitle.includes('subclass roles')) {
       const key = rowTitle.includes('superclass') ? 'superclasses' : 'subclasses';
       const list = [];
-      for (const role of rowBody.querySelectorAll('a.role-reference')) {
-        list.push(role.textContent);
+      for (const refRole of rowBody.querySelectorAll('a.role-reference')) {
+        list.push(refRole.textContent);
       }
       list.sort((a, b) => a.localeCompare(b));
       hierarchy[key] = list;
@@ -83,7 +83,7 @@ for (const roleContainer of roleContainers) {
     .join('\n  ')}
   nameRequired: ${nameRequired},
   ${Object.entries(attrList)
-    .map(([k, v]) => `${k}: ${printArray(v)}, // biome-ignore format: long list`)
+    .map(([k, v]) => `${k}: ${printArray(v)}, // prettier-ignore`)
     .join('\n  ')}
 }`);
 }

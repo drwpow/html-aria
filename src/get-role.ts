@@ -52,7 +52,10 @@ export interface GetRoleOptions {
  * This traverses the DOM when available.
  * @see https://www.w3.org/TR/html-aria/
  */
-export function getRole(element: Element | VirtualElement, options?: GetRoleOptions): RoleData | undefined {
+export function getRole(
+  element: Element | VirtualElement,
+  options?: GetRoleOptions,
+): RoleData | undefined {
   const tagName = getTagName(element);
   const tagData = tags[tagName];
   const role = attr(element, 'role') as string | undefined;
@@ -64,7 +67,7 @@ export function getRole(element: Element | VirtualElement, options?: GetRoleOpti
     // elements. However, most browsers ignore this, and accept the role at face
     // value. So don’t ignore certain combinations of roles; just accept the
     // role attribute regardless of tag name.
-    return roles[firstRole!];
+    return firstRole ? roles[firstRole] : undefined;
   }
 
   // If custom element (unknown HTML element), assume generic
@@ -72,7 +75,7 @@ export function getRole(element: Element | VirtualElement, options?: GetRoleOpti
     return roles.generic;
   }
 
-  const defaultRole = roles[tagData.defaultRole!];
+  const defaultRole = tagData.defaultRole ? roles[tagData.defaultRole] : undefined;
 
   switch (tagName) {
     case 'a':
@@ -92,7 +95,9 @@ export function getRole(element: Element | VirtualElement, options?: GetRoleOpti
       // - https://www.w3.org/TR/html-aam-1.0/ says use "title" attribute to calculate name
       // - WPT tests ignore it?
       // The discrepancy is resolved here by checking for "alt" ahead of the name calc
-      if (attr(element, 'alt') === null) return roles.image;
+      if (attr(element, 'alt') === null) {
+        return roles.image;
+      }
       const { name } = getAccNameAndDescription(element);
       return name ? roles.image : roles.none;
     }

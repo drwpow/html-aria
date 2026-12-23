@@ -24,7 +24,9 @@ export function parseTokenList(tokenList: string): string[] {
  * @see
  */
 export function firstMatchingToken<T>(tokenList: string, validValues: T[]): T | undefined {
-  return parseTokenList(tokenList).find((value) => validValues.includes(value as T)) as T | undefined;
+  return parseTokenList(tokenList).find((value) => validValues.includes(value as T)) as
+    | T
+    | undefined;
 }
 
 export function getTagName(element: Element | VirtualElement): TagName {
@@ -58,28 +60,38 @@ export const NAME_PROHIBITED_ATTRIBUTES = new Set<string>([
 
 const LANDMARK_ROLES = Object.keys(landmarkRoles) as LandmarkRole[];
 const LANDMARK_ELEMENTS: TagName[] = ['article', 'aside', 'main', 'nav', 'section'];
-const LANDMARK_CSS_SELECTOR = LANDMARK_ROLES.map((role) => `[role=${role}]`)
-  .concat(...LANDMARK_ELEMENTS.map((el) => `${el}:not([role])`))
-  .join(',');
+const LANDMARK_CSS_SELECTOR = [
+  ...LANDMARK_ROLES.map((role) => `[role=${role}]`),
+  ...LANDMARK_ELEMENTS.map((el) => `${el}:not([role])`),
+].join(',');
 
 /** Logic shared by <header> and <footer> when determining role */
-export function hasLandmarkParent(element: Element | VirtualElement, ancestors?: VirtualAncestorList): boolean {
+export function hasLandmarkParent(
+  element: Element | VirtualElement,
+  ancestors?: VirtualAncestorList,
+): boolean {
   if (typeof Element !== 'undefined' && element instanceof Element) {
     return !!element.parentElement?.closest(LANDMARK_CSS_SELECTOR);
   }
   return !!ancestors?.some(
-    (el) => LANDMARK_ELEMENTS.includes(el.tagName) || LANDMARK_ROLES.includes(attr(el, 'role') as LandmarkRole),
+    (el) =>
+      LANDMARK_ELEMENTS.includes(el.tagName) ||
+      LANDMARK_ROLES.includes(attr(el, 'role') as LandmarkRole),
   );
 }
 
 /** Used to calculate some host language labels */
 const LIST_ELEMENTS: TagName[] = ['ul', 'ol', 'menu'];
 const LIST_ROLES: ARIARole[] = ['list'];
-const LIST_CSS_SELECTOR = LIST_ROLES.map((role) => `[role=${role}]`)
-  .concat(...LIST_ELEMENTS.map((el) => `${el}:not([role])`))
-  .join(',');
+const LIST_CSS_SELECTOR = [
+  ...LIST_ROLES.map((role) => `[role=${role}]`),
+  ...LIST_ELEMENTS.map((el) => `${el}:not([role])`),
+].join(',');
 
-export function hasListParent(element: Element | VirtualElement, ancestors?: VirtualAncestorList): boolean {
+export function hasListParent(
+  element: Element | VirtualElement,
+  ancestors?: VirtualAncestorList,
+): boolean {
   if (typeof Element !== 'undefined' && element instanceof Element) {
     return !!element.parentElement?.closest(LIST_CSS_SELECTOR);
   }
@@ -88,7 +100,9 @@ export function hasListParent(element: Element | VirtualElement, ancestors?: Vir
     return true;
   }
   return !!ancestors?.some(
-    (el) => LIST_ELEMENTS.includes(el.tagName) || (LIST_ROLES as string[]).includes(attr(el, 'role') as string),
+    (el) =>
+      LIST_ELEMENTS.includes(el.tagName) ||
+      (LIST_ROLES as string[]).includes(attr(el, 'role') as string),
   );
 }
 
@@ -96,11 +110,16 @@ const GRID_ROLES: ARIARole[] = ['grid', 'treegrid'];
 const GRID_CSS_SELECTOR = GRID_ROLES.map((role) => `[role=${role}]`).join(',');
 
 /** Logic shared by <td> and <th> when determining role */
-export function hasGridParent(element: Element | VirtualElement, ancestors?: VirtualAncestorList): boolean {
+export function hasGridParent(
+  element: Element | VirtualElement,
+  ancestors?: VirtualAncestorList,
+): boolean {
   if (typeof Element !== 'undefined' && element instanceof Element) {
     return !!element.parentElement?.closest(GRID_CSS_SELECTOR);
   }
-  return !!ancestors?.some((el) => GRID_ROLES.includes(attr(el, 'role')! as (typeof GRID_ROLES)[number]));
+  return !!ancestors?.some((el) =>
+    GRID_ROLES.includes(attr(el, 'role') as (typeof GRID_ROLES)[number]),
+  );
 }
 
 export interface RemoveProhibitedOptions<P extends ARIAAttribute[]> {
@@ -108,14 +127,25 @@ export interface RemoveProhibitedOptions<P extends ARIAAttribute[]> {
   prohibited?: P;
 }
 
-export function hasTableParent(element: Element | VirtualElement, ancestors?: VirtualAncestorList): boolean {
+export function hasTableParent(
+  element: Element | VirtualElement,
+  ancestors?: VirtualAncestorList,
+): boolean {
   if (typeof Element !== 'undefined' && element instanceof Element) {
     return !!element.parentElement?.closest('table,[role=table]');
   }
   // special behavior: outside the DOM, if we’re testing a table-like element, assume it’s within a table
+  const tagName = getTagName(element);
   if (
     ancestors?.length !== 0 &&
-    ['tbody', 'thead', 'tfoot', 'tr', 'td', 'th', 'col', 'colgroup', 'rowgroup'].includes(getTagName(element))
+    (tagName === 'tbody' ||
+      tagName === 'thead' ||
+      tagName === 'tfoot' ||
+      tagName === 'tr' ||
+      tagName === 'td' ||
+      tagName === 'th' ||
+      tagName === 'col' ||
+      tagName === 'colgroup')
   ) {
     return true;
   }
@@ -124,9 +154,10 @@ export function hasTableParent(element: Element | VirtualElement, ancestors?: Vi
 
 const SECTIONING_CONTENT_ROLES: ARIARole[] = ['article', 'complementary', 'navigation', 'region'];
 const SECTIONING_CONTENT_ELEMENTS: TagName[] = ['article', 'aside', 'nav', 'section'];
-const SECTIONING_CONTENT_CSS_SELECTOR = SECTIONING_CONTENT_ROLES.map((role) => `[role=${role}]`)
-  .concat(...SECTIONING_CONTENT_ELEMENTS.map((el) => `${el}:not([role])`))
-  .join(',');
+const SECTIONING_CONTENT_CSS_SELECTOR = [
+  ...SECTIONING_CONTENT_ROLES.map((role) => `[role=${role}]`),
+  ...SECTIONING_CONTENT_ELEMENTS.map((el) => `${el}:not([role])`),
+].join(',');
 
 /**
  * Has sectioning content parent
@@ -154,9 +185,10 @@ export function removeProhibited<T extends ARIAAttribute[], P extends ARIAAttrib
   if (!options || (!options.nameProhibited && !options.prohibited)) {
     return attributeList as Exclude<T, keyof P>;
   }
-  return attributeList.filter((attr) => {
+  return attributeList.filter((a) => {
     const isProhibited =
-      (options.nameProhibited && NAME_PROHIBITED_ATTRIBUTES.has(attr)) || options.prohibited?.includes(attr);
+      (options.nameProhibited && NAME_PROHIBITED_ATTRIBUTES.has(a)) ||
+      options.prohibited?.includes(a);
     return !isProhibited;
   }) as Exclude<T, keyof P>;
 }
@@ -184,13 +216,18 @@ export function isDisabled(element: Element | VirtualElement): boolean {
  */
 export function isHidden(element: Element | VirtualElement): boolean {
   // Note: <div aria-hidden> will yield "", so equate that with "true"
-  if (['true', ''].includes(attr(element, 'aria-hidden') as string)) {
+  const ariaHidden = attr(element, 'aria-hidden');
+  if (ariaHidden === '' || ariaHidden === 'true') {
     return true;
   }
 
   // Check if the element is hidden by CSS
   // https://w3c.github.io/accname/#computation-steps
-  if (!('getComputedStyle' in globalThis) || typeof Element === 'undefined' || !(element instanceof Element)) {
+  if (
+    !('getComputedStyle' in globalThis) ||
+    typeof Element === 'undefined' ||
+    !(element instanceof Element)
+  ) {
     return false;
   }
   const style = globalThis.getComputedStyle(element);
@@ -208,8 +245,13 @@ export function getCSSContent(
   element: Element | VirtualElement,
   pseudoElt?: '::before' | '::after' | '::marker',
 ): string | undefined {
-  if (!('getComputedStyle' in globalThis) || typeof Element === 'undefined' || !(element instanceof Element))
+  if (
+    !('getComputedStyle' in globalThis) ||
+    typeof Element === 'undefined' ||
+    !(element instanceof Element)
+  ) {
     return undefined;
+  }
   const styles = globalThis.getComputedStyle(element, pseudoElt);
   let content = styles.getPropertyValue('content');
 
@@ -223,7 +265,10 @@ export function getCSSContent(
   }
 
   // remove surrounding quotes (if any)
-  if ((content.startsWith('"') && content.endsWith('"')) || (content.startsWith("'") && content.endsWith("'"))) {
+  if (
+    (content.startsWith('"') && content.endsWith('"')) ||
+    (content.startsWith("'") && content.endsWith("'"))
+  ) {
     content = content.slice(1, -1);
   }
 
@@ -233,14 +278,24 @@ export function getCSSContent(
 
 /** Get calculated `display` property */
 export function getDisplay(element: Element, pseudoElt?: string | null): string {
-  if (!('getComputedStyle' in globalThis || typeof Element === 'undefined')) return 'block';
+  if (!('getComputedStyle' in globalThis || typeof Element === 'undefined')) {
+    return 'block';
+  }
   return globalThis.getComputedStyle(element, pseudoElt).display || 'block';
 }
 
 /** Get tooltip content */
 export function getTooltip(element: Element | VirtualElement): string {
+  const tagName = getTagName(element);
   // Already handled in Host Language Label above; this would only result in duplicate/inaccurate names
-  if (['input', 'img', 'output', 'select', 'svg', 'textarea'].includes(getTagName(element))) {
+  if (
+    tagName === 'input' ||
+    tagName === 'img' ||
+    tagName === 'output' ||
+    tagName === 'select' ||
+    tagName === 'svg' ||
+    tagName === 'textarea'
+  ) {
     return '';
   }
   return attr(element, 'title') ?? '';
