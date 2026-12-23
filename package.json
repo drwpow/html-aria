@@ -31,7 +31,7 @@
   },
   "scripts": {
     "benchmark": "vitest bench",
-    "build": "tsdown",
+    "build": "tsdown && attw --profile esm-only --pack .",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -40,6 +40,7 @@
     "version": "pnpm run build && changeset version"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
     "@types/aria-query": "^5.0.4",
