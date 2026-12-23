@@ -27,7 +27,7 @@ jobs:
         with:
           run_install: true
       - run: pnpm run build
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
           version: pnpm run version
           publish: pnpm exec changeset publish
