@@ -19,49 +19,38 @@
     "type": "git",
     "url": "git+https://github.com/drwpow/html-aria.git"
   },
-  "main": "./dist/index.mjs",
+  "main": "./dist/index.js",
   "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      },
-      "default": "./dist/index.mjs"
-    },
-    "./*": "./dist/*.mjs",
+    ".": "./dist/index.js",
+    "./*": "./dist/*.js",
     "./package.json": "./package.json"
   },
   "author": {
     "name": "Drew Powers",
     "email": "drew@pow.rs"
   },
-  "packageManager": "pnpm@10.11.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "benchmark": "vitest bench",
-    "build": "unbuild",
+    "build": "tsc",
     "format": "biome format . --write",
     "lint": "biome check .",
     "test": "vitest run",
     "version": "pnpm run build && changeset version"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.1.2",
-    "@changesets/changelog-github": "^0.5.1",
-    "@changesets/cli": "^2.29.5",
+    "@biomejs/biome": "^2.6.11",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@types/aria-query": "^5.0.4",
-    "@vitest/browser": "^3.2.4",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
     "aria-query": "^5.3.2",
-    "dom-accessibility-api": "^0.7.0",
-    "happy-dom": "^18.0.1",
-    "jsdom": "^25.0.1",
-    "playwright": "^1.54.1",
-    "tinyglobby": "^0.2.14",
-    "typescript": "^5.8.3",
-    "unbuild": "^3.6.0",
-    "vitest": "^3.2.4"
+    "dom-accessibility-api": "^0.7.1",
+    "happy-dom": "^21.0.4",
+    "jsdom": "^31.3.0",
+    "tinyglobby": "^0.2.17",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
